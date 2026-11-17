@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import VenueCard from "@/components/VenueCard";
 import type { Venue } from "@/lib/types";
 
-const locations = ["All", "Newlands", "Claremont", "Muizenberg", "Observatory", "Constantia", "Woodstock", "Hout Bay"];
+const locations = ["All", "Newlands", "Claremont", "Wynberg", "Mowbray", "Muizenberg", "Observatory", "Constantia", "Woodstock", "Hout Bay"];
 
 interface VenuesPageClientProps {
   venues: Venue[];

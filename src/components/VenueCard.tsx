@@ -47,9 +47,21 @@ export default function VenueCard({ venue }: VenueCardProps) {
         </div>
 
         <div className="mt-1.5 flex items-center gap-1">
-          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-          <span className="text-xs font-semibold text-ink">{rating}</span>
+          {rating > 0 ? (
+            <>
+              <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+              <span className="text-xs font-semibold text-ink">{rating}</span>
+            </>
+          ) : (
+            <span className="text-xs text-ink-faint">New</span>
+          )}
         </div>
+
+        {venue.hireRate && (
+          <div className="mt-1.5 text-xs font-semibold text-ilali-600">
+            {venue.hireRate}
+          </div>
+        )}
       </div>
     </Link>
   );

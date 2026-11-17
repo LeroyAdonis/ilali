@@ -6,6 +6,7 @@ import {
   mockProviderBySlug,
 } from "./mock/providers";
 import { mockParentById, mockParents } from "./mock/parents";
+import { mockVenues, mockVenueBySlug } from "./mock/venues";
 import {
   mockClubEvents,
   clubEventsByProviderId,
@@ -146,13 +147,12 @@ function mockGetProviderBySlug(slug: string): Provider | null {
   return mockProviderBySlug[slug] ?? null;
 }
 
-function mockGetVenues(): Venue[] {
-  // No mock venue data defined yet — return empty
-  return [];
+function mockGetVenues(): Awaited<ReturnType<typeof dbGetVenues>> {
+  return mockVenues as unknown as Awaited<ReturnType<typeof dbGetVenues>>;
 }
 
-function mockGetVenueBySlug(_slug: string): VenueWithAmenities | null {
-  return null;
+function mockGetVenueBySlug(slug: string): VenueWithAmenities | null {
+  return (mockVenueBySlug[slug] as unknown as VenueWithAmenities) ?? null;
 }
 
 function mockGetCategories(): Category[] {

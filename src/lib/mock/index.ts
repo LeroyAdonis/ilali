@@ -32,3 +32,4 @@ export {
   rewardRedemptionsByUserId,
 } from "./rewards";
 export type { MockRewardPoint, MockRewardRedemption } from "./rewards";
+export { mockVenues, mockVenueBySlug } from "./venues";

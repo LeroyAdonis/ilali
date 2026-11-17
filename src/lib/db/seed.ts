@@ -15,6 +15,7 @@ import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { eq } from "drizzle-orm";
 import * as schema from "./schema";
+import { venuesSeed } from "./seed-data";
 import bcrypt from "bcryptjs";
 
 const DATABASE_URL = process.env.DATABASE_URL;
@@ -98,6 +99,35 @@ async function seed() {
       });
       console.log(`🔑 Created auth account for ${admin.email}`);
     }
+  }
+
+  // ── Venues (real City of Cape Town halls — see seed-data.ts for the source) ──
+  const existingVenues = await db.select().from(schema.venues);
+  if (existingVenues.length === 0) {
+    for (const v of venuesSeed) {
+      const [row] = await db
+        .insert(schema.venues)
+        .values({
+          name: v.name,
+          slug: v.slug,
+          type: v.type,
+          location: v.location,
+          rating: v.rating,
+          reviewCount: v.reviewCount,
+          imageUrl: v.image || null,
+          capacity: v.capacity,
+        })
+        .returning();
+
+      if (v.amenities?.length) {
+        await db
+          .insert(schema.venueAmenities)
+          .values(v.amenities.map((amenity) => ({ venueId: row.id, amenity })));
+      }
+    }
+    console.log(`🏟️  Seeded ${venuesSeed.length} venues`);
+  } else {
+    console.log(`⏭️  ${existingVenues.length} venues already exist`);
   }
 
   console.log("\n✅ Seed complete!");

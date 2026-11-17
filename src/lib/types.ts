@@ -44,6 +44,8 @@ export interface Venue {
   image: string;
   capacity?: string;
   amenities?: string[];
+  /** Published hire rate, where a source exists (e.g. City of Cape Town tariffs). */
+  hireRate?: string;
 }
 
 export interface Testimonial {

@@ -63,5 +63,7 @@ export function mapVenue(dbRow: DbVenue): Venue {
     image: dbRow.imageUrl ?? "",
     capacity: dbRow.capacity != null ? `${dbRow.capacity} people` : undefined,
     amenities: (dbRow as DbVenue).amenities ?? [],
+    // Mock rows carry a published hire rate; DB rows have no such column yet.
+    hireRate: (dbRow as DbVenue & { hireRate?: string }).hireRate,
   };
 }

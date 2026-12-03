@@ -1,88 +1,94 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Header from "@/components/Header";
-import HeroSpotlight from "@/components/landing/HeroSpotlight";
-import { HERO_IMAGES } from "@/lib/images";
 import Link from "next/link";
-import { ShieldCheck, Search, Users, ArrowRight } from "lucide-react";
+import Header from "@/components/Header";
+import { ArrowRight, MapPin, Plus, Check } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "ILALI — Find Vetted Kids' Activities in Cape Town",
+  title: "ILALI — The map of everything your kids could do",
   description:
-    "Find trusted, background-checked extramural activities for your children in Cape Town. Search by age, location, and price. Free to browse.",
+    "ILALI is a community-built map of extramural activities on the West Coast. Recommend what you know, we draft the profile, the provider claims it, and the whole community keeps it true.",
   openGraph: {
-    title: "ILALI — Find Vetted Kids' Activities in Cape Town",
+    title: "ILALI — The map of everything your kids could do",
     description:
-      "Find vetted extramural activities your kids will love. Every provider is background-checked.",
+      "A map of kids' activities drawn by the people who live there. Recommend a provider, claim a profile, keep it true.",
     type: "website",
   },
 };
 
-const features = [
-  {
-    icon: <ShieldCheck className="h-5 w-5" />,
-    iconClass: "bg-teal/10 text-teal-deep-2",
-    accentBar: "bg-teal",
-    title: "Every provider is vetted",
-    desc: "Background-checked, ID-verified, and reviewed by real families. Child safety comes first.",
-    tag: "SHIELD-CHECKED",
-    tagClass: "text-teal-deep-2",
-  },
-  {
-    icon: <Search className="h-5 w-5" />,
-    iconClass: "bg-purple/10 text-purple-deep",
-    accentBar: "bg-purple",
-    title: "Find the right fit",
-    desc: "Search by age, suburb, category, or price. Tell our AI what you need and get matched in seconds.",
-    tag: "AI-MATCHED",
-    tagClass: "text-purple-deep",
-  },
-  {
-    icon: <Users className="h-5 w-5" />,
-    iconClass: "bg-gold/15 text-gold-deep-2",
-    accentBar: "bg-gold",
-    title: "Real community reviews",
-    desc: "Built with ASSITEJ SA and BASA. Read real reviews from Cape Town families, and leave your own.",
-    tag: "REAL REVIEWS",
-    tagClass: "text-gold-deep-2",
-  },
+/* ─── The pilot: twelve towns, Saldanha to the Cederberg ─────────────────── */
+const towns: { name: string; x: number; y: number; live?: boolean; note?: string }[] = [
+  { name: "Saldanha", x: 17, y: 29, live: true, note: "nets up on Saturdays" },
+  { name: "Vredenburg", x: 27, y: 22, live: true },
+  { name: "St Helena Bay", x: 13, y: 41 },
+  { name: "Paternoster", x: 19, y: 49, live: true },
+  { name: "Langebaan", x: 31, y: 37, live: true, note: "parking behind the hall" },
+  { name: "Hopefield", x: 42, y: 28 },
+  { name: "Darling", x: 46, y: 46, note: "entrance on the side street" },
+  { name: "Yzerfontein", x: 25, y: 63 },
+  { name: "Malmesbury", x: 60, y: 42 },
+  { name: "Moorreesburg", x: 57, y: 59 },
+  { name: "Clanwilliam", x: 75, y: 25 },
+  { name: "Cederberg", x: 82, y: 39 },
 ];
 
 const steps = [
   {
-    num: "01",
-    title: "Search",
-    desc: "Browse activities by category, age group, location, or price range.",
-    numClass: "text-teal-deep-2 border-teal/50 bg-teal/10",
+    n: "01",
+    title: "Recommend",
+    body: "Name someone good — a coach, a hall, a club. One photo or a poster is enough. No form, no account.",
+    eg: "Three parents name the swim school",
   },
   {
-    num: "02",
-    title: "Compare",
-    desc: "Read real reviews, check vetting badges, and find the perfect fit for your child.",
-    numClass: "text-purple-deep border-purple/50 bg-purple/10",
+    n: "02",
+    title: "We draft it",
+    body: "The profile is built from what you sent and goes onto the map before the provider has filled in anything.",
+    eg: "A pin appears from one poster photo",
   },
   {
-    num: "03",
-    title: "Get in touch",
-    desc: "Contact the provider directly to book a trial or sign up. No middleman.",
-    numClass: "text-gold-deep-2 border-gold/50 bg-gold/10",
+    n: "03",
+    title: "They claim it",
+    body: "Five questions and the page is theirs. Everything after that is optional, and it earns points.",
+    eg: "The coach answers five questions",
+  },
+  {
+    n: "04",
+    title: "Everyone keeps it true",
+    body: "A coach moves schools, a hall changes its entrance. Anyone can correct it, and the map stays honest.",
+    eg: "A parent fixes the entrance note",
   },
 ];
 
-const plannerRows = [
-  { day: "MON 14:00", name: "Swimming — Aqua Tots", meta: "Ages 4-6 · Claremont", badge: "R220/wk", badgeClass: "border-teal/40 text-teal-deep-2" },
-  { day: "TUE 15:30", name: "Junior Coding Club", meta: "Ages 7-10 · Observatory", badge: "R180/wk", badgeClass: "border-teal/40 text-teal-deep-2" },
-  { day: "WED 16:00", name: "Pottery — Clay Club", meta: "Ages 8-12 · Woodstock", badge: "R190/wk", badgeClass: "border-purple/40 text-purple-deep" },
-  { day: "THU 16:00", name: "Football — Stars Academy", meta: "Ages 6-12 · Pinelands", badge: "R200/wk", badgeClass: "border-purple/40 text-purple-deep" },
-  { day: "FRI 15:00", name: "Guitar — Sound Lab", meta: "Ages 9-14 · Sea Point", badge: "R210/wk", badgeClass: "border-teal/40 text-teal-deep-2" },
-  { day: "SAT 09:00", name: "Art & Craft Studio", meta: "Ages 5-12 · Gardens", badge: "★ MATCH", badgeClass: "border-gold/50 text-gold-deep-2" },
+const stale = [
+  {
+    n: "01",
+    title: "Nobody is paid to keep it true",
+    body: "A listing goes up once. The coach changes schools, the hall closes, and the page stays wrong for years.",
+  },
+  {
+    n: "02",
+    title: "Advertising decides what you see",
+    body: "Paid placement is the business model, so the best option and the promoted option are rarely the same one.",
+  },
+  {
+    n: "03",
+    title: "You never come back",
+    body: "There is no reason to return once you have found what you needed, so nothing on the page ever improves.",
+  },
 ];
 
-const ctaStats = [
-  { value: "2,341", label: "Activities mapped" },
-  { value: "847", label: "Vetted providers" },
-  { value: "12", label: "West Coast towns" },
-  { value: "12,034", label: "Cape Town families" },
+const rewards = [
+  {
+    title: "Points",
+    body: "Every profile you add, correct or complete earns Ubuntu Rewards points. It is the same currency across ILALI.",
+  },
+  {
+    title: "Badges",
+    body: "Status for the people a town relies on — first mapper, ten referrals, the one who fixes what has gone stale.",
+  },
+  {
+    title: "The draw",
+    body: "During a town's mapping week every contribution goes into the pilot draw. The West Coast campaign opens with a local mall voucher.",
+  },
 ];
 
 export default function LandingPage() {
@@ -91,182 +97,345 @@ export default function LandingPage() {
       <Header overlay />
 
       <main>
-        {/* ───── HERO — exactly one screen ───── */}
-        <section
-          className="hero mo-cs hero-enter border-b border-ink/10 bg-paper-warm"
-          data-enter="rise"
-          data-moment="cursor-spotlight"
-          data-moment-opts='{"rest":[0.72,0.28],"radius":420}'
-        >
-          <picture className="layer" style={{ zIndex: 0 }}>
-            <source media="(max-width: 640px)" srcSet={HERO_IMAGES.landing.mobileSrc} />
-            <img
-              src={HERO_IMAGES.landing.src}
-              alt=""
-              className="h-full w-full object-cover object-center"
-            />
-          </picture>
-
-          <div className="wrap relative z-[2] py-10 sm:py-16 lg:py-20">
-            <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr]">
-              <div>
-                <span className="inline-flex items-center gap-2.5 pb-5 font-mono text-xs uppercase tracking-[0.18em] text-teal-deep-2">
-                  <span className="text-sm leading-none text-gold-deep-2">★</span> Cape Town, South Africa · Term 2
-                  <span className="block h-px w-12 bg-teal/40" />
+        {/* ─────────────── 1 · THE MAP ─────────────── */}
+        <section className="hero hero-enter border-b border-ink/10 bg-paper-warm" data-enter="rise">
+          <div className="wrap grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
+            <div>
+              <p className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-teal-deep-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/30 bg-teal/[0.07] px-2.5 py-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+                  Pilot · West Coast · Dec 2026
                 </span>
-                <h1 className="max-w-[13ch] font-display text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold leading-[0.99] tracking-[-0.02em] text-ink">
-                  Find activities your <span className="text-gold-deep-2">kids</span> will <span className="text-teal-deep">love</span>
-                </h1>
-                <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-ink-soft">
-                  Cape Town&apos;s trusted place to find <strong className="font-semibold text-ink">safe, vetted</strong> extramural
-                  activities for your kids. Every provider is background-checked, every review is from a
-                  <strong className="font-semibold text-ink"> real family</strong>, and you can search by age, suburb, or price.
-                </p>
-                <div className="mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
-                  <Link
-                    href="/home"
-                    className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-9 py-4 text-[15px] font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-transform hover:bg-[#FFB84D] active:translate-y-px"
-                  >
-                    Browse Activities
-                    <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} />
-                  </Link>
-                  <Link
-                    href="/for-providers"
-                    className="inline-flex items-center justify-center rounded-[10px] border border-ink/15 px-9 py-4 text-[15px] font-semibold text-ink transition-colors hover:border-teal hover:bg-teal/5 hover:text-teal-deep-2"
-                  >
-                    I&apos;m a provider
-                  </Link>
-                </div>
-                <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink-faint">
-                  <span className="text-[13px] text-teal-deep-2">✓</span> Free to browse and search
-                  <span className="text-ink/15">·</span>
-                  <span className="text-[13px] text-teal-deep-2">✓</span> Every provider is background-checked
-                  <span className="text-ink/15">·</span>
-                  <span className="text-[13px] text-teal-deep-2">✓</span> Cape Town owned and run
-                </p>
+                <span className="text-ink-faint">Built with ASSITEJ</span>
+              </p>
+
+              <h1 className="mt-5 max-w-[16ch] font-display text-[clamp(2.1rem,4.4vw,3.9rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">
+                A map of everything your kids could do.
+                <span className="mt-1 block text-teal-deep-2">Drawn by the people who live there.</span>
+              </h1>
+
+              <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-ink-soft">
+                ILALI is not another directory. You recommend what you know, we draft the profile, the provider
+                claims it — and the whole town keeps it true. Every pin makes the map worth more.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-teal-deep-2 px-6 text-[15px] font-semibold text-paper transition-colors hover:bg-ink"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Recommend a provider
+                </Link>
+                <Link
+                  href="/map"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-ink/15 px-6 text-[15px] font-semibold text-ink transition-colors hover:border-ink/35"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  See the map
+                </Link>
               </div>
 
-              {/* Vetted stamp — signature mark, set straight */}
-              <div className="hidden items-start justify-center pt-1 sm:flex" aria-hidden="true">
-                <div className="relative flex h-[136px] w-[136px] flex-col items-center justify-center rounded-full border-2 border-gold bg-paper/90 shadow-[0_12px_40px_rgba(16,49,46,0.12)] backdrop-blur-sm">
-                  <span className="absolute inset-1.5 rounded-full border border-dashed border-teal/55" />
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-teal-deep-2">Vetted</span>
-                  <span className="font-display text-[24px] font-extrabold text-gold-deep-2">★ ✓</span>
-                  <span className="text-[9px] text-purple-deep">every provider</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <HeroSpotlight />
-        </section>
-
-        {/* ───── 1 · WHY FAMILIES CHOOSE ILALI ───── */}
-        <section
-          className="section border-b border-ink/10 bg-paper"
-          aria-labelledby="why-title"
-          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
-        >
-          <div className="wrap">
-            <div className="max-w-[720px]">
-              <span className="inline-flex items-center gap-2.5 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal" /> Why families choose ILALI
-              </span>
-              <h2 id="why-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
-                Everything you need to find the right activity
-              </h2>
-              <p className="mt-3 max-w-[62ch] text-[16px] leading-relaxed text-ink-soft">
-                No more scrolling through Facebook groups or asking around. Everything&apos;s in one place, vetted and verified.
+              <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-ink-faint">
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-teal-deep-2" aria-hidden="true" /> Free to recommend
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-teal-deep-2" aria-hidden="true" /> No account needed
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-teal-deep-2" aria-hidden="true" /> Every claim is verified
+                </span>
               </p>
             </div>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {features.map((f) => (
-                <div
-                  key={f.title}
-                  className="relative overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 transition-transform hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-[0_16px_40px_rgba(16,49,46,0.08)]"
+            {/* The map is the hero image */}
+            <figure className="map-sheet rounded-2xl border border-ink/15 p-3 sm:p-4">
+              <div className="relative aspect-[4/5] w-full sm:aspect-square">
+                <div className="absolute inset-y-0 left-0 w-[13%] bg-teal/[0.10]" aria-hidden="true" />
+
+                <svg
+                  className="absolute inset-0 h-full w-full"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
-                  <span className={`absolute left-0 top-0 h-full w-1 ${f.accentBar}`} aria-hidden="true" />
-                  <span className={`mb-4 inline-flex h-[44px] w-[44px] items-center justify-center rounded-xl ${f.iconClass}`}>
-                    {f.icon}
+                  <path
+                    d="M13 0 C10 8 15 15 12 23 C9 31 14 38 12 46 C10 55 15 62 13 70 C11 78 15 86 13 100"
+                    fill="none"
+                    stroke="var(--color-ink)"
+                    strokeOpacity="0.5"
+                    strokeWidth="0.5"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M46 0 C45 20 48 42 47 62 C46 80 49 90 48 100"
+                    fill="none"
+                    stroke="var(--color-ink)"
+                    strokeOpacity="0.10"
+                    strokeWidth="0.4"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M0 66 C20 64 45 68 70 66 C85 65 95 67 100 66"
+                    fill="none"
+                    stroke="var(--color-ink)"
+                    strokeOpacity="0.10"
+                    strokeWidth="0.4"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M0 24 C20 26 44 22 66 25 C82 27 92 24 100 26"
+                    fill="none"
+                    stroke="var(--color-ink)"
+                    strokeOpacity="0.08"
+                    strokeWidth="0.4"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+
+                {towns.map((t, i) => (
+                  <span
+                    key={t.name}
+                    className="pin-drop absolute"
+                    style={{ left: `${t.x}%`, top: `${t.y}%`, animationDelay: `${120 + i * 55}ms` }}
+                  >
+                    <span className="relative flex items-center">
+                      <span
+                        className={`relative z-10 h-[9px] w-[9px] rounded-full ring-2 ${
+                          t.live ? "bg-ink ring-gold" : "bg-paper-warm ring-ink/35"
+                        }`}
+                      />
+                      <span className="ml-2 hidden whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.06em] text-ink-soft sm:inline">
+                        {t.name}
+                      </span>
+                      {t.note && (
+                        <span className="absolute left-[14px] top-[11px] hidden whitespace-nowrap font-mono text-[8px] italic tracking-[0.02em] text-ink-faint lg:inline">
+                          {t.note}
+                        </span>
+                      )}
+                    </span>
                   </span>
-                  <h3 className="mb-2 font-display text-[20px] font-bold text-ink">{f.title}</h3>
-                  <p className="text-[14px] leading-relaxed text-ink-soft">{f.desc}</p>
-                  <span className={`mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.18em] ${f.tagClass}`}>
-                    {f.tag}
-                  </span>
+                ))}
+
+                {/* Survey furniture: makes the panel read as a map, not a graphic */}
+                <span className="absolute right-1.5 top-1.5 flex flex-col items-center gap-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-faint">
+                  <svg viewBox="0 0 10 14" className="h-3.5 w-2.5" aria-hidden="true">
+                    <path d="M5 0 L9 9 L5 7.2 L1 9 Z" fill="var(--color-ink)" fillOpacity="0.55" />
+                  </svg>
+                  N
+                </span>
+                <span className="absolute bottom-1.5 left-[15%] font-mono text-[8px] uppercase tracking-[0.1em] text-ink-faint">
+                  <span className="mb-1 block h-2 w-[52px] border-x border-b border-ink/45" />
+                  0 &nbsp; 10 km
+                </span>
+              </div>
+
+              <figcaption className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-faint">
+                <span>West Coast · 12 towns</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-[7px] w-[7px] rounded-full bg-ink ring-2 ring-gold" />
+                  Mapping now
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* ─────────────── 2 · WHY DIRECTORIES DIE ─────────────── */}
+        <section className="section border-b border-ink/10 bg-paper">
+          <div className="wrap">
+            <div className="max-w-[54ch]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-deep-2">The problem</p>
+              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink">
+                Every directory you have used has quietly gone stale.
+              </h2>
+            </div>
+
+            <div className="mt-9 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-3">
+              {stale.map((s) => (
+                <div key={s.n} className="bg-paper p-6">
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-gold-deep-2">{s.n}</p>
+                  <h3 className="mt-3 text-[16px] font-bold leading-snug text-ink">{s.title}</h3>
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-ink-soft">{s.body}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-ink/10 bg-paper-warm px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-teal-deep-2" aria-hidden="true" />
-                <div>
-                  <p className="text-[14px] font-bold text-ink">Every provider is background-checked</p>
-                  <p className="mt-0.5 text-[12px] text-ink-soft">Police clearance verified · ID confirmed · Ongoing review</p>
-                </div>
+            <p className="mt-8 max-w-[62ch] text-[16.5px] leading-relaxed text-ink">
+              So we built the opposite. The map is only as good as the people keeping it — which means keeping it
+              has to be worth something.
+            </p>
+          </div>
+        </section>
+
+        {/* ─────────────── 3 · THE LOOP ─────────────── */}
+        <section className="section border-b border-ink/10 bg-paper-warm">
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-[52ch]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-deep-2">How it works</p>
+                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink">
+                  Four steps. The first one takes a minute.
+                </h2>
               </div>
-              <div className="flex items-center gap-7">
-                <img src="/images/assitej/assitej-sa-logo.png" alt="ASSITEJ South Africa" className="h-9 w-auto object-contain opacity-100" />
-                <img src="/images/basa/basa-logo.png" alt="Business and Arts South Africa" className="h-6 w-auto object-contain opacity-100" />
-                <Link href="/safeguarding" className="whitespace-nowrap text-xs font-semibold text-teal-deep-2 hover:text-teal">
-                  Learn more →
-                </Link>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                Referral → draft → claim → maintain
+              </p>
+            </div>
+
+            <div className="mt-9 overflow-hidden rounded-2xl border border-ink/12 bg-paper">
+              <p className="hidden border-b border-ink/10 bg-paper-warm/60 px-5 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-faint sm:block">
+                One real profile, all the way round — Paternoster Swim School
+              </p>
+              <ol className="grid divide-y divide-ink/10 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+                {steps.map((s) => (
+                  <li key={s.n} className="flex flex-col p-5">
+                    <span className="font-mono text-[11px] tracking-[0.16em] text-gold-deep-2">{s.n}</span>
+                    <h3 className="mt-2.5 text-[17px] font-bold leading-tight text-ink">{s.title}</h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-ink-soft">{s.body}</p>
+                    <p className="mt-auto flex items-start gap-1.5 border-t border-dashed border-ink/15 pt-2.5 text-[11px] leading-snug text-teal-deep-2">
+                      <span aria-hidden="true">→</span>
+                      {s.eg}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <p className="flex items-center gap-3 border-t-2 border-dashed border-teal/35 bg-teal/[0.07] px-5 py-3.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal text-paper"
+                >
+                  ↺
+                </span>
+                <span className="text-[13px] leading-snug text-ink">
+                  Then it starts again. The next person you recommend becomes pin two — and the map grows without
+                  a single sales call.
+                </span>
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-teal/25 bg-teal/[0.06] px-5 py-4">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal text-paper">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <p className="text-[14px] leading-relaxed text-ink">
+                <strong className="font-semibold">The first time you visit, you add something.</strong> Everything
+                ILALI has built so far is what you unlock once you have.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ─────────────── 4 · THE PILOT ─────────────── */}
+        <section className="section border-b border-ink/10 bg-paper">
+          <div className="wrap">
+            <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-deep-2">The pilot</p>
+                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink">
+                  The West Coast first, with ASSITEJ.
+                </h2>
+                <p className="mt-4 max-w-[44ch] text-[15.5px] leading-relaxed text-ink-soft">
+                  Arts and culture across twelve towns, from Saldanha up to the Cederberg. Llewelyn&apos;s network
+                  opens the door and the community does the mapping — one week per town.
+                </p>
+
+                <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-ink/10 pt-5">
+                  <div>
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint">Pilot target</dt>
+                    <dd className="mt-1 font-display text-[26px] font-extrabold leading-none text-ink">300</dd>
+                    <dd className="mt-1 text-[11.5px] text-ink-soft">providers mapped</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint">Towns</dt>
+                    <dd className="mt-1 font-display text-[26px] font-extrabold leading-none text-ink">12</dd>
+                    <dd className="mt-1 text-[11.5px] text-ink-soft">Saldanha → Cederberg</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint">Opens</dt>
+                    <dd className="mt-1 font-display text-[26px] font-extrabold leading-none text-ink">Dec</dd>
+                    <dd className="mt-1 text-[11.5px] text-ink-soft">for the holidays</dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-[11px] text-ink-faint">
+                  Pilot targets, not results. The real numbers go up as they land.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-ink/10 bg-paper-warm p-4 sm:p-6">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-faint">
+                  Coverage · this week
+                </p>
+                <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
+                  {towns.map((t) => (
+                    <li key={t.name} className="flex items-center gap-2">
+                      <span
+                        className={`h-[7px] w-[7px] shrink-0 rounded-full ${
+                          t.live ? "bg-teal ring-2 ring-gold" : "bg-ink/20"
+                        }`}
+                      />
+                      <span className={`text-[12.5px] ${t.live ? "font-semibold text-ink" : "text-ink-soft"}`}>
+                        {t.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-ink/10 pt-3 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-faint">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-[7px] w-[7px] rounded-full bg-teal ring-2 ring-gold" /> Mapping now
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-[7px] w-[7px] rounded-full bg-ink/20" /> Opens next
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ───── 2 · THE MOMENT — one term on one page ───── */}
-        <section
-          className="section border-b border-ink/10 bg-paper-warm"
-          aria-labelledby="moment-title"
-          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
-        >
-          <div
-            className="layer"
-            aria-hidden="true"
-            style={{
-              background: "radial-gradient(ellipse 55% 45% at 50% 0%, var(--color-teal) 0%, transparent 62%)",
-              opacity: 0.07,
-            }}
-          />
+        {/* ─────────────── 5 · WHY PEOPLE DO IT ─────────────── */}
+        <section className="section border-b border-ink/10 bg-paper-warm">
           <div className="wrap">
-            <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <span className="inline-flex items-center gap-2.5 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-gold-deep-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold" /> The whole term, settled
-                </span>
-                <h2 id="moment-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
-                  One term. Every Tuesday accounted for.
+            <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+              <div className="max-w-[46ch]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-deep-2">Why people do it</p>
+                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink">
+                  Contributing should feel like it counts.
                 </h2>
-                <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-ink-soft">
-                  This is the moment it clicks: the week is planned, the drive is sane, and nothing clashes.
-                  Same map, same reviews, one household calendar.
+                <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
+                  Not a leaderboard. Not points for the sake of it. A record of who keeps this town&apos;s map
+                  honest — and something back for the time.
                 </p>
-                <Link href="/home" className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-teal-deep-2 hover:text-teal">
-                  Build my term planner →
-                </Link>
+
+                <div className="mt-6 max-w-sm rounded-xl border border-ink/15 bg-paper p-4 font-mono text-[11px] leading-relaxed text-ink-soft">
+                  <div className="flex items-center justify-between border-b border-dashed border-ink/15 pb-2 text-[9.5px] uppercase tracking-[0.14em] text-ink-faint">
+                    <span>Contribution receipt</span>
+                    <span>W/C 09</span>
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-3">
+                    <span className="truncate text-ink">Paternoster Swim School</span>
+                    <span className="shrink-0 font-bold text-teal-deep-2">+100</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="truncate text-ink">Langebaan — parking note</span>
+                    <span className="shrink-0 font-bold text-teal-deep-2">+25</span>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between border-t border-dashed border-ink/15 pt-2 text-[9.5px] uppercase tracking-[0.14em] text-ink-faint">
+                    <span>Ubuntu Rewards</span>
+                    <span className="text-ink">+125 this week</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-gold/35 bg-white shadow-[0_24px_60px_rgba(16,49,46,0.10)]">
-                <div className="flex items-center justify-between border-b border-gold/25 bg-gradient-to-b from-gold/5 to-gold/2 px-5 py-4">
-                  <span className="font-display text-[15px] font-bold text-ink">TERM 2 · WEEK 6</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold-deep-2">CPT · SOUTH</span>
-                </div>
-                {plannerRows.map((row) => (
-                  <div
-                    key={row.day}
-                    className="grid grid-cols-[76px_1fr] items-center gap-x-4 gap-y-1 border-b border-ink/10 px-5 py-[18px] last:border-b-0 sm:grid-cols-[76px_1fr_auto]"
-                  >
-                    <span className="font-mono text-xs text-gold-deep-2">{row.day}</span>
-                    <div>
-                      <div className="text-[15px] font-semibold text-ink">{row.name}</div>
-                      <div className="mt-0.5 text-xs text-ink-soft">{row.meta}</div>
+              <div className="flex flex-col gap-3">
+                {rewards.map((r) => (
+                  <div key={r.title} className="rounded-2xl border border-ink/10 bg-paper p-5">
+                    <div className="flex items-center gap-3">
+                      <h3 className="text-[17px] font-bold text-ink">{r.title}</h3>
+                      <span className="h-px flex-1 bg-ink/10" />
                     </div>
-                    <span className={`col-[2] mt-1 justify-self-start whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] sm:col-auto sm:mt-0 ${row.badgeClass}`}>
-                      {row.badge}
-                    </span>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">{r.body}</p>
                   </div>
                 ))}
               </div>
@@ -274,231 +443,149 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ───── 3 · HOW ILALI WORKS ───── */}
-        <section
-          className="section border-b border-ink/10 bg-paper"
-          aria-labelledby="how-title"
-          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
-        >
+        {/* ─────────────── 6 · FOR PROVIDERS ─────────────── */}
+        <section className="section border-b border-ink/10 bg-ink text-paper">
           <div className="wrap">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div>
-                <span className="inline-flex items-center gap-2.5 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-purple" /> Three simple steps
-                </span>
-                <h2 id="how-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
-                  How ILALI works
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">Coaches, clubs and studios</p>
+                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-paper">
+                  You may already be on the map. Claim it.
                 </h2>
-                <p className="mb-7 mt-3 max-w-[52ch] text-[16px] leading-relaxed text-ink-soft">
-                  From sideline to schedule in three touches — find it, compare it, contact the provider.
+                <p className="mt-4 max-w-[46ch] text-[15.5px] leading-relaxed text-paper/75">
+                  Somebody recommended you — that is why you are here. Claim the profile and it is yours. No long
+                  form, and no fee to be listed.
                 </p>
-                <div className="flex flex-col gap-6">
-                  {steps.map((step) => (
-                    <div key={step.num} className="flex gap-5">
-                      <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border font-mono text-[13px] ${step.numClass}`}>
-                        {step.num}
-                      </span>
-                      <div>
-                        <h3 className="mb-1.5 font-display text-[19px] font-bold text-ink">{step.title}</h3>
-                        <p className="text-[14.5px] leading-relaxed text-ink-soft">{step.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <Link href="/how-it-works" className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-teal-deep-2 hover:text-teal">
-                  Learn more about how ILALI works →
-                </Link>
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/10 pt-5">
-                  {["Free to browse", "No credit card", "Direct contact with providers"].map((item) => (
-                    <span key={item} className="flex items-center gap-2 text-[13px] text-ink-soft">
-                      <span className="text-teal-deep-2">✓</span>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
 
-              <div className="relative">
-                <Image
-                  src="/images/hero/art-studio.jpg"
-                  alt="Children painting at an art studio"
-                  width={560}
-                  height={420}
-                  className="aspect-[4/3] w-full rounded-2xl border border-ink/10 object-cover saturate-[1.05]"
-                />
-                <div className="absolute -bottom-5 left-5 rounded-xl border border-ink/10 bg-white px-4 py-3 shadow-[0_16px_40px_rgba(16,49,46,0.12)]">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">This week</p>
-                  <p className="mt-0.5 font-display text-[17px] font-bold text-ink">3 activities · 1 suburb</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ───── 4 · PROVIDER ───── */}
-        <section
-          className="section border-b border-ink/10 bg-paper-warm"
-          aria-labelledby="provider-title"
-          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
-        >
-          <div className="wrap">
-            <div className="max-w-[640px]">
-              <h2 id="provider-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
-                Are you a <span className="text-gold-deep-2">provider?</span>
-              </h2>
-              <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
-                List your activities and reach Cape Town families who are actively searching.
-                Describe your activity and we&apos;ll build your listing for you — no website needed.
-              </p>
-            </div>
-
-            <div className="mt-8 grid items-center gap-8 rounded-3xl border border-teal/30 bg-white p-7 sm:p-9 lg:grid-cols-[1.4fr_1fr]">
-              <div>
-                <ul className="flex flex-col gap-3.5">
+                <ul className="mt-6 flex flex-col gap-2.5">
                   {[
-                    "A listing page families can find, with your photos and times",
-                    "Real reviews from verified parents — no anonymous ratings",
-                    "One dashboard for enquiries, trials, and term bookings",
-                  ].map((line) => (
-                    <li key={line} className="flex items-start gap-3 text-[15px] leading-relaxed text-ink">
-                      <span className="mt-0.5 text-teal-deep-2">✓</span>
-                      {line}
+                    "Five questions, not fifty.",
+                    "Round two is optional — and it earns points.",
+                    "Tools beyond the listing — lift clubs, shared gear, your own admin.",
+                  ].map((b) => (
+                    <li key={b} className="flex items-start gap-2.5 text-[14px] text-paper/85">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                      {b}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-7 flex flex-wrap gap-3.5">
-                  <Link
-                    href="/for-providers"
-                    className="inline-flex items-center rounded-[10px] bg-gold px-7 py-4 text-sm font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-colors hover:bg-[#FFB84D]"
-                  >
-                    Learn about listing →
-                  </Link>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link
                     href="/providers/signup"
-                    className="inline-flex items-center rounded-[10px] border border-ink/15 px-7 py-4 text-sm font-semibold text-ink transition-colors hover:border-teal hover:text-teal-deep-2"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-paper px-6 text-[15px] font-semibold text-ink transition-colors hover:bg-gold"
                   >
-                    List your activity
+                    Claim your profile
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/for-providers"
+                    className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-paper/25 px-6 text-[15px] font-semibold text-paper transition-colors hover:border-paper/60"
+                  >
+                    What you get
                   </Link>
                 </div>
               </div>
-              <Image
-                src="/images/hero/art-studio.jpg"
-                alt="Children painting at an art studio"
-                width={400}
-                height={300}
-                className="aspect-[4/3] w-full rounded-2xl border border-ink/10 object-cover"
-              />
-            </div>
-          </div>
-        </section>
 
-        {/* ───── 5 · FINAL CTA ───── */}
-        <section
-          className="section border-b border-ink/10 bg-paper"
-          aria-labelledby="cta-title"
-          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
-        >
-          <div className="wrap">
-            <div className="max-w-[720px]">
-              <h2 id="cta-title" className="font-display text-[clamp(2.3rem,4.6vw,3.6rem)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink">
-                Ready to find your child&apos;s next <span className="text-gold-deep-2">adventure?</span>
-              </h2>
-              <p className="mt-4 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft">
-                Browse vetted activities, read real reviews, and find the perfect match for your child — all in one place.
-              </p>
-              <div className="mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center">
-                <Link
-                  href="/home"
-                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-9 py-4 text-[15px] font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-colors hover:bg-[#FFB84D]"
-                >
-                  Browse Activities
-                  <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} />
-                </Link>
-                <Link
-                  href="/auth/signup"
-                  className="inline-flex items-center justify-center rounded-[10px] border border-ink/15 px-9 py-4 text-[15px] font-semibold text-ink transition-colors hover:border-teal hover:text-teal-deep-2"
-                >
-                  Create Free Account
-                </Link>
-              </div>
-            </div>
-
-            <div className="mt-10 grid gap-6 border-t border-ink/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
-              {ctaStats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="font-display text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none text-ink">{stat.value}</p>
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">{stat.label}</p>
+              <div className="rounded-2xl border border-paper/15 bg-paper/[0.06] p-6">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-paper/50">
+                  Draft profile · not yet claimed
+                </p>
+                <p className="mt-3 font-display text-[22px] font-bold text-paper">Paternoster Swim School</p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper/45">
+                  33.01°S · 18.05°E · Arts &amp; culture pilot
+                </p>
+                <div className="mt-5 space-y-2.5 border-t border-paper/15 pt-4">
+                  {[
+                    ["Recommended by", "3 parents"],
+                    ["Drafted from", "1 poster photo"],
+                    ["Questions to claim", "5"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex items-center justify-between gap-4 text-[12.5px]">
+                      <span className="text-paper/55">{k}</span>
+                      <span className="font-semibold text-paper">{v}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+                <p className="mt-4 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-gold">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                  New pin · this week
+                </p>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* ───── FOOTER — a closing screen ───── */}
+      {/* ─────────────── 7 · NOMINATE ─────────────── */}
       <footer className="closing border-t border-ink/10 bg-paper-warm">
-        <div className="wrap">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="wrap flex h-full flex-col justify-center py-12">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <div className="flex items-center gap-2.5">
-                <img src="/images/brand/ilali-logo-76-t.png" alt="ILALI" width={44} height={44} className="h-11 w-11" />
-                <span className="font-display text-[20px] font-extrabold text-ink">ILALI</span>
-              </div>
-              <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-ink-soft">
-                Cape Town&apos;s community map of vetted kids&apos; activities. Built with parents, for parents.
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-deep-2">Next town</p>
+              <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink">
+                Which town should we map next?
+              </h2>
+              <p className="mt-4 max-w-[46ch] text-[15.5px] leading-relaxed text-ink-soft">
+                We map one town at a time, properly. Tell us where your kids do their thing and we will come with
+                the campaign.
               </p>
-              <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">
-                Proudly South African
-              </p>
+              <Link
+                href="/contact"
+                className="mt-7 inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-ink px-6 text-[15px] font-semibold text-paper transition-colors hover:bg-teal-deep-2"
+              >
+                Nominate your town
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
 
-            {[
-              {
-                title: "For parents",
-                links: [
-                  { label: "Browse activities", href: "/home" },
-                  { label: "The map", href: "/map" },
-                  { label: "Term planner", href: "/home" },
-                  { label: "Safeguarding", href: "/safeguarding" },
-                ],
-              },
-              {
-                title: "For providers",
-                links: [
-                  { label: "Why list with us", href: "/for-providers" },
-                  { label: "Create a listing", href: "/providers/signup" },
-                  { label: "Provider portal", href: "/provider" },
-                  { label: "How it works", href: "/how-it-works" },
-                ],
-              },
-              {
-                title: "Company",
-                links: [
-                  { label: "About ILALI", href: "/about" },
-                  { label: "Contact", href: "/contact" },
-                  { label: "Privacy", href: "/privacy" },
-                  { label: "Terms", href: "/terms" },
-                ],
-              },
-            ].map((col) => (
-              <div key={col.title}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">{col.title}</p>
-                <ul className="mt-4 flex flex-col gap-2.5">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <Link href={link.href} className="text-[14px] text-ink-soft transition-colors hover:text-teal-deep-2">
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 gap-x-8 gap-y-6">
+              {[
+                {
+                  title: "Explore",
+                  links: [
+                    { label: "The map", href: "/map" },
+                    { label: "How it works", href: "/how-it-works" },
+                    { label: "Safeguarding", href: "/safeguarding" },
+                    { label: "About ILALI", href: "/about" },
+                  ],
+                },
+                {
+                  title: "Get involved",
+                  links: [
+                    { label: "For providers", href: "/for-providers" },
+                    { label: "Claim a profile", href: "/providers/signup" },
+                    { label: "Contact", href: "/contact" },
+                    { label: "Terms", href: "/terms" },
+                  ],
+                },
+              ].map((col) => (
+                <div key={col.title}>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">{col.title}</p>
+                  <ul className="mt-4 flex flex-col gap-2.5">
+                    {col.links.map((l) => (
+                      <li key={l.label}>
+                        <Link
+                          href={l.href}
+                          className="text-[14px] text-ink-soft transition-colors hover:text-teal-deep-2"
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-ink-faint">&copy; {new Date().getFullYear()} Arts4Youth · ILALI is a Digital Wave Tech build</p>
-            <p className="text-xs text-ink-faint">Cape Town · South Africa</p>
+          <div className="mt-10 flex flex-col gap-2 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+              ILALI · a Digital Wave Tech build · Arts4Youth
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+              West Coast · 33.01°S 18.05°E · {new Date().getFullYear()}
+            </p>
           </div>
         </div>
       </footer>

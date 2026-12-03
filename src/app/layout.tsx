@@ -55,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full scroll-smooth">
+    <html lang="en" className="m-enter h-full scroll-smooth">
       <body className="min-h-full flex flex-col bg-paper text-ink antialiased">
         <SavedProvider>{children}</SavedProvider>
       </body>

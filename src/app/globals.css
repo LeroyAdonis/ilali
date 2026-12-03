@@ -73,9 +73,19 @@ body {
 
 /* Focus visibility — visible ring on keyboard focus only (WCAG 2.4.7) */
 :focus-visible {
-  outline: 2px solid var(--color-teal);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
   border-radius: 4px;
+  box-shadow: 0 0 0 6px rgba(246, 166, 41, 0.55);
+}
+
+/* `focus:outline-none` must never leave a control invisible on keyboard focus.
+   The ring is restored with the same strength as the global rule. */
+.focus\:outline-none:focus,
+.focus\:outline-none:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(246, 166, 41, 0.55);
 }
 
 /* Touch targets — min 44px for buttons, nav links, header/footer links (WCAG 2.5.5).
@@ -296,5 +306,190 @@ body {
   }
   50% {
     opacity: 0.45;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   LAYOUT CONTRACT — one container, screen-height sections.
+   Every landing section is exactly one screen (--h: 2 for two screens).
+   The nav and every section share .wrap, so the page has one margin.
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --nav-h: 68px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+@media (max-width: 1320px) {
+  .wrap {
+    max-width: none;
+    padding-inline: clamp(16px, 5vw, 40px);
+  }
+}
+
+/* Hero: the nav draws over it, so it starts at 0 and ends at the fold */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  padding-top: var(--nav-h);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* The wash under the words: calm on a phone, open on desktop */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 250, 0.96) 0%,
+    rgba(255, 253, 250, 0.93) 68%,
+    rgba(255, 253, 250, 0.55) 100%
+  );
+}
+@media (min-width: 640px) {
+  .hero::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(255, 253, 250, 0.97) 0%,
+        rgba(255, 253, 250, 0.9) 34%,
+        rgba(255, 253, 250, 0.42) 62%,
+        rgba(255, 253, 250, 0.06) 100%
+      ),
+      linear-gradient(0deg, rgba(255, 253, 250, 0.55) 0%, transparent 42%);
+  }
+}
+
+/* A section is one screen, or two with --h: 2.
+   The hero is sized 100svh minus the in-flow nav so it ends at the fold;
+   the sections after it are full viewports (100svh) and land on the grid. */
+.section {
+  position: relative;
+  height: calc(var(--h, 1) * 100svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--padt, 128px) var(--padb, 128px);
+  overflow: hidden;
+}
+.section > .wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Backgrounds are layers; they never take flow space */
+.section > .layer,
+.hero > .layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Footer closes the page as a screen of its own */
+footer.closing {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 128px;
+  overflow: hidden;
+}
+footer.closing > .wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Phone: sections grow with their content, never collide */
+@media (max-width: 640px) {
+  .section {
+    height: auto;
+    min-height: calc(var(--hm, 1) * 100svh);
+    padding-block: var(--padt-m, 72px) var(--padb-m, 72px);
+  }
+  footer.closing {
+    height: auto;
+    padding-block: 64px;
+  }
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding-block: 40px;
+    padding-top: var(--nav-h);
+  }
+}
+
+/* ── The hero's moment: cursor spotlight + one entrance ──────────────── */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.m-enter .hero-enter > .wrap > * {
+  animation: hero-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mo-cs {
+  --mo-x: 72%;
+  --mo-y: 28%;
+  --mo-r: 420px;
+  position: relative;
+  isolation: isolate;
+}
+.mo-cs > .mo-cs__light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+  background: radial-gradient(
+    var(--mo-r) circle at var(--mo-x) var(--mo-y),
+    var(--mo-light, rgba(255, 253, 250, 0.42)),
+    transparent 72%
+  );
+}
+.mo-cs > .mo-cs__light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(16, 49, 46, 0.22) 1px, transparent 1.6px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+  -webkit-mask-image: radial-gradient(
+    calc(var(--mo-r) * 0.9) circle at var(--mo-x) var(--mo-y),
+    #000,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    calc(var(--mo-r) * 0.9) circle at var(--mo-x) var(--mo-y),
+    #000,
+    transparent 72%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-enter .hero-enter > .wrap > * {
+    animation: none;
   }
 }

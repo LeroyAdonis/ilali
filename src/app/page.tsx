@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import ResponsiveImage from "@/components/ResponsiveImage";
 import Header from "@/components/Header";
+import HeroSpotlight from "@/components/landing/HeroSpotlight";
 import { HERO_IMAGES } from "@/lib/images";
 import Link from "next/link";
 import { ShieldCheck, Search, Users, ArrowRight } from "lucide-react";
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    icon: <ShieldCheck className="h-6 w-6" />,
-    iconClass: "bg-teal/10 text-teal-deep",
+    icon: <ShieldCheck className="h-5 w-5" />,
+    iconClass: "bg-teal/10 text-teal-deep-2",
     accentBar: "bg-teal",
     title: "Every provider is vetted",
     desc: "Background-checked, ID-verified, and reviewed by real families. Child safety comes first.",
@@ -29,8 +29,8 @@ const features = [
     tagClass: "text-teal-deep-2",
   },
   {
-    icon: <Search className="h-6 w-6" />,
-    iconClass: "bg-purple/10 text-purple",
+    icon: <Search className="h-5 w-5" />,
+    iconClass: "bg-purple/10 text-purple-deep",
     accentBar: "bg-purple",
     title: "Find the right fit",
     desc: "Search by age, suburb, category, or price. Tell our AI what you need and get matched in seconds.",
@@ -38,8 +38,8 @@ const features = [
     tagClass: "text-purple-deep",
   },
   {
-    icon: <Users className="h-6 w-6" />,
-    iconClass: "bg-gold/15 text-gold-deep",
+    icon: <Users className="h-5 w-5" />,
+    iconClass: "bg-gold/15 text-gold-deep-2",
     accentBar: "bg-gold",
     title: "Real community reviews",
     desc: "Built with ASSITEJ SA and BASA. Read real reviews from Cape Town families, and leave your own.",
@@ -53,345 +53,455 @@ const steps = [
     num: "01",
     title: "Search",
     desc: "Browse activities by category, age group, location, or price range.",
-    numClass: "text-teal-deep border-teal/50 bg-teal/10",
+    numClass: "text-teal-deep-2 border-teal/50 bg-teal/10",
   },
   {
     num: "02",
     title: "Compare",
     desc: "Read real reviews, check vetting badges, and find the perfect fit for your child.",
-    numClass: "text-purple border-purple/50 bg-purple/10",
+    numClass: "text-purple-deep border-purple/50 bg-purple/10",
   },
   {
     num: "03",
     title: "Get in touch",
     desc: "Contact the provider directly to book a trial or sign up. No middleman.",
-    numClass: "text-gold-deep border-gold/50 bg-gold/10",
+    numClass: "text-gold-deep-2 border-gold/50 bg-gold/10",
   },
 ];
 
 const plannerRows = [
-  { day: "MON 14:00", name: "Swimming — Aqua Tots", meta: "Ages 4-6 · Claremont", badge: "R220/wk", badgeClass: "border-teal/40 text-teal-deep" },
-  { day: "TUE 15:30", name: "Junior Coding Club", meta: "Ages 7-10 · Observatory", badge: "R180/wk", badgeClass: "border-teal/40 text-teal-deep" },
-  { day: "THU 16:00", name: "Football — Stars Academy", meta: "Ages 6-12 · Pinelands", badge: "R200/wk", badgeClass: "border-purple/40 text-purple" },
-  { day: "SAT 09:00", name: "Art & Craft Studio", meta: "Ages 5-12 · Gardens", badge: "★ MATCH", badgeClass: "border-gold/50 text-gold-deep" },
+  { day: "MON 14:00", name: "Swimming — Aqua Tots", meta: "Ages 4-6 · Claremont", badge: "R220/wk", badgeClass: "border-teal/40 text-teal-deep-2" },
+  { day: "TUE 15:30", name: "Junior Coding Club", meta: "Ages 7-10 · Observatory", badge: "R180/wk", badgeClass: "border-teal/40 text-teal-deep-2" },
+  { day: "WED 16:00", name: "Pottery — Clay Club", meta: "Ages 8-12 · Woodstock", badge: "R190/wk", badgeClass: "border-purple/40 text-purple-deep" },
+  { day: "THU 16:00", name: "Football — Stars Academy", meta: "Ages 6-12 · Pinelands", badge: "R200/wk", badgeClass: "border-purple/40 text-purple-deep" },
+  { day: "FRI 15:00", name: "Guitar — Sound Lab", meta: "Ages 9-14 · Sea Point", badge: "R210/wk", badgeClass: "border-teal/40 text-teal-deep-2" },
+  { day: "SAT 09:00", name: "Art & Craft Studio", meta: "Ages 5-12 · Gardens", badge: "★ MATCH", badgeClass: "border-gold/50 text-gold-deep-2" },
+];
+
+const ctaStats = [
+  { value: "2,341", label: "Activities mapped" },
+  { value: "847", label: "Vetted providers" },
+  { value: "12", label: "West Coast towns" },
+  { value: "12,034", label: "Cape Town families" },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink-soft antialiased">
-      {/* ───── NAV (shared Header — same nav as every page) ───── */}
-      <Header />
+    <>
+      <Header overlay />
 
-      <main className="flex-1">
-        {/* ───── HERO ───── */}
-        <section className="relative flex min-h-[85vh] items-center overflow-hidden border-b border-ink/10 bg-paper-warm">
-          <div className="absolute inset-0">
-            <ResponsiveImage
-              image={HERO_IMAGES.landing}
-              variant="hero"
-              priority
+      <main>
+        {/* ───── HERO — exactly one screen ───── */}
+        <section
+          className="hero mo-cs hero-enter border-b border-ink/10 bg-paper-warm"
+          data-enter="rise"
+          data-moment="cursor-spotlight"
+          data-moment-opts='{"rest":[0.72,0.28],"radius":420}'
+        >
+          <picture className="layer" style={{ zIndex: 0 }}>
+            <source media="(max-width: 640px)" srcSet={HERO_IMAGES.landing.mobileSrc} />
+            <img
+              src={HERO_IMAGES.landing.src}
+              alt=""
               className="h-full w-full object-cover object-center"
             />
-          </div>
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(255,253,250,0.97) 0%, rgba(255,253,250,0.88) 30%, rgba(255,253,250,0.30) 58%, rgba(255,253,250,0.04) 100%), linear-gradient(0deg, rgba(255,253,250,0.55) 0%, transparent 40%)",
-            }}
-          />
+          </picture>
 
-          {/* Vetted stamp — signature */}
-          <div
-            className="absolute right-[7%] top-auto bottom-[16%] z-[3] hidden sm:flex h-[124px] w-[124px] flex-col items-center justify-center rounded-full border-2 border-gold bg-paper/90 shadow-[0_12px_40px_rgba(16,49,46,0.12)] backdrop-blur-sm -rotate-[8deg]"
-            aria-hidden="true"
-          >
-            <span className="absolute inset-1.5 rounded-full border border-dashed border-teal/55" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-teal-deep -rotate-[8deg]">Vetted</span>
-            <span className="font-display text-[22px] font-extrabold text-gold-deep -rotate-[8deg]">★ ✓</span>
-            <span className="text-[9px] text-purple -rotate-[8deg]">every provider</span>
-          </div>
-
-          {/* Stamp — mobile: tucked top-right, smaller */}
-          <div
-            className="absolute right-[14px] top-[84px] z-[3] flex sm:hidden h-[84px] w-[84px] flex-col items-center justify-center rounded-full border-2 border-gold bg-paper/90 shadow-[0_12px_40px_rgba(16,49,46,0.12)] backdrop-blur-sm -rotate-[8deg]"
-            aria-hidden="true"
-          >
-            <span className="absolute inset-1 rounded-full border border-dashed border-teal/55" />
-            <span className="font-mono text-[7.5px] uppercase tracking-[0.18em] text-teal-deep -rotate-[8deg]">Vetted</span>
-            <span className="font-display text-[15px] font-extrabold text-gold-deep -rotate-[8deg]">★ ✓</span>
-            <span className="text-[7.5px] text-purple -rotate-[8deg]">every provider</span>
-          </div>
-
-          <div className="relative z-[2] w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
-            <div className="mx-auto max-w-7xl">
-              <span className="inline-flex items-center gap-2.5 pb-6 font-mono text-xs uppercase tracking-[0.18em] text-teal-deep">
-                <span className="text-gold text-sm leading-none">★</span> Cape Town, South Africa · Term 2
-                <span className="block h-px w-12 bg-teal/40" />
-              </span>
-              <h1 className="max-w-[12ch] font-display text-[clamp(2.75rem,6vw,5.5rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-ink sm:max-w-[12ch] sm:text-[clamp(2.75rem,6vw,5.5rem)]">
-                Find activities your <span className="text-gold-deep">kids</span> will <span className="text-teal">love</span>
-              </h1>
-              <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-ink-soft">
-                Cape Town&apos;s trusted place to find <strong className="text-ink font-semibold">safe, vetted</strong> extramural
-                activities for your kids. Every provider is background-checked, every review is from a
-                <strong className="text-ink font-semibold"> real family</strong>, and you can search by age, suburb, or price.
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
-                <Link
-                  href="/home"
-                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-9 py-4 text-[15px] font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-transform hover:bg-[#FFB84D] active:translate-y-px"
-                >
-                   Browse Activities
-                   <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} />
-                </Link>
-                <Link
-                  href="/for-providers"
-                  className="inline-flex items-center justify-center rounded-[10px] border border-ink/15 px-9 py-4 text-[15px] font-semibold text-ink hover:border-teal hover:text-teal-deep hover:bg-teal/5 transition-colors"
-                >
-                  I&apos;m a provider
-                </Link>
+          <div className="wrap relative z-[2] py-10 sm:py-16 lg:py-20">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+              <div>
+                <span className="inline-flex items-center gap-2.5 pb-5 font-mono text-xs uppercase tracking-[0.18em] text-teal-deep-2">
+                  <span className="text-sm leading-none text-gold-deep-2">★</span> Cape Town, South Africa · Term 2
+                  <span className="block h-px w-12 bg-teal/40" />
+                </span>
+                <h1 className="max-w-[13ch] font-display text-[clamp(2.2rem,5.4vw,5rem)] font-extrabold leading-[0.99] tracking-[-0.02em] text-ink">
+                  Find activities your <span className="text-gold-deep-2">kids</span> will <span className="text-teal-deep">love</span>
+                </h1>
+                <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-ink-soft">
+                  Cape Town&apos;s trusted place to find <strong className="font-semibold text-ink">safe, vetted</strong> extramural
+                  activities for your kids. Every provider is background-checked, every review is from a
+                  <strong className="font-semibold text-ink"> real family</strong>, and you can search by age, suburb, or price.
+                </p>
+                <div className="mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Link
+                    href="/home"
+                    className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-9 py-4 text-[15px] font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-transform hover:bg-[#FFB84D] active:translate-y-px"
+                  >
+                    Browse Activities
+                    <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} />
+                  </Link>
+                  <Link
+                    href="/for-providers"
+                    className="inline-flex items-center justify-center rounded-[10px] border border-ink/15 px-9 py-4 text-[15px] font-semibold text-ink transition-colors hover:border-teal hover:bg-teal/5 hover:text-teal-deep-2"
+                  >
+                    I&apos;m a provider
+                  </Link>
+                </div>
+                <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink-faint">
+                  <span className="text-[13px] text-teal-deep-2">✓</span> Free to browse and search
+                  <span className="text-ink/15">·</span>
+                  <span className="text-[13px] text-teal-deep-2">✓</span> Every provider is background-checked
+                  <span className="text-ink/15">·</span>
+                  <span className="text-[13px] text-teal-deep-2">✓</span> Cape Town owned and run
+                </p>
               </div>
-              <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink-faint">
-                <span className="text-teal-deep text-[13px]">✓</span> Free to browse and search
-                <span className="text-ink/15">·</span>
-                <span className="text-teal-deep text-[13px]">✓</span> Every provider is background-checked
-                <span className="text-ink/15">·</span>
-                <span className="text-teal-deep text-[13px]">✓</span> No credit card required
-              </p>
-            </div>
-          </div>
-        </section>
 
-        {/* ───── SAFEGUARDING TRUST BAR ───── */}
-        <section className="border-b border-ink/10 bg-paper-warm py-6">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
-              <div className="flex items-start sm:items-center gap-3 flex-1">
-                <span className="text-xl" role="img" aria-hidden="true">🛡️</span>
-                <div>
-                  <p className="text-sm font-bold text-ink">Every provider is background-checked</p>
-                  <p className="text-xs text-ink-faint mt-0.5">Police clearance verified · ID confirmed · Ongoing review</p>
+              {/* Vetted stamp — signature mark, set straight */}
+              <div className="hidden items-start justify-center pt-1 sm:flex" aria-hidden="true">
+                <div className="relative flex h-[136px] w-[136px] flex-col items-center justify-center rounded-full border-2 border-gold bg-paper/90 shadow-[0_12px_40px_rgba(16,49,46,0.12)] backdrop-blur-sm">
+                  <span className="absolute inset-1.5 rounded-full border border-dashed border-teal/55" />
+                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-teal-deep-2">Vetted</span>
+                  <span className="font-display text-[24px] font-extrabold text-gold-deep-2">★ ✓</span>
+                  <span className="text-[9px] text-purple-deep">every provider</span>
                 </div>
               </div>
-              <Link href="/safeguarding" className="text-xs font-semibold text-teal-deep hover:text-teal transition-colors shrink-0">
-                Learn more →
-              </Link>
             </div>
           </div>
+          <HeroSpotlight />
         </section>
 
-        {/* ───── TRUST BAR ───── */}
-        <section className="border-b border-ink/10 bg-white py-8">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-10 px-4 sm:px-6 lg:px-8">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-soft">
-              Built in partnership with
-            </span>
-            <img
-              src="/images/assitej/assitej-sa-logo.png"
-              alt="ASSITEJ South Africa"
-              className="h-9 w-auto object-contain opacity-80"
-            />
-            <img
-              src="/images/basa/basa-logo.png"
-              alt="Business and Arts South Africa"
-              className="h-6 w-auto object-contain opacity-80"
-            />
-          </div>
-        </section>
-
-        {/* ───── FEATURES ───── */}
-        <section className="border-b border-ink/10 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-[720px] mb-16">
-              <span className="inline-flex items-center gap-2.5 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep">
+        {/* ───── 1 · WHY FAMILIES CHOOSE ILALI ───── */}
+        <section
+          className="section border-b border-ink/10 bg-paper"
+          aria-labelledby="why-title"
+          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
+        >
+          <div className="wrap">
+            <div className="max-w-[720px]">
+              <span className="inline-flex items-center gap-2.5 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-teal" /> Why families choose ILALI
               </span>
-              <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+              <h2 id="why-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
                 Everything you need to find the right activity
               </h2>
-              <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
+              <p className="mt-3 max-w-[62ch] text-[16px] leading-relaxed text-ink-soft">
                 No more scrolling through Facebook groups or asking around. Everything&apos;s in one place, vetted and verified.
               </p>
             </div>
-            <div className="grid gap-5 md:grid-cols-3">
+
+            <div className="mt-8 grid gap-5 md:grid-cols-3">
               {features.map((f) => (
                 <div
                   key={f.title}
-                  className="relative overflow-hidden rounded-2xl border border-ink/10 bg-white p-8 transition-transform hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-[0_16px_40px_rgba(16,49,46,0.08)]"
+                  className="relative overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 transition-transform hover:-translate-y-0.5 hover:border-teal/40 hover:shadow-[0_16px_40px_rgba(16,49,46,0.08)]"
                 >
                   <span className={`absolute left-0 top-0 h-full w-1 ${f.accentBar}`} aria-hidden="true" />
-                  <span className={`mb-6 inline-flex h-[52px] w-[52px] items-center justify-center rounded-xl ${f.iconClass}`}>
+                  <span className={`mb-4 inline-flex h-[44px] w-[44px] items-center justify-center rounded-xl ${f.iconClass}`}>
                     {f.icon}
                   </span>
-                  <h3 className="mb-2.5 font-display text-[21px] font-bold text-ink">{f.title}</h3>
-                  <p className="text-[14.5px] leading-relaxed text-ink-soft">{f.desc}</p>
-                  <span className={`mt-4 inline-block font-mono text-[10px] uppercase tracking-[0.18em] ${f.tagClass}`}>
+                  <h3 className="mb-2 font-display text-[20px] font-bold text-ink">{f.title}</h3>
+                  <p className="text-[14px] leading-relaxed text-ink-soft">{f.desc}</p>
+                  <span className={`mt-3 inline-block font-mono text-[10px] uppercase tracking-[0.18em] ${f.tagClass}`}>
                     {f.tag}
                   </span>
                 </div>
               ))}
             </div>
+
+            <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-ink/10 bg-paper-warm px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-teal-deep-2" aria-hidden="true" />
+                <div>
+                  <p className="text-[14px] font-bold text-ink">Every provider is background-checked</p>
+                  <p className="mt-0.5 text-[12px] text-ink-soft">Police clearance verified · ID confirmed · Ongoing review</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-7">
+                <img src="/images/assitej/assitej-sa-logo.png" alt="ASSITEJ South Africa" className="h-9 w-auto object-contain opacity-100" />
+                <img src="/images/basa/basa-logo.png" alt="Business and Arts South Africa" className="h-6 w-auto object-contain opacity-100" />
+                <Link href="/safeguarding" className="whitespace-nowrap text-xs font-semibold text-teal-deep-2 hover:text-teal">
+                  Learn more →
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* ───── HOW IT WORKS / TERM PLANNER ───── */}
-        <section className="border-b border-ink/10 bg-paper-warm px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <span className="inline-flex items-center gap-2.5 pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Three simple steps
-              </span>
-              <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
-                How ILALI works
-              </h2>
-                <p className="mt-4 mb-8 max-w-[720px] text-[16px] leading-relaxed text-ink-soft">
-                From sideline to schedule in three touches — find it, compare it, contact the provider.
-              </p>
-              <div className="flex flex-col gap-7">
-                {steps.map((step) => (
-                  <div key={step.num} className="flex gap-5">
-                    <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border font-mono text-[13px] ${step.numClass}`}>
-                      {step.num}
-                    </span>
+        {/* ───── 2 · THE MOMENT — one term on one page ───── */}
+        <section
+          className="section border-b border-ink/10 bg-paper-warm"
+          aria-labelledby="moment-title"
+          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
+        >
+          <div
+            className="layer"
+            aria-hidden="true"
+            style={{
+              background: "radial-gradient(ellipse 55% 45% at 50% 0%, var(--color-teal) 0%, transparent 62%)",
+              opacity: 0.07,
+            }}
+          />
+          <div className="wrap">
+            <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+              <div>
+                <span className="inline-flex items-center gap-2.5 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-gold-deep-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold" /> The whole term, settled
+                </span>
+                <h2 id="moment-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                  One term. Every Tuesday accounted for.
+                </h2>
+                <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-ink-soft">
+                  This is the moment it clicks: the week is planned, the drive is sane, and nothing clashes.
+                  Same map, same reviews, one household calendar.
+                </p>
+                <Link href="/home" className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-teal-deep-2 hover:text-teal">
+                  Build my term planner →
+                </Link>
+              </div>
+
+              <div className="overflow-hidden rounded-2xl border border-gold/35 bg-white shadow-[0_24px_60px_rgba(16,49,46,0.10)]">
+                <div className="flex items-center justify-between border-b border-gold/25 bg-gradient-to-b from-gold/5 to-gold/2 px-5 py-4">
+                  <span className="font-display text-[15px] font-bold text-ink">TERM 2 · WEEK 6</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold-deep-2">CPT · SOUTH</span>
+                </div>
+                {plannerRows.map((row) => (
+                  <div
+                    key={row.day}
+                    className="grid grid-cols-[76px_1fr] items-center gap-x-4 gap-y-1 border-b border-ink/10 px-5 py-[18px] last:border-b-0 sm:grid-cols-[76px_1fr_auto]"
+                  >
+                    <span className="font-mono text-xs text-gold-deep-2">{row.day}</span>
                     <div>
-                      <h3 className="mb-1.5 font-display text-[19px] font-bold text-ink">{step.title}</h3>
-                      <p className="text-[14.5px] leading-relaxed text-ink-soft">{step.desc}</p>
+                      <div className="text-[15px] font-semibold text-ink">{row.name}</div>
+                      <div className="mt-0.5 text-xs text-ink-soft">{row.meta}</div>
                     </div>
+                    <span className={`col-[2] mt-1 justify-self-start whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] sm:col-auto sm:mt-0 ${row.badgeClass}`}>
+                      {row.badge}
+                    </span>
                   </div>
                 ))}
               </div>
-              <Link
-                href="/how-it-works"
-                className="mt-9 inline-flex items-center gap-2 text-[13px] font-semibold text-teal-deep hover:text-teal transition-colors"
-              >
-                Learn more about how ILALI works →
-              </Link>
-            </div>
-
-            {/* Term planner — signature structure */}
-            <div
-              className="overflow-hidden rounded-2xl border border-gold/35 bg-white shadow-[0_24px_60px_rgba(16,49,46,0.10)]"
-              aria-hidden="true"
-            >
-              <div className="flex items-center justify-between border-b border-gold/25 bg-gradient-to-b from-gold/5 to-gold/2 px-5 py-4">
-                <span className="font-display text-[15px] font-bold text-ink">TERM 2 · WEEK 6</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold-deep">CPT · SOUTH</span>
-              </div>
-              {plannerRows.map((row) => (
-                <div
-                  key={row.day}
-                  className="grid grid-cols-[72px_1fr] sm:grid-cols-[72px_1fr_auto] items-center gap-x-4 gap-y-1 border-b border-ink/10 px-5 py-5 last:border-b-0"
-                >
-                  <span className="font-mono text-xs text-gold-deep">{row.day}</span>
-                  <div>
-                    <div className="text-[15px] font-semibold text-ink">{row.name}</div>
-                    <div className="mt-0.5 text-xs text-ink-soft">{row.meta}</div>
-                  </div>
-                  <span className={`sm:col-auto col-[2] justify-self-start mt-[-6px] sm:mt-0 rounded-full border px-2.5 py-1 text-[10px] whitespace-nowrap ${row.badgeClass}`}>
-                    {row.badge}
-                  </span>
-                </div>
-              ))}
             </div>
           </div>
         </section>
 
-        {/* ───── PROVIDER TEASER ───── */}
-        <section className="border-b border-ink/10 px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <div className="relative grid items-center gap-10 overflow-hidden rounded-3xl border border-teal/30 bg-white p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:p-[60px]">
-              <span className="pointer-events-none absolute right-[5%] top-[8%] font-serif text-[130px] leading-none text-gold/10" aria-hidden="true">
-                ★
-              </span>
+        {/* ───── 3 · HOW ILALI WORKS ───── */}
+        <section
+          className="section border-b border-ink/10 bg-paper"
+          aria-labelledby="how-title"
+          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
+        >
+          <div className="wrap">
+            <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
-                <h2 className="font-display text-[clamp(2rem,3.5vw,2.8rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink">
-                  Are you a <span className="text-gold-deep">provider?</span>
+                <span className="inline-flex items-center gap-2.5 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-purple" /> Three simple steps
+                </span>
+                <h2 id="how-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                  How ILALI works
                 </h2>
-                <p className="mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-ink-soft">
-                  List your activities and reach Cape Town families who are actively searching.
-                  Describe your activity and we&apos;ll build your listing for you — no website needed.
+                <p className="mb-7 mt-3 max-w-[52ch] text-[16px] leading-relaxed text-ink-soft">
+                  From sideline to schedule in three touches — find it, compare it, contact the provider.
                 </p>
+                <div className="flex flex-col gap-6">
+                  {steps.map((step) => (
+                    <div key={step.num} className="flex gap-5">
+                      <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border font-mono text-[13px] ${step.numClass}`}>
+                        {step.num}
+                      </span>
+                      <div>
+                        <h3 className="mb-1.5 font-display text-[19px] font-bold text-ink">{step.title}</h3>
+                        <p className="text-[14.5px] leading-relaxed text-ink-soft">{step.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <Link href="/how-it-works" className="mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-teal-deep-2 hover:text-teal">
+                  Learn more about how ILALI works →
+                </Link>
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/10 pt-5">
+                  {["Free to browse", "No credit card", "Direct contact with providers"].map((item) => (
+                    <span key={item} className="flex items-center gap-2 text-[13px] text-ink-soft">
+                      <span className="text-teal-deep-2">✓</span>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative">
+                <Image
+                  src="/images/hero/art-studio.jpg"
+                  alt="Children painting at an art studio"
+                  width={560}
+                  height={420}
+                  className="aspect-[4/3] w-full rounded-2xl border border-ink/10 object-cover saturate-[1.05]"
+                />
+                <div className="absolute -bottom-5 left-5 rounded-xl border border-ink/10 bg-white px-4 py-3 shadow-[0_16px_40px_rgba(16,49,46,0.12)]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">This week</p>
+                  <p className="mt-0.5 font-display text-[17px] font-bold text-ink">3 activities · 1 suburb</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ───── 4 · PROVIDER ───── */}
+        <section
+          className="section border-b border-ink/10 bg-paper-warm"
+          aria-labelledby="provider-title"
+          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
+        >
+          <div className="wrap">
+            <div className="max-w-[640px]">
+              <h2 id="provider-title" className="font-display text-[clamp(2.1rem,4.2vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                Are you a <span className="text-gold-deep-2">provider?</span>
+              </h2>
+              <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
+                List your activities and reach Cape Town families who are actively searching.
+                Describe your activity and we&apos;ll build your listing for you — no website needed.
+              </p>
+            </div>
+
+            <div className="mt-8 grid items-center gap-8 rounded-3xl border border-teal/30 bg-white p-7 sm:p-9 lg:grid-cols-[1.4fr_1fr]">
+              <div>
+                <ul className="flex flex-col gap-3.5">
+                  {[
+                    "A listing page families can find, with your photos and times",
+                    "Real reviews from verified parents — no anonymous ratings",
+                    "One dashboard for enquiries, trials, and term bookings",
+                  ].map((line) => (
+                    <li key={line} className="flex items-start gap-3 text-[15px] leading-relaxed text-ink">
+                      <span className="mt-0.5 text-teal-deep-2">✓</span>
+                      {line}
+                    </li>
+                  ))}
+                </ul>
                 <div className="mt-7 flex flex-wrap gap-3.5">
                   <Link
                     href="/for-providers"
-                    className="inline-flex items-center rounded-[10px] bg-gold px-7 py-3.5 text-sm font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] hover:bg-[#FFB84D] transition-colors"
+                    className="inline-flex items-center rounded-[10px] bg-gold px-7 py-4 text-sm font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-colors hover:bg-[#FFB84D]"
                   >
                     Learn about listing →
                   </Link>
                   <Link
                     href="/providers/signup"
-                    className="inline-flex items-center rounded-[10px] border border-ink/15 px-7 py-3.5 text-sm font-semibold text-ink hover:border-teal hover:text-teal-deep transition-colors"
+                    className="inline-flex items-center rounded-[10px] border border-ink/15 px-7 py-4 text-sm font-semibold text-ink transition-colors hover:border-teal hover:text-teal-deep-2"
                   >
                     List your activity
                   </Link>
                 </div>
               </div>
-              <div className="flex items-center justify-center">
-                <Image
-                  src="/images/hero/art-studio.jpg"
-                  alt="Children painting at an art studio"
-                  width={400}
-                  height={300}
-                  className="aspect-[4/3] w-full max-w-[400px] rounded-2xl border border-ink/10 object-cover saturate-[1.05]"
-                />
-              </div>
+              <Image
+                src="/images/hero/art-studio.jpg"
+                alt="Children painting at an art studio"
+                width={400}
+                height={300}
+                className="aspect-[4/3] w-full rounded-2xl border border-ink/10 object-cover"
+              />
             </div>
           </div>
         </section>
 
-        {/* ───── FINAL CTA ───── */}
-        <section className="px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
-          <div className="mx-auto max-w-7xl text-center">
-            <h2 className="mx-auto max-w-[18ch] font-display text-[clamp(2.6rem,5.5vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink">
-              Ready to find your child&apos;s next <span className="text-gold-deep">adventure?</span>
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-[16px] text-ink-soft">
-              Browse vetted activities, read real reviews, and find the perfect match for your child — all in one place.
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-              <Link
-                href="/home"
-                className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-9 py-4 text-[15px] font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] hover:bg-[#FFB84D] transition-colors"
-              >
-                Browse Activities
-                <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} />
-              </Link>
-              <Link
-                href="/auth/signup"
-                className="inline-flex items-center justify-center rounded-[10px] border border-ink/15 px-9 py-4 text-[15px] font-semibold text-ink hover:border-teal hover:text-teal-deep transition-colors"
-              >
-                Create Free Account
-              </Link>
+        {/* ───── 5 · FINAL CTA ───── */}
+        <section
+          className="section border-b border-ink/10 bg-paper"
+          aria-labelledby="cta-title"
+          style={{ "--h": "1", "--padt": "128px", "--padb": "128px" } as React.CSSProperties}
+        >
+          <div className="wrap">
+            <div className="max-w-[720px]">
+              <h2 id="cta-title" className="font-display text-[clamp(2.3rem,4.6vw,3.6rem)] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink">
+                Ready to find your child&apos;s next <span className="text-gold-deep-2">adventure?</span>
+              </h2>
+              <p className="mt-4 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft">
+                Browse vetted activities, read real reviews, and find the perfect match for your child — all in one place.
+              </p>
+              <div className="mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center">
+                <Link
+                  href="/home"
+                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-9 py-4 text-[15px] font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-colors hover:bg-[#FFB84D]"
+                >
+                  Browse Activities
+                  <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} />
+                </Link>
+                <Link
+                  href="/auth/signup"
+                  className="inline-flex items-center justify-center rounded-[10px] border border-ink/15 px-9 py-4 text-[15px] font-semibold text-ink transition-colors hover:border-teal hover:text-teal-deep-2"
+                >
+                  Create Free Account
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-6 border-t border-ink/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+              {ctaStats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-display text-[clamp(1.8rem,3vw,2.4rem)] font-extrabold leading-none text-ink">{stat.value}</p>
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
       </main>
 
-      {/* ───── FOOTER ───── */}
-      <footer className="border-t border-ink/10 bg-paper-warm px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-            <div className="flex items-center gap-2.5">
-              <img
-                src="/images/brand/ilali-logo-76-t.png"
-                alt="ILALI"
-                width={40}
-                height={40}
-                className="h-10 w-10"
-              />
-              <span className="font-display text-[17px] font-extrabold text-ink">ILALI</span>
+      {/* ───── FOOTER — a closing screen ───── */}
+      <footer className="closing border-t border-ink/10 bg-paper-warm">
+        <div className="wrap">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <img src="/images/brand/ilali-logo-76-t.png" alt="ILALI" width={44} height={44} className="h-11 w-11" />
+                <span className="font-display text-[20px] font-extrabold text-ink">ILALI</span>
+              </div>
+              <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-ink-soft">
+                Cape Town&apos;s community map of vetted kids&apos; activities. Built with parents, for parents.
+              </p>
+              <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">
+                Proudly South African
+              </p>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-ink-faint">
-              <Link href="/about" className="hover:text-teal-deep transition-colors">About</Link>
-              <Link href="/contact" className="hover:text-teal-deep transition-colors">Contact</Link>
-              <Link href="/privacy" className="hover:text-teal-deep transition-colors">Privacy</Link>
-              <Link href="/terms" className="hover:text-teal-deep transition-colors">Terms</Link>
-              <span className="text-ink-faint">&copy; {new Date().getFullYear()} Arts4Youth</span>
-            </div>
+
+            {[
+              {
+                title: "For parents",
+                links: [
+                  { label: "Browse activities", href: "/home" },
+                  { label: "The map", href: "/map" },
+                  { label: "Term planner", href: "/home" },
+                  { label: "Safeguarding", href: "/safeguarding" },
+                ],
+              },
+              {
+                title: "For providers",
+                links: [
+                  { label: "Why list with us", href: "/for-providers" },
+                  { label: "Create a listing", href: "/providers/signup" },
+                  { label: "Provider portal", href: "/provider" },
+                  { label: "How it works", href: "/how-it-works" },
+                ],
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About ILALI", href: "/about" },
+                  { label: "Contact", href: "/contact" },
+                  { label: "Privacy", href: "/privacy" },
+                  { label: "Terms", href: "/terms" },
+                ],
+              },
+            ].map((col) => (
+              <div key={col.title}>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">{col.title}</p>
+                <ul className="mt-4 flex flex-col gap-2.5">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href} className="text-[14px] text-ink-soft transition-colors hover:text-teal-deep-2">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-ink-faint">&copy; {new Date().getFullYear()} Arts4Youth · ILALI is a Digital Wave Tech build</p>
+            <p className="text-xs text-ink-faint">Cape Town · South Africa</p>
           </div>
         </div>
       </footer>
-    </div>
+    </>
   );
 }

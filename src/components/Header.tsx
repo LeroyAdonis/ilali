@@ -9,9 +9,12 @@ import { useSession, signOut } from "@/lib/auth-client";
 
 export default function Header({
   rightSlot,
+  overlay = false,
 }: {
   /** Optional extra element in the desktop right cluster (e.g. PointsBadge). */
   rightSlot?: React.ReactNode;
+  /** Draw over the page instead of taking flow space (landing hero). */
+  overlay?: boolean;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -48,8 +51,12 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-paper/92 backdrop-blur-lg">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <header
+      className={`nav ${
+        overlay ? "fixed inset-x-0" : "sticky"
+      } top-0 z-50 w-full border-b border-ink/10 bg-paper/92 backdrop-blur-lg`}
+    >
+      <div className="wrap flex items-center justify-between py-3">
         {/* Logo */}
         <Link href="/" className="flex items-center hover:opacity-90 transition-opacity shrink-0">
           <img
@@ -162,6 +169,8 @@ export default function Header({
           onClick={() => setMobileOpen(!mobileOpen)}
           className="inline-flex items-center justify-center rounded-lg p-2 text-ink-soft hover:bg-ink/5 transition-colors md:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>

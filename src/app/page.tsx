@@ -31,6 +31,13 @@ const towns: { name: string; x: number; y: number; live?: boolean; note?: string
   { name: "Cederberg", x: 82, y: 39 },
 ];
 
+/* Places nobody has mapped yet — the invitation, drawn as a hollow pin */
+const gaps: { x: number; y: number; note: string }[] = [
+  { x: 37, y: 14, note: "no one has mapped this yet" },
+  { x: 66, y: 52, note: "no one has mapped this yet" },
+  { x: 88, y: 63, note: "no one has mapped this yet" },
+];
+
 const steps = [
   {
     n: "01",
@@ -218,6 +225,19 @@ export default function LandingPage() {
                   </span>
                 ))}
 
+                {gaps.map((g, i) => (
+                  <span
+                    key={`${g.x}-${g.y}`}
+                    className="pin-drop absolute flex items-center"
+                    style={{ left: `${g.x}%`, top: `${g.y}%`, animationDelay: `${700 + i * 90}ms` }}
+                  >
+                    <span className="h-[9px] w-[9px] rounded-full border border-dashed border-ink/45 bg-paper" />
+                    <span className="ml-2 hidden whitespace-nowrap font-mono text-[8.5px] italic text-ink-faint lg:inline">
+                      {g.note}
+                    </span>
+                  </span>
+                ))}
+
                 {/* Survey furniture: makes the panel read as a map, not a graphic */}
                 <span className="absolute right-1.5 top-1.5 flex flex-col items-center gap-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-ink-faint">
                   <svg viewBox="0 0 10 14" className="h-3.5 w-2.5" aria-hidden="true">
@@ -233,9 +253,15 @@ export default function LandingPage() {
 
               <figcaption className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-faint">
                 <span>West Coast · 12 towns</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-[7px] w-[7px] rounded-full bg-ink ring-2 ring-gold" />
-                  Mapping now
+                <span className="inline-flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-[7px] w-[7px] rounded-full border border-dashed border-ink/50" />
+                    Waiting
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="h-[7px] w-[7px] rounded-full bg-ink ring-2 ring-gold" />
+                    Mapping now
+                  </span>
                 </span>
               </figcaption>
             </figure>

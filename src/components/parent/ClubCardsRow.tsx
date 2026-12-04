@@ -44,7 +44,7 @@ export default async function ClubCardsRow({
         </p>
         <Link
           href="/clubs"
-          className="mt-3 inline-block text-sm font-semibold text-teal hover:text-teal-deep transition-colors"
+          className="mt-3 inline-block text-sm font-semibold text-teal-deep-2 hover:text-ink transition-colors"
         >
           Browse clubs →
         </Link>

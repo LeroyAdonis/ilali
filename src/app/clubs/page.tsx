@@ -49,8 +49,8 @@ const ACCENT_DOT: Record<Accent, string> = {
 };
 
 const ACCENT_LINK: Record<Accent, string> = {
-  teal: "text-teal-deep hover:text-teal",
-  gold: "text-gold-deep-2 hover:text-gold",
+  teal: "text-teal-deep-2 hover:text-ink",
+  gold: "text-gold-deep-2 hover:text-ink",
   purple: "text-purple-deep hover:text-purple",
   orange: "text-orange hover:text-orange/80",
 };
@@ -208,8 +208,8 @@ export default async function ClubsPage() {
           title={
             <>
               Find your{" "}
-              <span className="text-teal">club</span>, share the{" "}
-              <span className="text-gold-deep">ride</span>
+              <span className="text-teal-deep">club</span>, share the{" "}
+              <span className="text-gold-deep-2">ride</span>
             </>
           }
           subtitle="Every coach, club and studio on ILALI is a community — with events, members, and ride-sharing. Find your crew and stay connected."
@@ -586,7 +586,7 @@ export default async function ClubsPage() {
             </span>
             <h2 className="font-display mt-2 text-[clamp(1.4rem,2.5vw,1.8rem)] font-bold text-ink">
               Browse all{" "}
-              <span className="text-teal">vetted</span> coaches, clubs and studios
+              <span className="text-teal-deep">vetted</span> coaches, clubs and studios
             </h2>
             <p className="mx-auto mt-2 max-w-[44ch] text-sm text-ink-faint">
               Every listed coach, club and studio on ILALI is also a community. Find activities

@@ -60,6 +60,7 @@ export default function VenuesPageClient({ venues }: VenuesPageClientProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search venues by name or location..."
+            aria-label="Search venues by name or location"
             className="block w-full rounded-xl border border-ink/10 bg-white py-3.5 pl-12 pr-4 text-sm text-ink placeholder-ink-faint shadow-sm focus:border-sunset-500 focus:outline-none focus:ring-2 focus:ring-sunset-200"
           />
         </div>
@@ -76,7 +77,7 @@ export default function VenuesPageClient({ venues }: VenuesPageClientProps) {
               onClick={() => setActiveLocation(loc)}
               className={`rounded-full px-4 py-2 text-xs font-medium shadow-sm transition-colors ${
                 activeLocation === loc
-                  ? "bg-sunset-500 text-white"
+                  ? "bg-sunset-500 text-ink"
                   : "border border-ink/10 bg-white text-ink-soft hover:bg-paper-warm hover:border-ink/10"
               }`}
             >

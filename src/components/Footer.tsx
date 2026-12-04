@@ -69,13 +69,13 @@ export default function Footer() {
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href="/browse"
-                className="text-xs font-medium text-teal-deep hover:text-teal transition-colors"
+                className="text-xs font-medium text-teal-deep-2 hover:text-ink transition-colors"
               >
                 Browse activities &rarr;
               </Link>
               <Link
                 href="/for-providers"
-                className="text-xs font-medium text-teal-deep hover:text-teal transition-colors"
+                className="text-xs font-medium text-teal-deep-2 hover:text-ink transition-colors"
               >
                 List your activity &rarr;
               </Link>

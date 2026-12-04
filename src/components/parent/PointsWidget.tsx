@@ -48,7 +48,7 @@ export default async function PointsWidget() {
         </p>
         <Link
           href="/rewards"
-          className="mt-2 inline-block text-xs font-semibold text-teal hover:text-teal-deep transition-colors"
+          className="mt-2 inline-block text-xs font-semibold text-teal-deep-2 hover:text-ink transition-colors"
         >
           View rewards →
         </Link>
@@ -69,7 +69,7 @@ export default async function PointsWidget() {
       </div>
       <Link
         href="/rewards"
-        className="mt-3 inline-block text-xs font-semibold text-teal hover:text-teal-deep transition-colors"
+        className="mt-3 inline-block text-xs font-semibold text-teal-deep-2 hover:text-ink transition-colors"
       >
         View rewards →
       </Link>

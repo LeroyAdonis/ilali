@@ -51,7 +51,7 @@ export default async function WeekPlanner({ events }: WeekPlannerProps) {
         </p>
         <Link
           href="/browse"
-          className="mt-3 inline-block text-sm font-semibold text-teal hover:text-teal-deep transition-colors"
+          className="mt-3 inline-block text-sm font-semibold text-teal-deep-2 hover:text-ink transition-colors"
         >
           Browse activities →
         </Link>
@@ -67,7 +67,7 @@ export default async function WeekPlanner({ events }: WeekPlannerProps) {
         {hasMore && (
           <Link
             href="/browse"
-            className="text-sm font-semibold text-teal hover:text-teal-deep transition-colors"
+            className="text-sm font-semibold text-teal-deep-2 hover:text-ink transition-colors"
           >
             View all →
           </Link>

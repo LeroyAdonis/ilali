@@ -29,7 +29,7 @@
   /* Deep shades for small text — AA contrast on paper */
   --color-teal-deep-2: #0b6e66;
   --color-purple-deep: #5c3a66;
-  --color-gold-deep-2: #a86a05;
+  --color-gold-deep-2: #8a5504;
   /* Solid text shades (no opacity-based text) */
   --color-ink-faint: #5c6b68;
 
@@ -40,8 +40,8 @@
   --color-ilali-300: #5eead4;
   --color-ilali-400: #2dd4bf;
   --color-ilali-500: #14b8a6;
-  --color-ilali-600: #0d9488;
-  --color-ilali-700: #0f766e;
+  --color-ilali-600: #0f766e;
+  --color-ilali-700: #115e59;
   --color-ilali-800: #115e59;
   --color-ilali-900: #134e4a;
 

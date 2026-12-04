@@ -95,7 +95,7 @@ export default async function SuggestedActivities({
                 </span>
                 <Link
                   href={`/activity/${scored.providerId}`}
-                  className="text-xs font-semibold text-teal hover:text-teal-deep transition-colors whitespace-nowrap"
+                  className="text-xs font-semibold text-teal-deep-2 hover:text-ink transition-colors whitespace-nowrap"
                 >
                   View activity →
                 </Link>

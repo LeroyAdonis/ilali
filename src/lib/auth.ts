@@ -15,7 +15,31 @@ const schemaMap: Record<string, PgTable> = {
   verification: allSchemas.authVerifications,
 };
 
+// Origins this deployment is allowed to serve auth for. Vercel sets these per
+// deployment, so previews (and the branch alias) work without hardcoding them —
+// Better Auth rejects any origin missing from trustedOrigins with 403.
+const vercelOrigins = [
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_URL,
+]
+  .filter((host): host is string => Boolean(host))
+  .map((host) => `https://${host}`);
+
+const deploymentURL = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined;
+const branchURL = process.env.VERCEL_BRANCH_URL
+  ? `https://${process.env.VERCEL_BRANCH_URL}`
+  : undefined;
+
+// A preview should hand out links to its own branch alias, not to production —
+// otherwise a tester clicks a link that lands on the already-merged build.
+const authBaseURL =
+  process.env.VERCEL_ENV === "preview"
+    ? branchURL ?? deploymentURL ?? process.env.BETTER_AUTH_URL
+    : process.env.BETTER_AUTH_URL ?? deploymentURL;
+
 export const auth = betterAuth({
+  baseURL: authBaseURL,
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: schemaMap,
@@ -74,9 +98,12 @@ export const auth = betterAuth({
       },
     },
   },
-  // Trust localhost for dev
+  // Trust localhost for dev, the configured app URL, and this deployment's own
+  // Vercel domains.
   trustedOrigins: [
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+    "http://localhost:3000",
     "http://localhost:3001",
+    ...vercelOrigins,
   ],
 });

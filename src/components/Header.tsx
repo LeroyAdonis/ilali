@@ -54,7 +54,7 @@ export default function Header({
     <header
       className={`nav ${
         overlay ? "fixed inset-x-0" : "sticky"
-      } top-0 z-50 w-full border-b border-ink/10 bg-paper/92 backdrop-blur-lg`}
+      } top-0 z-50 w-full border-b border-ink/15 bg-paper/92 backdrop-blur-lg`}
     >
       <div className="wrap flex items-center justify-between py-3">
         {/* Logo */}
@@ -97,7 +97,7 @@ export default function Header({
             {moreOpen && (
               <div
                 role="menu"
-                className="absolute left-0 top-full mt-1 w-56 rounded-xl border border-ink/10 bg-paper p-1.5 shadow-lg"
+                className="absolute left-0 top-full mt-1 w-56 rounded-xl border border-ink/15 bg-paper p-1.5 shadow-lg"
               >
                 {desktopMoreLinks.map((link) => (
                   <Link
@@ -178,7 +178,7 @@ export default function Header({
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-ink/10 bg-paper px-4 pb-5 pt-3">
+        <div className="md:hidden border-t border-ink/15 bg-paper px-4 pb-5 pt-3">
           <nav className="flex flex-col gap-3 mb-4">
             {navLinks.map((link) => (
               <Link

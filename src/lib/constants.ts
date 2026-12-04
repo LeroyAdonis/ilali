@@ -12,7 +12,7 @@ import { Category, Testimonial } from "./types";
 export const SITE_NAME = "ILALI";
 export const SITE_TAGLINE = "It takes a village";
 export const SITE_DESCRIPTION =
-  "Find background-checked activities your kids will love. Every provider is vetted — because your child's safety matters.";
+  "Find background-checked coaches, clubs and studios your kids will love. Every listing is vetted — because your child's safety matters.";
 export const SITE_URL = "https://preview.ilali.co";
 
 /** Minimum password length for all account passwords (single source of truth). */

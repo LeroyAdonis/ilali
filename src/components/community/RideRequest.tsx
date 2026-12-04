@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { IlaliSpinner } from "@/components/IlaliSpinner";
+import { ClientOnly } from "@/components/ClientOnly";
 
 // ── Types ──
 
@@ -553,15 +554,17 @@ export default function RideRequest({ providerId, events }: RideRequestProps) {
       </div>
 
       {/* Auth prompt — render null while session is resolving to avoid hydration mismatch */}
-      {!sessionPending && !signedIn && (
-        <Link
-          href="/auth/signin"
-          className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-ink/10 bg-white px-3 py-2 text-xs font-medium text-ink-soft transition-colors hover:bg-paper-warm"
-        >
-          <LogIn className="h-3.5 w-3.5 text-ilali-500" aria-hidden="true" />
-          Sign in to offer a lift or post a request
-        </Link>
-      )}
+      <ClientOnly>
+        {!sessionPending && !signedIn && (
+          <Link
+            href="/auth/signin"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-ink/10 bg-white px-3 py-2 text-xs font-medium text-ink-soft transition-colors hover:bg-paper-warm"
+          >
+            <LogIn className="h-3.5 w-3.5 text-ilali-500" aria-hidden="true" />
+            Sign in to offer a lift or post a request
+          </Link>
+        )}
+      </ClientOnly>
 
       <p className="mt-3 text-xs text-ink-faint">
         Offering a lift earns you volunteer points.

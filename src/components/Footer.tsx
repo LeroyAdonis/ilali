@@ -15,8 +15,8 @@ const footerColumns = [
     title: "FOR PROVIDERS",
     links: [
       { label: "Why List With Us", href: "/for-providers" },
-      { label: "Start Provider Signup", href: "/auth/signup" },
-      { label: "Refer a Provider", href: "/contact" },
+      { label: "Start Signup", href: "/auth/signup" },
+      { label: "Recommend a coach, club or studio", href: "/recommend" },
       { label: "Provider Resources", href: "/provider-resources" },
     ],
   },
@@ -49,7 +49,7 @@ const bottomLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink/10 bg-paper-warm text-ink-soft">
+    <footer className="border-t border-ink/15 bg-paper-warm text-ink-soft">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-8">
           {/* Brand Column */}
@@ -85,7 +85,7 @@ export default function Footer() {
           {/* Link Columns */}
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink mb-3">
+              <h3 className="text-[11px] font-semibold tracking-[0.18em] text-ink mb-3 uppercase">
                 {col.title}
               </h3>
               <ul className="space-y-2">
@@ -106,7 +106,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-ink/10">
+      <div className="border-t border-ink/15">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
           <p className="text-xs text-ink-faint">
             &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.

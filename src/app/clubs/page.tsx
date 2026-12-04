@@ -212,7 +212,7 @@ export default async function ClubsPage() {
               <span className="text-gold-deep">ride</span>
             </>
           }
-          subtitle="Every provider on ILALI is a club — with events, members, and ride-sharing. Find your crew and stay connected."
+          subtitle="Every coach, club and studio on ILALI is a community — with events, members, and ride-sharing. Find your crew and stay connected."
           image={HERO_IMAGES['clubs']}
         />
 
@@ -586,10 +586,10 @@ export default async function ClubsPage() {
             </span>
             <h2 className="font-display mt-2 text-[clamp(1.4rem,2.5vw,1.8rem)] font-bold text-ink">
               Browse all{" "}
-              <span className="text-teal">vetted</span> providers
+              <span className="text-teal">vetted</span> coaches, clubs and studios
             </h2>
             <p className="mx-auto mt-2 max-w-[44ch] text-sm text-ink-faint">
-              Every listed provider on ILALI is also a club. Find activities
+              Every listed coach, club and studio on ILALI is also a community. Find activities
               your kids will love — and a community to share the journey.
             </p>
             <div className="mt-5">

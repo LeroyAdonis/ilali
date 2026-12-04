@@ -128,7 +128,7 @@ export default function LandingPage() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
-                  href="/contact"
+                  href="/recommend"
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-teal-deep-2 px-6 text-[15px] font-semibold text-paper transition-colors hover:bg-ink"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />

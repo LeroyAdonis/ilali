@@ -131,7 +131,7 @@ function ResultsSection({
             <span className="text-gold-deep">child</span>
           </>
         }
-        subtitle="Browse hundreds of vetted children's activities across Cape Town. Every provider background-checked, every review from real families."
+        subtitle="Browse hundreds of vetted coaches, clubs and studios across Cape Town. Every provider background-checked, every review from real families."
         image={HERO_IMAGES['browse']}
       />
 

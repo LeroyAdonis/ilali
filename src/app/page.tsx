@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { ArrowRight, MapPin, Plus, Check } from "lucide-react";
@@ -154,10 +155,23 @@ export default function LandingPage() {
                   <Check className="h-3.5 w-3.5 text-teal-deep-2" aria-hidden="true" /> Every claim is verified
                 </span>
               </p>
+
+              {/* The hero photograph — under the headline, so it never collides with the overlay nav */}
+              <figure className="relative mt-7 aspect-[24/9] w-full overflow-hidden rounded-2xl border border-ink/15">
+                <Image
+                  src="/images/hero/hero-landing-desktop.webp"
+                  alt="Four kids chasing a football across a grass field below Table Mountain at golden hour"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 624px"
+                  className="object-cover"
+                />
+              </figure>
             </div>
 
-            {/* The map is the hero image */}
-            <figure className="map-sheet rounded-2xl border border-ink/15 p-3 sm:p-4">
+            <div className="flex flex-col gap-4">
+              {/* The map is the hero image */}
+              <figure className="map-sheet rounded-2xl border border-ink/15 p-3 sm:p-4">
               <div className="relative aspect-[4/5] w-full sm:aspect-square">
                 <div className="absolute inset-y-0 left-0 w-[13%] bg-teal/[0.10]" aria-hidden="true" />
 
@@ -265,6 +279,7 @@ export default function LandingPage() {
                 </span>
               </figcaption>
             </figure>
+            </div>
           </div>
         </section>
 
@@ -309,6 +324,16 @@ export default function LandingPage() {
                 Referral → draft → claim → maintain
               </p>
             </div>
+
+            <figure className="relative mt-8 aspect-[16/7] w-full overflow-hidden rounded-2xl border border-ink/10 sm:aspect-[21/8]">
+              <Image
+                src="/images/hero/hero-how-it-works-desktop.webp"
+                alt="Two young girls laughing as they build a colourful block tower at an outdoor table"
+                fill
+                sizes="(max-width: 1024px) 100vw, 1152px"
+                className="object-cover"
+              />
+            </figure>
 
             <div className="mt-9 overflow-hidden rounded-2xl border border-ink/12 bg-paper">
               <p className="hidden border-b border-ink/10 bg-paper-warm/60 px-5 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-faint sm:block">
@@ -356,6 +381,16 @@ export default function LandingPage() {
         {/* ─────────────── 4 · THE PILOT ─────────────── */}
         <section className="section border-b border-ink/10 bg-paper">
           <div className="wrap">
+            <figure className="relative mb-10 aspect-[16/7] w-full overflow-hidden rounded-2xl border border-ink/10 sm:aspect-[21/8]">
+              <Image
+                src="/images/hero/hero-locations-desktop.webp"
+                alt="A guide points out the coastline to two children on a mountain path above the sea"
+                fill
+                sizes="(max-width: 1024px) 100vw, 1152px"
+                className="object-cover"
+              />
+            </figure>
+
             <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal-deep-2">The pilot</p>
@@ -513,8 +548,19 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-paper/15 bg-paper/[0.06] p-6">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-paper/50">
+              <div className="flex flex-col gap-4">
+                <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-paper/15">
+                  <Image
+                    src="/images/hero/club-soccer-stars-academy-desktop.webp"
+                    alt="A coach claps as a group of kids in teal kit chase a football across a sunny field"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 44vw"
+                    className="object-cover"
+                  />
+                </figure>
+
+                <div className="rounded-2xl border border-paper/15 bg-paper/[0.06] p-6">
+                  <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-paper/50">
                   Draft profile · not yet claimed
                 </p>
                 <p className="mt-3 font-display text-[22px] font-bold text-paper">Paternoster Swim School</p>
@@ -537,6 +583,7 @@ export default function LandingPage() {
                   <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                   New pin · this week
                 </p>
+                </div>
               </div>
             </div>
           </div>

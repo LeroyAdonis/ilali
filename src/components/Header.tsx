@@ -157,7 +157,7 @@ export default function Header({
           ) : (
             <Link
               href="/auth/signin"
-              className="rounded-[10px] bg-teal-deep px-5 py-2 text-sm font-semibold text-white hover:bg-teal transition-colors"
+              className="rounded-[10px] bg-teal-deep-2 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-deep transition-colors"
             >
               Sign In
             </Link>
@@ -249,7 +249,7 @@ export default function Header({
             <Link
               href="/auth/signin"
               onClick={() => setMobileOpen(false)}
-              className="block w-full rounded-[10px] bg-teal-deep px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-teal transition-colors"
+              className="block w-full rounded-[10px] bg-teal-deep-2 px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-teal-deep transition-colors"
             >
               Sign In
             </Link>

@@ -206,6 +206,9 @@ export const referrals = pgTable("referrals", {
   providerName: text("provider_name").notNull(),
   providerEmail: text("provider_email"),
   providerPhone: text("provider_phone"),
+  providerCategory: text("provider_category"),
+  providerLocation: text("provider_location"),
+  notes: text("notes"),
   status: text("status").default("pending"),
   createdAt: timestamp("created_at").defaultNow(),
 });

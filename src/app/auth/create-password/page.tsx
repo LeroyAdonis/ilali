@@ -46,7 +46,7 @@ export default function CreatePasswordPage() {
     if (words >= 5 && length >= 25) return { label: "Strong", color: "text-teal-deep" };
     if (words >= 4 && length >= 16) return { label: "Good", color: "text-teal" };
     if (words >= 3 && length >= 10) return { label: "Fair", color: "text-gold-deep" };
-    return { label: "Weak", color: "text-orange" };
+    return { label: "Weak", color: "text-orange-deep" };
   }
 
   function validate(): string | null {
@@ -164,7 +164,7 @@ export default function CreatePasswordPage() {
                 className="mt-1 block w-full rounded-lg border border-ink/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:border-ilali-500 focus:outline-none focus:ring-2 focus:ring-ilali-200"
               />
               {confirmPassword && password !== confirmPassword && (
-                <p className="mt-1 text-xs text-orange">Passwords do not match</p>
+                <p className="mt-1 text-xs text-orange-deep">Passwords do not match</p>
               )}
             </div>
 

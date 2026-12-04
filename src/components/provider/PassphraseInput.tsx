@@ -84,7 +84,7 @@ export default function PassphraseInput({
       )}
 
       {showError && hasError && (
-        <p className="mt-1 text-xs text-orange">
+        <p className="mt-1 text-xs text-orange-deep">
           {error || "Passphrase must contain at least 3 words"}
         </p>
       )}

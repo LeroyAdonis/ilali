@@ -13,7 +13,7 @@ const ACCENT_TEXT: Record<AccentColor, string> = {
   teal: "text-teal-deep-2",
   gold: "text-gold-deep-2",
   purple: "text-purple-deep",
-  orange: "text-orange",
+  orange: "text-orange-deep",
 };
 
 interface CategoryCardProps {

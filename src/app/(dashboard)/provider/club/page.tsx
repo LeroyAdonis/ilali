@@ -89,7 +89,7 @@ export default function ProviderClubPage() {
   if (error) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 text-center">
-        <p className="text-sm text-orange">{error}</p>
+        <p className="text-sm text-orange-deep">{error}</p>
       </div>
     );
   }

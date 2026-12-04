@@ -142,7 +142,7 @@ export default function ProviderEventsPage() {
   if (error) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 text-center">
-        <p className="text-sm text-orange">{error}</p>
+        <p className="text-sm text-orange-deep">{error}</p>
       </div>
     );
   }
@@ -259,7 +259,7 @@ export default function ProviderEventsPage() {
                     <button
                       onClick={() => handleDelete(event.id)}
                       disabled={deletingId === event.id}
-                      className="rounded-lg p-2 text-ink-faint transition-colors hover:bg-orange/10 hover:text-orange disabled:opacity-50"
+                      className="rounded-lg p-2 text-ink-faint transition-colors hover:bg-orange/10 hover:text-orange-deep disabled:opacity-50"
                       aria-label="Delete event"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -325,7 +325,7 @@ export default function ProviderEventsPage() {
                           <button
                             onClick={() => handleDelete(event.id)}
                             disabled={deletingId === event.id}
-                            className="rounded-lg p-2 text-ink-faint transition-colors hover:bg-orange/10 hover:text-orange disabled:opacity-50"
+                            className="rounded-lg p-2 text-ink-faint transition-colors hover:bg-orange/10 hover:text-orange-deep disabled:opacity-50"
                             aria-label="Delete event"
                           >
                             <Trash2 className="h-4 w-4" />

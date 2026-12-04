@@ -18,7 +18,7 @@ const BENEFIT_COLORS = [
   { bar: "bg-teal", icon: "bg-teal/10 text-teal-deep", tag: "text-teal-deep-2" },
   { bar: "bg-gold", icon: "bg-gold/10 text-gold-deep", tag: "text-gold-deep-2" },
   { bar: "bg-purple", icon: "bg-purple/10 text-purple-deep", tag: "text-purple-deep" },
-  { bar: "bg-orange", icon: "bg-orange/10 text-orange", tag: "text-orange" },
+  { bar: "bg-orange", icon: "bg-orange/10 text-orange-deep", tag: "text-orange-deep" },
 ];
 
 const benefits = [

@@ -130,7 +130,7 @@ export default function ProviderReviewsPage() {
   if (error) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 text-center">
-        <p className="text-sm text-orange">{error}</p>
+        <p className="text-sm text-orange-deep">{error}</p>
       </div>
     );
   }
@@ -202,7 +202,7 @@ export default function ProviderReviewsPage() {
                     <button
                       onClick={() => handleDeleteReply(review.id)}
                       disabled={deletingReply === review.id}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-ink-faint transition-colors hover:text-orange"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-ink-faint transition-colors hover:text-orange-deep"
                     >
                       <Trash2 className="h-3 w-3" />
                       {deletingReply === review.id ? "Deleting..." : "Delete"}

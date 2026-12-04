@@ -276,7 +276,7 @@ export default function ForgotPasswordPage() {
                 className="mt-1 block w-full rounded-lg border border-ink/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:border-ilali-500 focus:outline-none focus:ring-2 focus:ring-ilali-200"
               />
               {confirmNewPassword && newPassword !== confirmNewPassword && (
-                <p className="mt-1 text-xs text-orange">Passwords do not match</p>
+                <p className="mt-1 text-xs text-orange-deep">Passwords do not match</p>
               )}
             </div>
 

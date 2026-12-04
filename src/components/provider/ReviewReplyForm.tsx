@@ -99,7 +99,7 @@ export default function ReviewReplyForm({
         disabled={isSubmitting}
       />
       {error && (
-        <p className="mt-1 text-xs text-orange">{error}</p>
+        <p className="mt-1 text-xs text-orange-deep">{error}</p>
       )}
       <div className="mt-3 flex items-center gap-2">
         <button

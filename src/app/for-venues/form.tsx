@@ -128,7 +128,7 @@ export default function VenuePartnerForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-full bg-sunset-500 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-sunset-600 disabled:opacity-50 transition-colors"
+        className="w-full rounded-full bg-sunset-700 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#9a3412] disabled:opacity-50 transition-colors"
       >
         {loading ? "Submitting…" : "Submit Application"}
       </button>

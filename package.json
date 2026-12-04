@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:providers": "node scripts/seed-providers.mjs",
+    "seed:providers:apply": "node scripts/seed-providers.mjs --apply --yes-i-know"
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.3.0",

@@ -38,7 +38,7 @@ export default function VenuesPageClient({ venues }: VenuesPageClientProps) {
   return (
     <main className="flex-1">
       {/* Hero */}
-      <section className="bg-teal-deep px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <section className="bg-teal-deep-2 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Browse Venues

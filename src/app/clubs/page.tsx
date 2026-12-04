@@ -326,7 +326,7 @@ export default async function ClubsPage() {
                   No active clubs yet
                 </p>
                 <p className="mt-1 text-xs text-ink-faint">
-                  Clubs form when families join a provider. Be the first!
+                  Clubs form when families join a coach, club or studio. Be the first!
                 </p>
               </div>
             )}

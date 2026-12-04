@@ -131,7 +131,7 @@ function ResultsSection({
             <span className="text-gold-deep">child</span>
           </>
         }
-        subtitle="Browse hundreds of vetted coaches, clubs and studios across Cape Town. Every provider background-checked, every review from real families."
+        subtitle="Browse hundreds of vetted coaches, clubs and studios across Cape Town. Every coach, club and studio background-checked, every review from real families."
         image={HERO_IMAGES['browse']}
       />
 
@@ -187,7 +187,7 @@ function ResultsSection({
                 <p className="mb-6 text-xs text-ink-faint">
                   Showing {filtered.length}{" "}
                   {filtered.length === 1 ? "activity" : "activities"} · ⚡ All
-                  providers are background-checked
+                  coaches, clubs and studios are background-checked
                 </p>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filtered.map((provider) => (
@@ -269,7 +269,7 @@ function ResultsSection({
                 New this week
               </h2>
               <p className="mt-1 text-sm text-ink-faint">
-                Fresh activities from newly vetted providers.
+                Fresh activities from newly vetted coaches, clubs and studios.
               </p>
               <div className="mt-6 flex gap-5 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4 sm:hidden">
                 {newProviders.map((provider, idx) => (

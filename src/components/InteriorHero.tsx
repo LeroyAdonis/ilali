@@ -43,7 +43,7 @@ export default function InteriorHero({
       {/* Text content */}
       <div className="relative z-[2] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-left [text-shadow:0_1px_3px_rgba(0,0,0,0.12)]">
         {/* Eyebrow */}
-        <span className="inline-flex items-center gap-[10px] pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep">
+        <span className="inline-flex items-center gap-[10px] pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep-2">
           <span className="text-gold text-[14px]">★</span> {eyebrow} · Cape Town
           <span className="inline-block w-10 h-px bg-teal/40" />
         </span>

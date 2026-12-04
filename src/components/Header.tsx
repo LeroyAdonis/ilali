@@ -167,7 +167,7 @@ export default function Header({
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-ink-soft hover:bg-ink/5 transition-colors md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-soft hover:bg-ink/5 transition-colors md:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
@@ -178,7 +178,10 @@ export default function Header({
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-ink/15 bg-paper px-4 pb-5 pt-3">
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-ink/15 bg-paper px-4 pb-5 pt-3 md:hidden"
+        >
           <nav className="flex flex-col gap-3 mb-4">
             {navLinks.map((link) => (
               <Link

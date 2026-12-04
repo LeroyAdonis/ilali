@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, Mail, Phone, Plus, Loader2 } from "lucide-react";
 
@@ -51,6 +51,18 @@ export default function RecommendPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  // Announce step changes: move focus to the new heading so screen readers read
+  // where the user has landed instead of silently swapping the form underneath.
+  const stepHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    stepHeadingRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
   const handleChange = (field: keyof ReferralData, value: string) => {
     setData((prev) => ({ ...prev, [field]: value }));
@@ -155,11 +167,17 @@ export default function RecommendPage() {
               style={{ width: `${progress}%` }}
             />
           </div>
-          <div className="mt-2 flex justify-between text-[11px] tracking-[0.14em] text-ink-faint">
+          <div className="mt-2 flex justify-between text-[11px] tracking-[0.14em] text-ink-faint" aria-hidden="true">
             <span className={step === 1 || step === 2 || step === 3 || step === "complete" ? "text-teal-deep-2 font-medium" : ""}>01 You</span>
             <span className={step === 2 || step === 3 || step === "complete" ? "text-teal-deep-2 font-medium" : ""}>02 Them</span>
             <span className={step === 3 || step === "complete" ? "text-teal-deep-2 font-medium" : ""}>03 Contact</span>
           </div>
+          {/* Screen-reader announcement of the current step */}
+          <p aria-live="polite" className="sr-only">
+            {step === "complete"
+              ? "Recommendation sent. Step complete."
+              : `Step ${step} of 3.`}
+          </p>
         </div>
       </header>
 
@@ -171,7 +189,7 @@ export default function RecommendPage() {
               {step === 1 && (
                 <section className="space-y-6" aria-labelledby="step1-heading">
                   <div className="text-center">
-                    <h1 id="step1-heading" className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                    <h1 id="step1-heading" ref={stepHeadingRef} tabIndex={-1} className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
                       Who&apos;s recommending?
                     </h1>
                     <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
@@ -239,11 +257,11 @@ export default function RecommendPage() {
               {step === 2 && (
                 <section className="space-y-6" aria-labelledby="step2-heading">
                   <div className="text-center">
-                    <h1 id="step2-heading" className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                    <h1 id="step2-heading" ref={stepHeadingRef} tabIndex={-1} className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
                       Who should we map?
                     </h1>
                     <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
-                      A coach, a club, a studio — anyone running activities kids love.
+                      Coaches, clubs and studios — anyone running activities kids love.
                     </p>
                   </div>
 
@@ -339,7 +357,7 @@ export default function RecommendPage() {
               {step === 3 && (
                 <section className="space-y-6" aria-labelledby="step3-heading">
                   <div className="text-center">
-                    <h1 id="step3-heading" className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                    <h1 id="step3-heading" ref={stepHeadingRef} tabIndex={-1} className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
                       How can they be reached?
                     </h1>
                     <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
@@ -448,7 +466,7 @@ export default function RecommendPage() {
                 <div className="mx-auto flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-teal/10">
                   <Plus className="h-8 w-8 text-teal-deep-2" aria-hidden="true" />
                 </div>
-                <h1 id="complete-heading" className="mt-5 font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
+                <h1 id="complete-heading" ref={stepHeadingRef} tabIndex={-1} className="mt-5 font-display text-[clamp(1.8rem,4vw,2.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
                   Added to the map!
                 </h1>
                 <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">
@@ -503,7 +521,7 @@ export default function RecommendPage() {
                     This is a draft profile — not yet claimed
                   </p>
                   <p className="text-sm text-ink-soft">
-                    The provider can claim it with five questions. Once claimed, they own the profile and
+                    They can claim it with five questions. Once claimed, they own the profile and
                     earn points for keeping it current. You&apos;ll earn Ubuntu Rewards points when they do.
                   </p>
                 </div>

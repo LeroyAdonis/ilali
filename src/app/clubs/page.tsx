@@ -52,7 +52,7 @@ const ACCENT_LINK: Record<Accent, string> = {
   teal: "text-teal-deep-2 hover:text-ink",
   gold: "text-gold-deep-2 hover:text-ink",
   purple: "text-purple-deep hover:text-purple",
-  orange: "text-orange hover:text-orange/80",
+  orange: "text-orange-deep hover:text-orange-deep",
 };
 
 const CONTRIBUTION_VERBS: Record<string, string> = {

@@ -26,6 +26,7 @@
   --color-gold-deep: #e08f10;
   --color-purple: #81548d;
   --color-orange: #ed682f;
+  --color-orange-deep: #a8450f;
   /* Deep shades for small text — AA contrast on paper */
   --color-teal-deep-2: #0b6e66;
   --color-purple-deep: #5c3a66;
@@ -500,4 +501,12 @@ footer.closing > .wrap {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Leaflet prints its attribution at 3.6:1 on the grey strip — raise it to AA. */
+.leaflet-control-attribution {
+  color: #333 !important;
+}
+.leaflet-control-attribution a {
+  color: #0b6e66 !important;
 }

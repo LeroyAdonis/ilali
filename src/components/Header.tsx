@@ -137,7 +137,7 @@ export default function Header({
           <Link
             href="/saved"
             aria-label="Saved activities"
-            className="inline-flex items-center justify-center rounded-lg p-2 text-ink-soft hover:text-ilali-600 hover:bg-ilali-50 transition-colors"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-soft hover:text-ilali-600 hover:bg-ilali-50 transition-colors"
           >
             <Heart className="h-5 w-5" />
           </Link>

@@ -43,7 +43,7 @@ const steps = [
   {
     n: "01",
     title: "Recommend",
-    body: "Name someone good — a coach, a hall, a club. One photo or a poster is enough. No form, no account.",
+    body: "Name someone good: a coach, a hall, a club. One photo or a poster is enough. No form, no account.",
     eg: "Three parents name the swim school",
   },
   {
@@ -91,7 +91,7 @@ const rewards = [
   },
   {
     title: "Badges",
-    body: "Status for the people a town relies on — first mapper, ten referrals, the one who fixes what has gone stale.",
+    body: "Status for the people a town relies on: first mapper, ten referrals, the one who fixes what has gone stale.",
   },
   {
     title: "The draw",
@@ -124,7 +124,7 @@ export default function LandingPage() {
 
               <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-ink-soft">
                 ILALI is not another directory. You recommend what you know, we draft the profile, the provider
-                claims it — and the whole town keeps it true. Every pin makes the map worth more.
+                claims it. After that, the whole town keeps it true. Every pin makes the map worth more.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -152,7 +152,7 @@ export default function LandingPage() {
                   <Check className="h-3.5 w-3.5 text-teal-deep-2" aria-hidden="true" /> No account needed
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-teal-deep-2" aria-hidden="true" /> Every claim is verified
+                  <Check className="h-3.5 w-3.5 text-teal-deep-2" aria-hidden="true" /> Recommended by locals
                 </span>
               </p>
 
@@ -304,8 +304,7 @@ export default function LandingPage() {
             </div>
 
             <p className="mt-8 max-w-[62ch] text-[16.5px] leading-relaxed text-ink">
-              So we built the opposite. The map is only as good as the people keeping it — which means keeping it
-              has to be worth something.
+              So we built the opposite. The map is only as good as the people keeping it, so keeping it has to be worth something.
             </p>
           </div>
         </section>
@@ -337,7 +336,7 @@ export default function LandingPage() {
 
             <div className="mt-9 overflow-hidden rounded-2xl border border-ink/12 bg-paper">
               <p className="hidden border-b border-ink/10 bg-paper-warm/60 px-5 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-faint sm:block">
-                One real profile, all the way round — Paternoster Swim School
+                One real profile, all the way round: Paternoster Swim School
               </p>
               <ol className="grid divide-y divide-ink/10 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
                 {steps.map((s) => (
@@ -360,8 +359,7 @@ export default function LandingPage() {
                   ↺
                 </span>
                 <span className="text-[13px] leading-snug text-ink">
-                  Then it starts again. The next person you recommend becomes pin two — and the map grows without
-                  a single sales call.
+                  Then it starts again. The next person you recommend becomes pin two, and the map grows a family at a time.
                 </span>
               </p>
             </div>
@@ -371,8 +369,7 @@ export default function LandingPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
               <p className="text-[14px] leading-relaxed text-ink">
-                <strong className="font-semibold">The first time you visit, you add something.</strong> Everything
-                ILALI has built so far is what you unlock once you have.
+                <strong className="font-semibold">The first time you visit, you add something.</strong> The first visit is the price of entry. The rest of ILALI opens up after that.
               </p>
             </div>
           </div>
@@ -399,7 +396,7 @@ export default function LandingPage() {
                 </h2>
                 <p className="mt-4 max-w-[44ch] text-[15.5px] leading-relaxed text-ink-soft">
                   Arts and culture across twelve towns, from Saldanha up to the Cederberg. Llewelyn&apos;s network
-                  opens the door and the community does the mapping — one week per town.
+                  opens the door and the community does the mapping, one week per town.
                 </p>
 
                 <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-ink/10 pt-5">
@@ -466,7 +463,7 @@ export default function LandingPage() {
                 </h2>
                 <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
                   Not a leaderboard. Not points for the sake of it. A record of who keeps this town&apos;s map
-                  honest — and something back for the time.
+                  honest, with something back for the time.
                 </p>
 
                 <div className="mt-6 max-w-sm rounded-xl border border-ink/15 bg-paper p-4 font-mono text-[11px] leading-relaxed text-ink-soft">
@@ -514,15 +511,15 @@ export default function LandingPage() {
                   You may already be on the map. Claim it.
                 </h2>
                 <p className="mt-4 max-w-[46ch] text-[15.5px] leading-relaxed text-paper/75">
-                  Somebody recommended you — that is why you are here. Claim the profile and it is yours. No long
+                  Somebody recommended you. That is why you are here. Claim the profile and it is yours. No long
                   form, and no fee to be listed.
                 </p>
 
                 <ul className="mt-6 flex flex-col gap-2.5">
                   {[
                     "Five questions, not fifty.",
-                    "Round two is optional — and it earns points.",
-                    "Tools beyond the listing — lift clubs, shared gear, your own admin.",
+                    "Round two is optional. It earns points.",
+                    "Tools beyond the listing: lift clubs, shared gear, your own admin.",
                   ].map((b) => (
                     <li key={b} className="flex items-start gap-2.5 text-[14px] text-paper/85">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />

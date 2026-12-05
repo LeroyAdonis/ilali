@@ -64,7 +64,7 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft max-w-xs">
-              A child-safety-first marketplace connecting Cape Town families with vetted activities for kids.
+              A living map of the coaches, clubs and studios West Coast parents use and keep honest. Every pin comes from someone who was there.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link

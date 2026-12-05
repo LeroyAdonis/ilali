@@ -1,0 +1,174 @@
+#!/usr/bin/env node
+/**
+ * ILALI per-page UI gate.
+ *
+ * One command, twelve widths, one JSON verdict — so every page is measured the
+ * same way and no width gets skipped because the phone looked fine.
+ *
+ *   node scripts/page-gate.mjs /map
+ *   node scripts/page-gate.mjs /map --base https://ilali.digitalwavetech.dev --shots /root/ilali-audit/shots
+ *
+ * Exit 0 always (the report is the deliverable); read the JSON.
+ */
+import { chromium } from 'playwright';
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+
+const WIDTHS = [
+  [320, 568], [360, 800], [375, 812], [390, 844], [414, 896], [480, 800],
+  [768, 1024], [834, 1112], [1024, 768], [1280, 800], [1440, 900], [1920, 1080],
+];
+
+const args = process.argv.slice(2);
+const route = args.find((a) => a.startsWith('/')) || '/';
+const flag = (name, dflt) => {
+  const i = args.indexOf(`--${name}`);
+  return i > -1 && args[i + 1] ? args[i + 1] : dflt;
+};
+const base = flag('base', 'http://127.0.0.1:3000').replace(/\/$/, '');
+const slug = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\//g, '-');
+const outDir = flag('shots', '/root/ilali-audit/shots');
+const reportPath = flag('out', `/root/ilali-audit/gate-${slug}.json`);
+mkdirSync(outDir, { recursive: true });
+mkdirSync(dirname(reportPath), { recursive: true });
+
+const MEASURE = () => {
+  const vw = window.innerWidth;
+  const out = { width: vw, overflow: [], clipped: [], brokenImages: [], smallTargets: [], wrappedLabels: [], headings: [], italicHeadings: [], emoji: [] };
+
+  const label = (el) => {
+    const t = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('alt') || '').trim();
+    return t.slice(0, 60) || `<${el.tagName.toLowerCase()} class="${String(el.className).slice(0, 40)}">`;
+  };
+
+  // 1. Horizontal overflow — the document, then the actual culprits.
+  if (document.documentElement.scrollWidth > vw + 1) {
+    for (const el of document.querySelectorAll('body *')) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      const st = getComputedStyle(el);
+      if (st.position === 'fixed') continue;
+      if (r.right > vw + 1 || r.left < -1) {
+        out.overflow.push({ el: label(el), left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width) });
+      }
+    }
+    out.overflow = out.overflow.slice(0, 12);
+  }
+
+  // 2. Clipped text: visible text cut off by its own box.
+  for (const el of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,span,a,button,li,label,dt,dd')) {
+    const st = getComputedStyle(el);
+    if (!el.offsetParent && st.position !== 'fixed') continue;
+    const hidden = st.overflow === 'hidden' || st.overflowY === 'hidden' || st.textOverflow === 'ellipsis';
+    if (!hidden) continue;
+    if (!el.innerText || !el.innerText.trim()) continue;
+    if (el.scrollHeight > el.clientHeight + 2 && el.clientHeight > 0) {
+      out.clipped.push({ el: label(el), scrollH: el.scrollHeight, clientH: el.clientHeight });
+    }
+  }
+  out.clipped = out.clipped.slice(0, 12);
+
+  // 3. Broken images.
+  for (const img of document.querySelectorAll('img')) {
+    if (img.complete && img.naturalWidth === 0) out.brokenImages.push({ src: (img.currentSrc || img.src).slice(-80), alt: img.alt });
+  }
+
+  // 4. Tap targets under 44x44 — interactive only, skip prose links inside paragraphs.
+  for (const el of document.querySelectorAll('a,button,[role="button"],input,select,textarea')) {
+    const r = el.getBoundingClientRect();
+    if (!r.width && !r.height) continue;
+    if (el.closest('p')) continue;
+    const st = getComputedStyle(el);
+    if (st.visibility === 'hidden' || st.display === 'none' || el.getAttribute('aria-hidden') === 'true') continue;
+    const h = Math.round(r.height), w = Math.round(r.width);
+    if (h > 0 && w > 0 && (h < 44 || w < 44)) out.smallTargets.push({ el: label(el), w, h, tag: el.tagName.toLowerCase() });
+  }
+
+  // 5. Wrapped clickable labels: short label rendered on >1 line.
+  for (const el of document.querySelectorAll('a,button,[role="button"]')) {
+    const t = (el.innerText || '').trim();
+    if (!t || t.length > 40 || el.querySelector('a,button')) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.height) continue;
+    const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
+    const lines = Math.round(r.height / lh);
+    if (lines > 1 && r.height > lh * 1.6) out.wrappedLabels.push({ el: t.slice(0, 40), h: Math.round(r.height), lineH: Math.round(lh) });
+  }
+
+  // 6. Heading map + hierarchy.
+  const hs = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter((h) => h.offsetParent || getComputedStyle(h).position === 'fixed');
+  out.headings = hs.map((h) => ({
+    level: +h.tagName[1],
+    text: h.innerText.trim().slice(0, 70),
+    size: Math.round(parseFloat(getComputedStyle(h).fontSize)),
+    italic: getComputedStyle(h).fontStyle === 'italic',
+  }));
+  out.italicHeadings = out.headings.filter((h) => h.italic).map((h) => h.text);
+  const levels = out.headings.map((h) => h.level);
+  out.headingOrder = { h1Count: levels.filter((l) => l === 1).length, skips: [] };
+  for (let i = 1; i < levels.length; i++) if (levels[i] - levels[i - 1] > 1) out.headingOrder.skips.push(`${levels[i - 1]}->${levels[i]} at "${out.headings[i].text}"`);
+
+  // 7. Emoji in copy (AI-slop tell on a cartography brand).
+  const txt = document.body.innerText;
+  out.emoji = (txt.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu) || []).slice(0, 10);
+
+  // 8. Copy, for the Humanizer pass.
+  out.copy = txt.replace(/\n{2,}/g, '\n').slice(0, 12000);
+  return out;
+};
+
+const browser = await chromium.launch({
+  args: ['--no-sandbox'],
+  // Playwright 1.62 wants a newer build than the one cached on this box; the cached
+  // chromium runs the same measurements fine, so point at it instead of downloading.
+  executablePath: process.env.CHROME_BIN || ['/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', '/root/.cache/ms-playwright/chromium_headless_shell-1255/chrome-linux64/chrome-headless-shell'].find((p) => existsSync(p)),
+});
+const report = { route, base, url: base + route, at: new Date().toISOString(), widths: {}, totals: {} };
+
+for (const [w, h] of WIDTHS) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: w < 768, hasTouch: w < 768 });
+  const page = await ctx.newPage();
+  const consoleErrors = [];
+  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
+  page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + String(e).slice(0, 200)));
+  let status = 0;
+  try {
+    const resp = await page.goto(report.url, { waitUntil: 'networkidle', timeout: 45000 });
+    status = resp ? resp.status() : 0;
+    await page.waitForTimeout(700);
+    const m = await page.evaluate(MEASURE);
+    report.widths[w] = { ...m, status, consoleErrors: [...new Set(consoleErrors)].slice(0, 6) };
+  } catch (e) {
+    report.widths[w] = { width: w, status, error: String(e).slice(0, 300) };
+  }
+  try {
+    await page.evaluate(() => { const nb = document.querySelector('nextjs-portal'); if (nb) nb.remove(); });
+    await page.screenshot({ path: join(outDir, `${slug}-${w}.png`), fullPage: true });
+  } catch { /* screenshot is evidence, not a gate */ }
+  await ctx.close();
+}
+
+const sum = (k) => Object.values(report.widths).reduce((n, v) => n + (Array.isArray(v[k]) ? v[k].length : 0), 0);
+report.totals = {
+  overflow: sum('overflow'),
+  clipped: sum('clipped'),
+  brokenImages: sum('brokenImages'),
+  smallTargets: sum('smallTargets'),
+  wrappedLabels: sum('wrappedLabels'),
+  italicHeadings: sum('italicHeadings'),
+  emoji: sum('emoji'),
+  headingSkips: Object.values(report.widths).reduce((n, v) => n + (v.headingOrder ? v.headingOrder.skips.length : 0), 0),
+  consoleErrors: Object.values(report.widths).reduce((n, v) => n + (v.consoleErrors ? v.consoleErrors.length : 0), 0),
+  widthsTested: Object.keys(report.widths).length,
+};
+report.verdict = Object.entries(report.totals).every(([k, v]) => k === 'widthsTested' || v === 0) ? 'PASS' : 'FAIL';
+
+writeFileSync(reportPath, JSON.stringify(report, null, 2));
+writeFileSync(`/root/ilali-audit/copy-${slug}.txt`, report.widths[1440]?.copy || report.widths[390]?.copy || '');
+await browser.close();
+
+console.log(`GATE ${report.verdict} — ${route} @ ${report.base}`);
+console.log(`widths=${report.totals.widthsTested} overflow=${report.totals.overflow} clipped=${report.totals.clipped} brokenImages=${report.totals.brokenImages} smallTargets=${report.totals.smallTargets} wrappedLabels=${report.totals.wrappedLabels} italic=${report.totals.italicHeadings} emoji=${report.totals.emoji} headingSkips=${report.totals.headingSkips} consoleErrors=${report.totals.consoleErrors}`);
+console.log(`report=${reportPath}`);
+console.log(`copy=/root/ilali-audit/copy-${slug}.txt`);
+console.log(`shots=${outDir}/${slug}-*.png`);

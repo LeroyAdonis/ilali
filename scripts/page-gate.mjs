@@ -34,7 +34,7 @@ mkdirSync(dirname(reportPath), { recursive: true });
 
 const MEASURE = () => {
   const vw = window.innerWidth;
-  const out = { width: vw, overflow: [], clipped: [], brokenImages: [], smallTargets: [], wrappedLabels: [], headings: [], italicHeadings: [], emoji: [] };
+  const out = { width: vw, overflow: [], clipped: [], brokenImages: [], squashedImages: [], smallTargets: [], wrappedLabels: [], headings: [], italicHeadings: [], emoji: [] };
 
   const label = (el) => {
     const t = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('alt') || '').trim();
@@ -68,7 +68,25 @@ const MEASURE = () => {
   }
   out.clipped = out.clipped.slice(0, 12);
 
-  // 3. Broken images.
+  // 3b. Squashed images: the box must honour its container's declared aspect ratio.
+  //     A flex-shortened figure renders a photo as a thin strip while naturalWidth is fine,
+  //     so this compares geometry, not loading.
+  for (const img of document.querySelectorAll('img')) {
+    const p = img.parentElement;
+    const r = img.getBoundingClientRect();
+    if (!p || !r.width || !r.height) continue;
+    const declared = getComputedStyle(p).aspectRatio;
+    if (!declared || declared === 'auto') continue;
+    const [dw, dh] = declared.split('/').map((n) => parseFloat(n));
+    if (!dw || !dh) continue;
+    const want = dw / dh;
+    const got = r.width / r.height;
+    if (Math.max(want, got) / Math.min(want, got) > 1.08) {
+      out.squashedImages.push({ src: (img.currentSrc || img.src).split('/').pop().slice(0, 40), declared, box: +got.toFixed(2), w: Math.round(r.width), h: Math.round(r.height) });
+    }
+  }
+
+  // 4. Broken images
   for (const img of document.querySelectorAll('img')) {
     if (img.complete && img.naturalWidth === 0) out.brokenImages.push({ src: (img.currentSrc || img.src).slice(-80), alt: img.alt });
   }
@@ -162,6 +180,7 @@ report.totals = {
   overflow: sum('overflow'),
   clipped: sum('clipped'),
   brokenImages: sum('brokenImages'),
+  squashedImages: sum('squashedImages'),
   smallTargets: sum('smallTargets'),
   wrappedLabels: sum('wrappedLabels'),
   italicHeadings: sum('italicHeadings'),
@@ -177,7 +196,7 @@ writeFileSync(`/root/ilali-audit/copy-${slug}.txt`, report.widths[1440]?.copy ||
 await browser.close();
 
 console.log(`GATE ${report.verdict} — ${route} @ ${report.base}`);
-console.log(`widths=${report.totals.widthsTested} overflow=${report.totals.overflow} clipped=${report.totals.clipped} brokenImages=${report.totals.brokenImages} smallTargets=${report.totals.smallTargets} wrappedLabels=${report.totals.wrappedLabels} italic=${report.totals.italicHeadings} emoji=${report.totals.emoji} headingSkips=${report.totals.headingSkips} consoleErrors=${report.totals.consoleErrors}`);
+console.log(`widths=${report.totals.widthsTested} overflow=${report.totals.overflow} clipped=${report.totals.clipped} brokenImages=${report.totals.brokenImages} squashedImages=${report.totals.squashedImages} smallTargets=${report.totals.smallTargets} wrappedLabels=${report.totals.wrappedLabels} italic=${report.totals.italicHeadings} emoji=${report.totals.emoji} headingSkips=${report.totals.headingSkips} consoleErrors=${report.totals.consoleErrors}`);
 console.log(`report=${reportPath}`);
 console.log(`copy=/root/ilali-audit/copy-${slug}.txt`);
 console.log(`shots=${outDir}/${slug}-*.png`);

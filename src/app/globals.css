@@ -334,8 +334,8 @@ body {
 /* Hero: the nav draws over it, so it starts at 0 and ends at the fold */
 .hero {
   position: relative;
-  height: 100svh;
-  min-height: 560px;
+  height: auto;
+  min-height: 100svh;
   padding-top: var(--nav-h);
   overflow: hidden;
   display: flex;
@@ -351,7 +351,9 @@ body {
    the sections after it are full viewports (100svh) and land on the grid. */
 .section {
   position: relative;
-  height: calc(var(--h, 1) * 100svh);
+  /* min-height, not height: a fixed-height flex column silently squashes any
+     aspect-ratio figure inside it, so photos render as thin strips. */
+  min-height: calc(var(--h, 1) * 100svh);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -367,6 +369,12 @@ body {
 }
 
 /* Backgrounds are layers; they never take flow space */
+/* Figures carry their own aspect ratio; never let flex shrink them. */
+.section figure,
+.hero figure {
+  flex-shrink: 0;
+}
+
 .section > .layer,
 .hero > .layer {
   position: absolute;

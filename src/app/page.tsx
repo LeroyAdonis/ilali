@@ -637,7 +637,7 @@ export default function LandingPage() {
                       <li key={l.label}>
                         <Link
                           href={l.href}
-                          className="text-[14px] text-ink-soft transition-colors hover:text-teal-deep-2"
+                          className="inline-flex min-h-11 min-w-11 items-center text-[14px] text-ink-soft transition-colors hover:text-teal-deep-2"
                         >
                           {l.label}
                         </Link>

@@ -58,7 +58,7 @@ export default function Header({
     >
       <div className="wrap flex items-center justify-between py-3">
         {/* Logo */}
-        <Link href="/" className="flex items-center hover:opacity-90 transition-opacity shrink-0">
+        <Link href="/" className="flex min-h-11 min-w-11 items-center hover:opacity-90 transition-opacity shrink-0">
           <img
             src="/images/brand/ilali-logo-76-t.png"
             alt="ILALI"

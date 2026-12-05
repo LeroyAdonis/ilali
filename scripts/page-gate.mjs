@@ -80,19 +80,28 @@ const MEASURE = () => {
     if (el.closest('p')) continue;
     const st = getComputedStyle(el);
     if (st.visibility === 'hidden' || st.display === 'none' || el.getAttribute('aria-hidden') === 'true') continue;
+    // Leaflet attribution is a legal credit, not a control a thumb has to hit.
+    if (el.closest('.leaflet-control-attribution')) continue;
     const h = Math.round(r.height), w = Math.round(r.width);
     if (h > 0 && w > 0 && (h < 44 || w < 44)) out.smallTargets.push({ el: label(el), w, h, tag: el.tagName.toLowerCase() });
   }
 
-  // 5. Wrapped clickable labels: short label rendered on >1 line.
+  // 5. Wrapped clickable labels: count real text line boxes with a Range, not box height.
+  //    A padded 44px chip with one line is NOT a wrapped label — that false positive made
+  //    every page look broken, so measure the glyph rows instead.
   for (const el of document.querySelectorAll('a,button,[role="button"]')) {
     const t = (el.innerText || '').trim();
     if (!t || t.length > 40 || el.querySelector('a,button')) continue;
-    const r = el.getBoundingClientRect();
-    if (!r.height) continue;
-    const lh = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.4;
-    const lines = Math.round(r.height / lh);
-    if (lines > 1 && r.height > lh * 1.6) out.wrappedLabels.push({ el: t.slice(0, 40), h: Math.round(r.height), lineH: Math.round(lh) });
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const tops = new Set();
+    let n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const rect of range.getClientRects()) if (rect.height > 1) tops.add(Math.round(rect.top));
+    }
+    if (tops.size > 1) out.wrappedLabels.push({ el: t.slice(0, 40), lines: tops.size });
   }
 
   // 6. Heading map + hierarchy.

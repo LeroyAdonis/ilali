@@ -12,12 +12,12 @@ const footerColumns = [
     ],
   },
   {
-    title: "FOR PROVIDERS",
+    title: "FOR COACHES & CLUBS",
     links: [
       { label: "Why List With Us", href: "/for-providers" },
       { label: "Start Signup", href: "/auth/signup" },
       { label: "Recommend a coach, club or studio", href: "/recommend" },
-      { label: "Provider Resources", href: "/provider-resources" },
+      { label: "Coaches and clubs", href: "/provider-resources" },
     ],
   },
   {

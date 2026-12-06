@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Icon from "@/components/Icon";
 import Footer from "@/components/Footer";
 import InteriorHero from "@/components/InteriorHero";
 import { HERO_IMAGES } from "@/lib/images";
@@ -357,10 +358,10 @@ export default async function ClubsPage() {
                     className="flex items-start gap-3 rounded-xl border border-ink/10 bg-paper-warm p-4 shadow-sm"
                   >
                     <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-lg"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-ink-soft"
                       aria-hidden
                     >
-                      {item.icon}
+                      <Icon name={item.icon} className="size-4" />
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-ink truncate">
@@ -391,7 +392,7 @@ export default async function ClubsPage() {
                 id="ubuntu-heading"
                 className="font-display text-[clamp(1.3rem,2vw,1.6rem)] font-bold text-ink flex items-center gap-2"
               >
-                <span aria-hidden="true">🤝</span>
+                <Icon name="handshake" className="size-5 text-ilali-600" />
                 Ubuntu Feed
               </h2>
               <p className="mt-1 text-sm text-ink-faint">
@@ -440,7 +441,7 @@ export default async function ClubsPage() {
                           </span>
                           {isConfirmed ? (
                             <span className="text-[11px] text-ilali-600 font-medium">
-                              confirmed ✓
+                              confirmed <Icon name="check" className="inline size-3" strokeWidth={3} />
                               {c.confirmedByName && (
                                 <> by {c.confirmedByName}</>
                               )}
@@ -459,10 +460,10 @@ export default async function ClubsPage() {
             ) : (
               <div className="rounded-xl border border-dashed border-ink/10 bg-paper-warm p-10 text-center">
                 <span
-                  className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal/10 text-2xl"
+                  className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal/10"
                   aria-hidden="true"
                 >
-                  🤝
+                  <Icon name="handshake" className="size-6 text-ilali-600" />
                 </span>
                 <p className="mt-3 text-sm font-medium text-ink-soft">
                   The Ubuntu Feed will light up as soon as community members
@@ -582,7 +583,7 @@ export default async function ClubsPage() {
         <section className="border-t border-ink/5 bg-paper px-4 py-12 sm:px-6">
           <div className="mx-auto max-w-7xl text-center">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-deep-2">
-              ★ IT TAKES A VILLAGE
+              <Icon name="star" className="mr-1 inline size-3 fill-current" /> IT TAKES A VILLAGE
             </span>
             <h2 className="font-display mt-2 text-[clamp(1.4rem,2.5vw,1.8rem)] font-bold text-ink">
               Browse all{" "}

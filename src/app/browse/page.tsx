@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import Icon from "@/components/Icon";
 import AIChatPanel from "@/components/chat/AIChatPanel";
 import FilterBar from "@/components/FilterBar";
 import ProviderCard from "@/components/ProviderCard";
@@ -205,9 +206,7 @@ function ResultsSection({
               </>
             ) : (
               <div className="rounded-xl border border-ink/10 bg-white p-12 text-center shadow-sm">
-                <span className="text-4xl" role="img" aria-hidden="true">
-                  🔍
-                </span>
+                <Icon name="search" className="size-9 text-ink-faint" />
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                   Nothing matched &quot;{q || nl}&quot;
                 </h3>
@@ -247,7 +246,7 @@ function ResultsSection({
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="rounded-xl border border-ilali-200 bg-paper-warm p-6 sm:flex sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="font-display text-base font-bold text-ink">👋 Create your free account</h2>
+                  <h2 className="font-display text-base font-bold text-ink"><Icon name="wave" className="mr-1 inline size-4 align-[-2px] text-ilali-600" /> Create your free account</h2>
                   <p className="mt-1 text-sm text-ink-faint">Save your favourite activities and get personalised recommendations.</p>
                 </div>
                 <Link
@@ -263,7 +262,7 @@ function ResultsSection({
           <section className="py-10">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal-deep-2">
-                ★ JUST ADDED
+                <Icon name="star" className="mr-1 inline size-3 fill-current" /> JUST ADDED
               </span>
               <h2 className="font-display text-xl font-bold text-ink sm:text-2xl mt-2">
                 New this week
@@ -321,7 +320,7 @@ function ResultsSection({
           <section className="py-10 bg-paper-warm">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-deep-2">
-                ★ MOST POPULAR
+                <Icon name="star" className="mr-1 inline size-3 fill-current" /> MOST POPULAR
               </span>
               <h2 className="font-display text-xl font-bold text-ink sm:text-2xl mt-2">
                 Local favourites

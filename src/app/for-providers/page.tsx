@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
+import Icon from "@/components/Icon";
 import Footer from "@/components/Footer";
 import AIOnboardingForm from "@/components/AIOnboardingForm";
 import ProviderInquiryForm from "./form";
@@ -81,8 +82,8 @@ export default function ForProvidersPage() {
               >
                 <div className={`h-[5px] w-full ${c.bar}`} />
                 <div className="p-6">
-                <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full text-2xl ${c.icon}`}>
-                  {benefit.icon}
+                <span className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${c.icon}`}>
+                  <Icon name={benefit.icon} className="size-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold text-ink">
                   {benefit.title}
@@ -125,27 +126,27 @@ export default function ForProvidersPage() {
               </p>
               <ul className="mx-auto mt-6 space-y-3 text-left text-sm text-ink-soft">
                 <li className="flex items-center gap-2">
-                  <span className="text-ilali-500">✓</span>
+                  <Icon name="check" className="size-4 text-ilali-500" strokeWidth={2.5} />
                   Full provider profile and listing
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-ilali-500">✓</span>
+                  <Icon name="check" className="size-4 text-ilali-500" strokeWidth={2.5} />
                   Trust badge (Listed, Verified, or Trusted)
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-ilali-500">✓</span>
+                  <Icon name="check" className="size-4 text-ilali-500" strokeWidth={2.5} />
                   Direct WhatsApp contact from parents
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-ilali-500">✓</span>
+                  <Icon name="check" className="size-4 text-ilali-500" strokeWidth={2.5} />
                   AI-assisted listing from a poster or flyer
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-ilali-500">✓</span>
+                  <Icon name="check" className="size-4 text-ilali-500" strokeWidth={2.5} />
                   Reviews and ratings from real families
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-ilali-500">✓</span>
+                  <Icon name="check" className="size-4 text-ilali-500" strokeWidth={2.5} />
                   Priority support
                 </li>
               </ul>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Icon from "@/components/Icon";
 import Footer from "@/components/Footer";
 import InteriorHero from "@/components/InteriorHero";
 import { HERO_IMAGES } from "@/lib/images";
@@ -136,8 +137,8 @@ export default function AboutPage() {
                 key={value.title}
                 className="rounded-xl border border-ink/10 bg-white p-6 text-center shadow-sm"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ilali-100 text-2xl">
-                  {value.icon}
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ilali-100 text-ilali-600">
+                  <Icon name={value.icon} className="size-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                   {value.title}
@@ -172,8 +173,8 @@ export default function AboutPage() {
                 className="rounded-xl border border-ink/10 bg-white p-6 shadow-sm"
               >
                 <div className="flex items-center gap-4">
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-paper-warm text-2xl">
-                    {partner.icon}
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-paper-warm text-ink-soft">
+                    <Icon name={partner.icon} className="size-6" />
                   </span>
                   <div>
                     <h3 className="font-display text-lg font-semibold text-ink">

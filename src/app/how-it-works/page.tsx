@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Icon from "@/components/Icon";
 import Footer from "@/components/Footer";
 import InteriorHero from "@/components/InteriorHero";
 import { HERO_IMAGES } from "@/lib/images";
@@ -81,7 +82,7 @@ function StepCard({
           <span className={`flex h-10 w-10 items-center justify-center rounded-full border text-lg font-bold ${c.ring}`}>
             {step.number}
           </span>
-          <span className="text-2xl">{step.icon}</span>
+          <Icon name={step.icon} className="size-7 text-ilali-600" />
         </div>
         <h3 className="font-display text-lg font-bold text-ink">{step.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">

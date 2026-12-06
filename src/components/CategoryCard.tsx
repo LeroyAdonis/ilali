@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 type AccentColor = "teal" | "gold" | "purple" | "orange";
 
@@ -44,9 +45,9 @@ export default function CategoryCard({
     >
       {/* Gradient icon area with white dot */}
       <div
-        className={`relative h-[100px] flex items-center justify-center text-[42px] overflow-hidden ${ACCENT_GRADIENTS[accentColor]}`}
+        className={`relative h-[100px] flex items-center justify-center overflow-hidden ${ACCENT_GRADIENTS[accentColor]}`}
       >
-        {icon}
+        <Icon name={icon} className="size-10 text-white" strokeWidth={1.6} />
         {/* White accent dot */}
         <span className="absolute top-[10px] right-[10px] h-[8px] w-[8px] rounded-full bg-white opacity-80" />
       </div>
@@ -67,7 +68,7 @@ export default function CategoryCard({
           <span
             className={`mt-auto pt-[10px] text-[11px] font-semibold flex items-center gap-[6px] ${ACCENT_TEXT[accentColor]}`}
           >
-            ★ {providerCount} provider{providerCount !== 1 ? "s" : ""}
+            <Icon name="star" className="size-3 fill-current" strokeWidth={1.5} /> {providerCount} provider{providerCount !== 1 ? "s" : ""}
           </span>
         )}
       </div>

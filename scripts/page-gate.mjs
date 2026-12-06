@@ -103,6 +103,9 @@ const MEASURE = () => {
     if (st.visibility === 'hidden' || st.display === 'none' || el.getAttribute('aria-hidden') === 'true') continue;
     // Leaflet attribution is a legal credit, not a control a thumb has to hit.
     if (el.closest('.leaflet-control-attribution')) continue;
+    // An inline link running inside a sentence ("Claim this ride →") is text, not a control:
+    // WCAG 2.5.8 exempts inline text links, and padding one to 44px would break the paragraph.
+    if (el.tagName === 'A' && st.display === 'inline') continue;
     const h = Math.round(r.height), w = Math.round(r.width);
     if (h > 0 && w > 0 && (h < 44 || w < 44)) out.smallTargets.push({ el: label(el), w, h, tag: el.tagName.toLowerCase() });
   }

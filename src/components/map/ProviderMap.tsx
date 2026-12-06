@@ -79,6 +79,8 @@ export default function ProviderMap({ categories }: ProviderMapProps) {
       });
       mapRef.current = map;
 
+      // OSM tiles + the paper filter in globals.css: CARTO Positron now watermarks
+      // "API KEY REQUIRED" over an unkeyed request, so no keyed basemap here.
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -150,20 +152,20 @@ export default function ProviderMap({ categories }: ProviderMapProps) {
 
       marker.bindPopup(
         `<div style="font-family: Inter, ui-sans-serif, system-ui, sans-serif; min-width: 160px;">
-          <div style="font-weight: 700; font-size: 14px; color: #0f172a;">${escapeHtml(
+          <div style="font-weight: 700; font-size: 14px; color: #10312e;">${escapeHtml(
             provider.name
           )}</div>
-          <div style="margin-top: 2px; font-size: 12px; color: #475569;">
+          <div style="margin-top: 2px; font-size: 12px; color: #2f4a46;">
             ${escapeHtml(provider.categoryName)} · ${
-          verified ? "✅ Verified" : "Listed"
+          verified ? "Verified" : "Listed"
         }
           </div>
-          <div style="margin-top: 2px; font-size: 12px; color: #64748b;">
-            ⭐ ${provider.rating.toFixed(1)} · ${escapeHtml(provider.suburb)}
+          <div style="margin-top: 2px; font-size: 12px; color: #5c6b68;">
+            Rating ${provider.rating.toFixed(1)} · ${escapeHtml(provider.suburb)}
           </div>
           <a href="/clubs/${provider.slug}" target="_blank" rel="noopener noreferrer"
-             style="display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: #0d9488;">
-            View Club →
+             style="display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: #0b6e66;">
+            View club
           </a>
         </div>`
       );
@@ -176,12 +178,13 @@ export default function ProviderMap({ categories }: ProviderMapProps) {
     <div className="w-full">
       {/* Filter bar — category + verified only (client-side filtering) */}
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-2 text-sm font-medium text-ink-soft">
+        <label className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-faint">
           <span>Category</span>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="rounded-full border border-ink/10 bg-white px-4 py-2 text-sm text-ink-soft shadow-sm focus:border-ilali-400 focus:outline-none focus:ring-2 focus:ring-ilali-100 transition-colors"
+            aria-label="Filter by category"
+            className="min-h-[44px] rounded-full border border-ink/15 bg-paper px-4 py-2 text-[13px] font-medium normal-case tracking-normal text-ink shadow-none transition-colors focus:border-ink/35 focus:outline-none"
           >
             <option value="all">All categories</option>
             {categories.map((cat) => (
@@ -196,26 +199,30 @@ export default function ProviderMap({ categories }: ProviderMapProps) {
           type="button"
           onClick={() => setVerifiedOnly((v) => !v)}
           aria-pressed={verifiedOnly}
-          className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium shadow-sm transition-colors ${
+          aria-label="Show verified only"
+          className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-colors ${
             verifiedOnly
-              ? "border-ilali-400 bg-ilali-50 text-ilali-700"
-              : "border-ink/10 bg-white text-ink-soft hover:border-ilali-300 hover:text-ilali-600 hover:bg-ilali-50"
+              ? "border-ink bg-ink text-paper"
+              : "border-ink/15 bg-paper text-ink hover:border-ink/35"
           }`}
         >
           <span
-            className={`inline-flex h-4 w-4 items-center justify-center rounded border ${
+            aria-hidden="true"
+            className={`inline-flex h-4 w-4 items-center justify-center rounded-[4px] border ${
               verifiedOnly
-                ? "border-ilali-500 bg-ilali-500 text-white"
-                : "border-ink/10 bg-white"
+                ? "border-gold bg-gold"
+                : "border-ink/25 bg-paper"
             }`}
           >
-            {verifiedOnly && "✓"}
+            {verifiedOnly && (
+              <span className="h-2 w-2 rounded-[2px] bg-ink" />
+            )}
           </span>
-          Verified only
+          <span>Verified only</span>
         </button>
 
         <span
-          className="ml-auto text-sm text-ink-faint"
+          className="ml-auto font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink-faint"
           data-testid="map-status"
           aria-live="polite"
         >
@@ -230,19 +237,31 @@ export default function ProviderMap({ categories }: ProviderMapProps) {
       <div className="relative">
         <div
           ref={containerRef}
-          aria-label="Map of activity clubs in Cape Town"
-          className="relative z-0 h-[65vh] w-full overflow-hidden rounded-2xl border border-ink/10 shadow-sm"
+          aria-label="Map of coaches, clubs and studios on the West Coast"
+          className="relative z-0 h-[64svh] w-full overflow-hidden rounded-2xl border border-ink/15 bg-paper shadow-none sm:h-[min(72svh,720px)]"
         />
 
-        {/* Legend */}
-        <div className="absolute bottom-4 left-4 z-[1000] rounded-xl border border-ink/10 bg-white/95 px-3.5 py-2.5 text-xs shadow-md">
-          <div className="flex items-center gap-2 text-ink-soft">
-            <span className="inline-block h-3 w-3 rounded-full border-2 border-emerald-800 bg-emerald-500" />
-            Verified
-          </div>
-          <div className="mt-1.5 flex items-center gap-2 text-ink-soft">
-            <span className="inline-block h-3 w-3 rounded-full border-2 border-slate-500 bg-paper-warm" />
-            Listed
+        <div
+          className="pointer-events-none absolute right-4 top-4 z-[500] hidden sm:flex sm:flex-col sm:items-center"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 34" className="h-10 w-7 text-ink/70">
+            <path d="M12 1 L18 16 L12 13 L6 16 Z" fill="var(--color-gold)" />
+            <path d="M12 33 L6 18 L12 21 L18 18 Z" fill="currentColor" fillOpacity="0.22" />
+            <circle cx="12" cy="17" r="1.2" fill="currentColor" />
+          </svg>
+          <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-soft">
+            N
+          </span>
+        </div>
+
+        <div
+          className="pointer-events-none absolute bottom-4 right-4 z-[500] hidden sm:block"
+          aria-hidden="true"
+        >
+          <div className="flex w-24 items-end justify-between border-x border-b border-ink/50 px-1 pt-2 font-mono text-[9px] uppercase tracking-[0.08em] text-ink-soft">
+            <span>0</span>
+            <span>25 km</span>
           </div>
         </div>
       </div>

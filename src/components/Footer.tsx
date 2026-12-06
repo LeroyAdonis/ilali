@@ -85,9 +85,11 @@ export default function Footer() {
           {/* Link Columns */}
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h3 className="text-[11px] font-semibold tracking-[0.18em] text-ink mb-3 uppercase">
+              {/* h2, not h3: on pages whose only other heading is the h1 (contact, legal), an
+                  h3 in the footer skipped a level and failed the accessibility gate. */}
+              <h2 className="text-[11px] font-semibold tracking-[0.18em] text-ink mb-3 uppercase">
                 {col.title}
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 {col.links.map((link) => (
                   <li key={link.href}>

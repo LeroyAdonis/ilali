@@ -1,6 +1,7 @@
 import type { ImageEntry } from "@/lib/images";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import type { ReactNode } from "react";
+import { Star } from "lucide-react";
 
 interface InteriorHeroProps {
   eyebrow: string;
@@ -44,7 +45,7 @@ export default function InteriorHero({
       <div className="relative z-[2] mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-left [text-shadow:0_1px_3px_rgba(0,0,0,0.12)]">
         {/* Eyebrow */}
         <span className="inline-flex items-center gap-[10px] pb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-deep-2">
-          <span className="text-gold text-[14px]">★</span> {eyebrow} · Cape Town
+          <Star aria-hidden className="size-[13px] fill-gold text-gold" strokeWidth={1.5} /> {eyebrow} · Cape Town
           <span className="inline-block w-10 h-px bg-teal/40" />
         </span>
 

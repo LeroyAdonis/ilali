@@ -37,9 +37,9 @@ export default function VenueCard({ venue }: VenueCardProps) {
 
       {/* Content */}
       <div className="p-3">
-        <h3 className="text-sm font-semibold text-ink group-hover:text-ilali-600 transition-colors line-clamp-1">
+        <h2 className="text-sm font-semibold text-ink group-hover:text-ilali-600 transition-colors line-clamp-1">
           {name}
-        </h3>
+        </h2>
 
         <div className="mt-1.5 flex items-center gap-1 text-xs text-ink-faint">
           <MapPin className="h-3 w-3 shrink-0 text-ink-faint" />

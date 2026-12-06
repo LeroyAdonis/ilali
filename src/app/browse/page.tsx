@@ -247,12 +247,12 @@ function ResultsSection({
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="rounded-xl border border-ilali-200 bg-paper-warm p-6 sm:flex sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="font-display text-base font-bold text-ink">👋 Create your free account</h3>
+                  <h2 className="font-display text-base font-bold text-ink">👋 Create your free account</h2>
                   <p className="mt-1 text-sm text-ink-faint">Save your favourite activities and get personalised recommendations.</p>
                 </div>
                 <Link
                   href="/auth/signup"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-ilali-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-ilali-700 transition-colors sm:mt-0 shrink-0"
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-ilali-600 px-6 py-3 text-sm font-semibold text-white hover:bg-ilali-700 transition-colors sm:mt-0 shrink-0"
                 >
                   Sign up free
                 </Link>

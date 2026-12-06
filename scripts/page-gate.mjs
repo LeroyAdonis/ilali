@@ -62,6 +62,9 @@ const MEASURE = () => {
     const hidden = st.overflow === 'hidden' || st.overflowY === 'hidden' || st.textOverflow === 'ellipsis';
     if (!hidden) continue;
     if (!el.innerText || !el.innerText.trim()) continue;
+    // sr-only: 1px tall and overflow:hidden on purpose — a screen-reader label is not clipped
+    // text. Counting it failed /recommend at all twelve widths for a non-defect.
+    if (el.clientHeight <= 2) continue;
     if (el.scrollHeight > el.clientHeight + 2 && el.clientHeight > 0) {
       out.clipped.push({ el: label(el), scrollH: el.scrollHeight, clientH: el.clientHeight });
     }

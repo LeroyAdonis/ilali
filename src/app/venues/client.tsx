@@ -102,9 +102,9 @@ export default function VenuesPageClient({ venues }: VenuesPageClientProps) {
           ) : (
             <div className="col-span-full rounded-xl border border-ink/10 bg-white p-12 text-center shadow-sm">
               <span className="text-4xl">📍</span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-ink">
+              <h2 className="mt-4 font-display text-lg font-semibold text-ink">
                 No venues found
-              </h3>
+              </h2>
               <p className="mt-2 text-sm text-ink-faint">
                 Try adjusting your search or clearing filters.
               </p>

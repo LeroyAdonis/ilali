@@ -49,7 +49,7 @@ export default function InteriorHero({
         </span>
 
         {/* Title */}
-        <h1 className="font-display font-extrabold leading-[1.05] tracking-[-0.02em] text-ink max-w-[14ch] text-[clamp(1.6rem,6vw,3.5rem)] sm:text-[clamp(2.2rem,5vw,3.5rem)] sm:line-clamp-3">
+        <h1 className="font-display font-extrabold leading-[1.15] tracking-[-0.02em] text-ink max-w-[14ch] text-[clamp(1.6rem,6vw,3.5rem)] sm:text-[clamp(2.2rem,5vw,3.5rem)] sm:line-clamp-3">
           {title}
         </h1>
 

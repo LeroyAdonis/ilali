@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 
 /**
  * Shared layout for the authenticated dashboard group (/rewards, /provider).
- * Full site Header (main nav + search + auth) with the 🏆 PointsBadge in the
+ * Full site Header (main nav + search + auth) with the PointsBadge in the
  * right cluster — so navigating to /rewards keeps all nav links visible.
  */
 export default function DashboardLayout({

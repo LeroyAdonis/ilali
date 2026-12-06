@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { IlaliSpinner } from "@/components/IlaliSpinner";
+import Icon from "@/components/Icon";
 
 // ── Types matching API response ──
 
@@ -32,14 +33,14 @@ interface Contribution {
   confirmedAt: string | null;
 }
 
-// ── Contribution emoji map ──
+// ── Contribution icon map ──
 
-const TYPE_EMOJI: Record<ContributionType, string> = {
-  "venue-help": "🧹",
-  "event-support": "🎪",
-  "community-building": "🤝",
-  "knowledge-sharing": "📚",
-  "outreach": "📣",
+const TYPE_ICON: Record<ContributionType, string> = {
+  "venue-help": "sparkles",
+  "event-support": "party",
+  "community-building": "handshake",
+  "knowledge-sharing": "book",
+  "outreach": "megaphone",
 };
 
 const TYPE_LABEL: Record<ContributionType, string> = {
@@ -179,12 +180,12 @@ export default function ContributionFeed({ clubId }: ContributionFeedProps) {
       <ul className="mt-3 divide-y divide-ink/10">
         {contributions.map((c) => (
           <li key={c.id} className="flex items-start gap-3 py-3 first:pt-0">
-            {/* Emoji */}
+            {/* Icon */}
             <span
-              className="mt-0.5 text-lg shrink-0"
+              className="mt-0.5 shrink-0 text-ilali-600"
               aria-hidden="true"
             >
-              {TYPE_EMOJI[c.type] ?? "✨"}
+              <Icon name={TYPE_ICON[c.type] ?? "sparkles"} className="size-5" />
             </span>
 
             {/* Content */}

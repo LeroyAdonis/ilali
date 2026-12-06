@@ -6,6 +6,7 @@ import {
   providers,
 } from "@/lib/db/schema";
 import { eq, and, sql } from "drizzle-orm";
+import Icon from "@/components/Icon";
 
 // ── Types ──
 
@@ -110,8 +111,8 @@ export default async function VerificationBadge({
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${config.className} ${className}`}
     >
       {tier !== "listed" && (
-        <span className="text-[11px]" role="img" aria-hidden="true">
-          🛡️
+        <span className="text-ilali-700" aria-hidden="true">
+          <Icon name="shield" className="size-3.5" />
         </span>
       )}
       {config.icon}

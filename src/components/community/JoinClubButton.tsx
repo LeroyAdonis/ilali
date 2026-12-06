@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { LogIn, Check } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { IlaliSpinner } from "@/components/IlaliSpinner";
+import Icon from "@/components/Icon";
 
 interface JoinClubButtonProps {
   clubSlug: string;
@@ -105,7 +106,10 @@ export default function JoinClubButton({
             Joining...
           </>
         ) : (
-          "🤝 Join this club"
+          <>
+            <Icon name="handshake" className="size-4" />
+            Join this club
+          </>
         )}
       </button>
     );
@@ -160,7 +164,10 @@ export default function JoinClubButton({
             Joining...
           </>
         ) : (
-          "🤝 Join this club"
+          <>
+            <Icon name="handshake" className="size-4" />
+            Join this club
+          </>
         )}
       </button>
     </>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, X } from "lucide-react";
 import type { BatchApproveResult } from "@/lib/import/types";
+import Icon from "@/components/Icon";
 
 /**
  * Batch-approve summary modal (spec Scenario 3, T021).
@@ -72,8 +73,9 @@ export function BatchApproveModal({
                     </p>
                   )}
                   {a.emailSent ? (
-                    <p className="mt-1.5 text-xs font-medium text-teal-700">
-                      📧 Welcome email sent to {a.email}
+                    <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-teal-700">
+                      <Icon name="mail" className="size-4" />
+                      <span>Welcome email sent to {a.email}</span>
                     </p>
                   ) : a.tempPassword ? (
                     <p className="mt-1.5 text-xs text-ink-faint">

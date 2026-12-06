@@ -11,6 +11,7 @@ import {
   type RedemptionType,
 } from "@/lib/rewards/calculate";
 import RedeemButton from "@/components/rewards/RedeemButton";
+import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Ubuntu Rewards",
@@ -26,24 +27,24 @@ const ACTION_META: Record<
   RewardAction,
   { label: string; description: string; icon: string }
 > = {
-  lift: { label: "Lift Share", description: "Complete a ride share", icon: "🚗" },
-  volunteer: { label: "Volunteer", description: "Help at a club event", icon: "🤝" },
-  referral: { label: "Refer a Friend", description: "A friend joins ILALI", icon: "👥" },
-  review: { label: "Leave a Review", description: "Review an activity or venue", icon: "⭐" },
-  welcome: { label: "Welcome Bonus", description: "Join Ubuntu Rewards", icon: "🎉" },
-  "club-invite": { label: "Club Invite", description: "Invite someone to a club", icon: "📨" },
-  attendance: { label: "Event Attendance", description: "Attend a club event", icon: "📅" },
-  community: { label: "Community Contribution", description: "Help your child's club community", icon: "💚" },
+  lift: { label: "Lift Share", description: "Complete a ride share", icon: "car" },
+  volunteer: { label: "Volunteer", description: "Help at a club event", icon: "handshake" },
+  referral: { label: "Refer a Friend", description: "A friend joins ILALI", icon: "users" },
+  review: { label: "Leave a Review", description: "Review an activity or venue", icon: "star" },
+  welcome: { label: "Welcome Bonus", description: "Join Ubuntu Rewards", icon: "party" },
+  "club-invite": { label: "Club Invite", description: "Invite someone to a club", icon: "mail" },
+  attendance: { label: "Event Attendance", description: "Attend a club event", icon: "calendar" },
+  community: { label: "Community Contribution", description: "Help your child's club community", icon: "heart" },
 };
 
 const REDEMPTION_META: Record<
   RedemptionType,
   { label: string; description: string; icon: string }
 > = {
-  activityDiscount: { label: "Activity Discount", description: "R50 off any activity booking", icon: "🎟️" },
-  freeTrial: { label: "Free Trial Session", description: "One free trial at a partner club", icon: "🥳" },
-  priorityBooking: { label: "Priority Booking", description: "Jump the queue for popular camps", icon: "⚡" },
-  airtime: { label: "Airtime Top-up", description: "R25 airtime, any network", icon: "📱" },
+  activityDiscount: { label: "Activity Discount", description: "R50 off any activity booking", icon: "gift" },
+  freeTrial: { label: "Free Trial Session", description: "One free trial at a partner club", icon: "party" },
+  priorityBooking: { label: "Priority Booking", description: "Jump the queue for popular camps", icon: "flame" },
+  airtime: { label: "Airtime Top-up", description: "R25 airtime, any network", icon: "phone" },
 };
 
 function formatDate(date: Date | string | null): string {
@@ -65,7 +66,7 @@ export default async function RewardsPage() {
     return (
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-xl rounded-2xl border border-ink/10 bg-white p-10 text-center shadow-sm">
-          <span className="text-5xl">🏆</span>
+          <span className="text-gold"><Icon name="trophy" className="size-10" /></span>
           <h1 className="mt-4 font-display text-2xl font-extrabold text-ink">
             Your Rewards Are Waiting
           </h1>
@@ -126,7 +127,8 @@ export default async function RewardsPage() {
             Ubuntu Rewards balance
           </p>
           <p className="mt-2 text-5xl font-extrabold tracking-tight">
-            🏆 {balance.toLocaleString()}{" "}
+            <Icon name="trophy" className="inline size-8 align-[-4px] text-amber-200" />{" "}
+            {balance.toLocaleString()}{" "}
             <span className="text-2xl font-bold text-amber-100">pts</span>
           </p>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-amber-50">
@@ -154,8 +156,8 @@ export default async function RewardsPage() {
                 {earnRows.map((row) => (
                   <tr key={row.action} className="hover:bg-amber-50/40">
                     <td className="px-4 py-3">
-                      <span className="mr-2" aria-hidden>
-                        {row.icon}
+                      <span className="mr-2 text-ilali-600" aria-hidden>
+                        <Icon name={row.icon} className="inline size-4 align-[-2px]" />
                       </span>
                       <span className="font-semibold text-ink">
                         {row.label}
@@ -186,10 +188,10 @@ export default async function RewardsPage() {
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-xl"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
                     aria-hidden
                   >
-                    {option.icon}
+                    <Icon name={option.icon} className="size-6" />
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-ink">
@@ -224,7 +226,8 @@ export default async function RewardsPage() {
           {ledger.length === 0 && redemptions.length === 0 ? (
             <p className="px-5 py-10 text-center text-sm text-ink-faint">
               No points activity yet — complete a lift share, volunteer or
-              leave a review to start earning. 🎉
+              leave a review to start earning.{" "}
+              <Icon name="party" className="inline size-4 align-[-2px]" />
             </p>
           ) : (
             <ul className="divide-y divide-ink/10">
@@ -237,7 +240,10 @@ export default async function RewardsPage() {
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-ink">
-                        {meta?.icon ?? "✨"}{" "}
+                        <Icon
+                          name={meta?.icon ?? "sparkles"}
+                          className="inline size-4 align-[-2px] text-ilali-600"
+                        />{" "}
                         {meta?.label ?? entry.action}
                       </p>
                       <p className="text-xs text-ink-faint">
@@ -260,7 +266,10 @@ export default async function RewardsPage() {
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-ink">
-                        {meta?.icon ?? "🎁"}{" "}
+                        <Icon
+                          name={meta?.icon ?? "gift"}
+                          className="inline size-4 align-[-2px] text-ilali-600"
+                        />{" "}
                         {meta?.label ?? redemption.rewardType}
                       </p>
                       <p className="text-xs text-ink-faint">
@@ -294,7 +303,8 @@ export default async function RewardsPage() {
           href="/for-providers"
           className="mt-3 inline-block text-xs font-semibold text-ilali-600 hover:text-ilali-700"
         >
-          Become a sponsor →
+          Become a sponsor{" "}
+          <Icon name="arrowRight" className="inline size-3.5 align-[-2px]" />
         </Link>
       </section>
     </div>

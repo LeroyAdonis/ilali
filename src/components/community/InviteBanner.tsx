@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
+import Icon from "@/components/Icon";
 
 interface InviteBannerProps {
   clubSlug: string;
@@ -67,10 +68,14 @@ export default function InviteBanner({
         <X className="h-4 w-4" />
       </button>
       <p className="flex items-center gap-2 text-sm font-semibold text-ilali-700">
-        <span aria-hidden="true">🤝</span>
-        {inviterName
-          ? `${inviterName} invited you to join ${clubName}!`
-          : `You've been invited to join ${clubName}!`}
+        <span className="text-ilali-600" aria-hidden="true">
+          <Icon name="handshake" className="size-5" />
+        </span>
+        <span>
+          {inviterName
+            ? `${inviterName} invited you to join ${clubName}!`
+            : `You've been invited to join ${clubName}!`}
+        </span>
       </p>
     </div>
   );

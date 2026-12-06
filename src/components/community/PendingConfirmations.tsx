@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useSession } from "@/lib/auth-client";
 import { ClipboardCheck, X } from "lucide-react";
 import { IlaliSpinner } from "@/components/IlaliSpinner";
+import Icon from "@/components/Icon";
 
 // ── Types matching API response ──
 
@@ -31,14 +32,14 @@ interface Contribution {
   confirmedAt: string | null;
 }
 
-// ── Emoji & label maps ──
+// ── Icon & label maps ──
 
-const TYPE_EMOJI: Record<ContributionType, string> = {
-  "venue-help": "🧹",
-  "event-support": "🎪",
-  "community-building": "🤝",
-  "knowledge-sharing": "📚",
-  "outreach": "📣",
+const TYPE_ICON: Record<ContributionType, string> = {
+  "venue-help": "sparkles",
+  "event-support": "party",
+  "community-building": "handshake",
+  "knowledge-sharing": "book",
+  "outreach": "megaphone",
 };
 
 const TYPE_LABEL: Record<ContributionType, string> = {
@@ -324,12 +325,12 @@ export default function PendingConfirmations({
                 isDone ? "opacity-50" : ""
               }`}
             >
-              {/* Emoji */}
+              {/* Icon */}
               <span
-                className="mt-0.5 text-lg shrink-0"
+                className="mt-0.5 shrink-0 text-ilali-600"
                 aria-hidden="true"
               >
-                {TYPE_EMOJI[c.type] ?? "✨"}
+                <Icon name={TYPE_ICON[c.type] ?? "sparkles"} className="size-5" />
               </span>
 
               {/* Content */}
@@ -371,14 +372,16 @@ export default function PendingConfirmations({
                 )}
 
                 {state?.status === "confirmed" && (
-                  <p className="mt-2 text-xs font-medium text-emerald-600">
-                    ✅ Confirmed!
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+                    <Icon name="check" className="inline size-4 align-[-2px]" />
+                    Confirmed!
                   </p>
                 )}
 
                 {state?.status === "denied" && (
-                  <p className="mt-2 text-xs font-medium text-rose-500">
-                    ✕ Denied
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-rose-500">
+                    <Icon name="close" className="inline size-4 align-[-2px]" />
+                    Denied
                   </p>
                 )}
               </div>
@@ -392,7 +395,8 @@ export default function PendingConfirmations({
                     className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-600 transition-colors hover:bg-emerald-100 disabled:opacity-50"
                     title="Confirm this contribution"
                   >
-                    ✅ Confirm
+                    <Icon name="check" className="inline size-4 align-[-2px]" />
+                    Confirm
                   </button>
                   <button
                     onClick={() => handleDeny(c.id)}

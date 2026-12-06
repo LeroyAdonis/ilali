@@ -12,6 +12,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import Icon from "@/components/Icon";
 import ClubEventCard from "@/components/community/ClubEventCard";
 import RoleBadge from "@/components/community/RoleBadge";
 import RideRequest from "@/components/community/RideRequest";
@@ -229,7 +230,10 @@ export default async function ClubHomePage({
             id="club-trust"
             className="font-display flex items-center gap-2 text-sm font-bold text-ink"
           >
-            🛡️ Trust & Safety
+            <span className="text-ilali-600" aria-hidden="true">
+              <Icon name="shield" className="size-4" />
+            </span>
+            Trust & Safety
           </h2>
           <div className="mt-3">
             <Suspense fallback={null}>
@@ -323,7 +327,7 @@ export default async function ClubHomePage({
                 ? "Book and pay online soon. For now, chat with the club on WhatsApp to reserve your spot."
                 : "Book and pay online soon. Reach out to the club directly to reserve your spot."
             }
-            icon="📅"
+            icon="calendar"
           />
         </section>
 

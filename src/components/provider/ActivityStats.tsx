@@ -1,5 +1,7 @@
 "use client";
 
+import Icon from "@/components/Icon";
+
 interface ActivityStatsProps {
   inquiries: number;
   members: number;
@@ -8,17 +10,17 @@ interface ActivityStatsProps {
 }
 
 const STAT_CARDS = [
-  { key: "inquiries", icon: "💬", label: "Inquiries this week" },
-  { key: "members", icon: "👥", label: "Club members" },
-  { key: "events", icon: "📅", label: "Upcoming events" },
-  { key: "reviews", icon: "⭐", label: "Reviews" },
+  { key: "inquiries", icon: "chat", label: "Inquiries this week" },
+  { key: "members", icon: "users", label: "Club members" },
+  { key: "events", icon: "calendar", label: "Upcoming events" },
+  { key: "reviews", icon: "star", label: "Reviews" },
 ] as const;
 
 const ACCENT_TINTS = [
-  "bg-teal/10",
-  "bg-gold/10",
-  "bg-purple/10",
-  "bg-orange/10",
+  "bg-teal/10 text-teal-700",
+  "bg-gold/10 text-gold",
+  "bg-purple/10 text-purple-600",
+  "bg-orange/10 text-orange-600",
 ] as const;
 
 export default function ActivityStats({
@@ -43,10 +45,10 @@ export default function ActivityStats({
         >
           <div className="flex items-center gap-2">
             <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xl ${ACCENT_TINTS[i]}`}
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${ACCENT_TINTS[i]}`}
               aria-hidden="true"
             >
-              {card.icon}
+              <Icon name={card.icon} className="size-5" />
             </span>
             <span className="font-display text-2xl font-bold text-ink">
               {counts[card.key]}

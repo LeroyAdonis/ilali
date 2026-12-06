@@ -5,6 +5,7 @@ import { Settings, X } from "lucide-react";
 import { useSession } from "@/lib/auth-client";
 import { SUBURB_COORDS } from "@/lib/map/suburbs";
 import { IlaliSpinner } from "@/components/IlaliSpinner";
+import Icon from "@/components/Icon";
 
 // Alphabetically sorted suburb names for the autocomplete
 const SUBURBS = Object.keys(SUBURB_COORDS).sort();
@@ -163,7 +164,7 @@ export default function ProfileSettingsPanel() {
         throw new Error(err.error ?? "Failed to save");
       }
 
-      setFeedback({ type: "success", message: "Saved ✓" });
+      setFeedback({ type: "success", message: "Saved" });
       setTimeout(() => setOpen(false), 1000);
     } catch (err) {
       setFeedback({
@@ -434,14 +435,15 @@ export default function ProfileSettingsPanel() {
           {/* Feedback */}
           {feedback && (
             <div
-              className={`mb-4 rounded-lg px-3 py-2 text-sm font-medium ${
+              className={`mb-4 inline-flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
                 feedback.type === "success"
                   ? "bg-teal-50 text-teal-deep-2"
                   : "bg-red-50 text-red-700"
               }`}
               role="alert"
             >
-              {feedback.message}
+              {feedback.type === "success" && <Icon name="check" className="size-4" />}
+              <span>{feedback.message}</span>
             </div>
           )}
 

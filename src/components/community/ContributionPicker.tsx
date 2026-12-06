@@ -5,13 +5,14 @@ import { useSession } from "@/lib/auth-client";
 import Link from "next/link";
 import { Sparkles, X } from "lucide-react";
 import { IlaliSpinner } from "@/components/IlaliSpinner";
+import Icon from "@/components/Icon";
 
 // ── Contribution definitions ──
 
 const CONTRIBUTION_OPTIONS = [
   {
     type: "venue-help" as const,
-    emoji: "🧹",
+    icon: "sparkles" as const,
     label: "Venue help",
     desc: "Set up, clean up, fix something",
     points: 25,
@@ -19,7 +20,7 @@ const CONTRIBUTION_OPTIONS = [
   },
   {
     type: "event-support" as const,
-    emoji: "🎪",
+    icon: "party" as const,
     label: "Event support",
     desc: "Help at tournament, assist coach, bring snacks",
     points: 30,
@@ -27,7 +28,7 @@ const CONTRIBUTION_OPTIONS = [
   },
   {
     type: "community-building" as const,
-    emoji: "🤝",
+    icon: "handshake" as const,
     label: "Community",
     desc: "Welcome new member, organise social",
     points: 20,
@@ -35,7 +36,7 @@ const CONTRIBUTION_OPTIONS = [
   },
   {
     type: "knowledge-sharing" as const,
-    emoji: "📚",
+    icon: "book" as const,
     label: "Knowledge",
     desc: "Share a skill, mentor, help with admin",
     points: 50,
@@ -43,7 +44,7 @@ const CONTRIBUTION_OPTIONS = [
   },
   {
     type: "outreach" as const,
-    emoji: "📣",
+    icon: "megaphone" as const,
     label: "Outreach",
     desc: "Get sponsor, bring in provider, distribute flyers",
     points: 50,
@@ -99,7 +100,7 @@ export default function ContributionPicker({
         setError(data.error ?? "Failed to submit contribution.");
       } else {
         setSuccess(
-          `🎉 Logged: ${CONTRIBUTION_OPTIONS.find((o) => o.type === selected)?.label} at ${clubName}! +${CONTRIBUTION_OPTIONS.find((o) => o.type === selected)?.points} pts`
+          `Logged: ${CONTRIBUTION_OPTIONS.find((o) => o.type === selected)?.label} at ${clubName}! +${CONTRIBUTION_OPTIONS.find((o) => o.type === selected)?.points} pts`
         );
         setSelected(null);
         setDescription("");
@@ -155,7 +156,9 @@ export default function ContributionPicker({
       {/* Success message */}
       {success && (
         <div className="mt-3 flex items-start gap-2 rounded-lg bg-teal/10 p-3 text-xs font-medium text-teal-deep">
-          <span className="mt-px shrink-0">✅</span>
+          <span className="mt-px shrink-0 text-teal-700">
+            <Icon name="checkCircle" className="size-4" />
+          </span>
           <span className="flex-1">{success}</span>
           <button
             onClick={() => setSuccess(null)}
@@ -188,10 +191,10 @@ export default function ContributionPicker({
               className="flex items-start gap-3 rounded-xl border border-ink/10 bg-paper-warm p-3 text-left transition-colors hover:bg-white hover:shadow-sm disabled:opacity-50"
             >
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xl ${opt.accent}`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ilali-700 ${opt.accent}`}
                 aria-hidden="true"
               >
-                {opt.emoji}
+                <Icon name={opt.icon} className="size-5" />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
@@ -230,7 +233,10 @@ export default function ContributionPicker({
               {submitting ? (
                 <IlaliSpinner size="xs" variant="inverse" />
               ) : (
-                "✅ Confirm"
+                <>
+                  <Icon name="check" className="inline size-4 align-[-2px]" />
+                  Confirm
+                </>
               )}
             </button>
             <button

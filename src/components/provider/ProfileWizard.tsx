@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { CheckCircle2, AlertTriangle, ChevronDown, ChevronUp } from "lucide-react";
+import Icon from "@/components/Icon";
 
 // ── Types ──
 
@@ -327,9 +328,10 @@ function DescriptionEditor({
       />
       <div className="flex items-center justify-between">
         <span
-          className={`text-xs ${isEnough ? "text-teal-deep" : "text-ink-faint"}`}
+          className={`inline-flex items-center gap-1 text-xs ${isEnough ? "text-teal-deep" : "text-ink-faint"}`}
         >
-          {chars} characters {isEnough ? "✓" : `(at least ${50 - chars} more needed)`}
+          <span>{chars} characters</span>
+          {isEnough ? <Icon name="check" className="inline size-4 align-[-2px]" /> : <span>{`(at least ${50 - chars} more needed)`}</span>}
         </span>
         <button
           onClick={() => onSave({ description: text })}
@@ -508,8 +510,9 @@ export default function ProfileWizard({
         <div className="flex items-center gap-3">
           <CheckCircle2 className="h-6 w-6 text-teal-deep" />
           <div>
-            <h3 className="font-display text-lg font-bold text-ink">
-              ✅ Listing complete
+            <h3 className="font-display flex items-center gap-2 text-lg font-bold text-ink">
+              <Icon name="checkCircle" className="size-5 text-teal-deep" />
+              Listing complete
             </h3>
             <p className="text-sm text-ink-faint">
               Your listing is fully set up and visible to parents. Keep it fresh

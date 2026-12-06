@@ -325,7 +325,7 @@ export default function ProviderDashboardPage() {
             <div className="rounded-xl border border-ink/10 bg-white p-6 text-center">
               <p className="text-sm text-ink-faint">
                 No upcoming events yet. Create your first event to start building
-                your community! 🌱
+                your community!
               </p>
               <Link
                 href="/provider/events"
@@ -385,7 +385,7 @@ export default function ProviderDashboardPage() {
             <div className="rounded-xl border border-ink/10 bg-white p-6 text-center">
               <p className="text-sm text-ink-faint">
                 No reviews yet. Reviews will appear here once parents share their
-                experiences. ✨
+                experiences.
               </p>
             </div>
           ) : (

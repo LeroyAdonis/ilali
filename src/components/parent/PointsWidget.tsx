@@ -6,6 +6,7 @@ import {
   getRewardRedemptions,
 } from "@/lib/data-source";
 import { calculateBalance } from "@/lib/rewards/calculate";
+import Icon from "@/components/Icon";
 
 /**
  * PointsWidget — Ubuntu Rewards balance display.
@@ -35,8 +36,8 @@ export default async function PointsWidget() {
     return (
       <div className="rounded-xl border border-gold/20 bg-white p-5 shadow-sm">
         <div className="flex items-center gap-2 mb-2">
-          <span className="text-2xl" aria-hidden="true">
-            🏆
+          <span className="text-gold" aria-hidden="true">
+            <Icon name="trophy" className="size-8" />
           </span>
           <span className="text-2xl font-bold font-display text-gold-deep">
             0
@@ -59,8 +60,8 @@ export default async function PointsWidget() {
   return (
     <div className="rounded-xl border border-gold/20 bg-white p-5 shadow-sm">
       <div className="flex items-center gap-2">
-        <span className="text-2xl" aria-hidden="true">
-          🏆
+        <span className="text-gold" aria-hidden="true">
+          <Icon name="trophy" className="size-8" />
         </span>
         <span className="text-2xl font-bold font-display text-gold-deep">
           {balance.toLocaleString()}

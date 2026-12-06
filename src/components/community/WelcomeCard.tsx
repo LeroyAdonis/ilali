@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { X, MessageCircle, Users, Car } from "lucide-react";
+import Icon from "@/components/Icon";
 
 interface WelcomeCardProps {
   clubName: string;
@@ -50,8 +51,11 @@ export default function WelcomeCard({
         <X className="h-4 w-4" />
       </button>
 
-      <p className="text-lg font-bold text-ink">
-        🎉 Welcome to {clubName}!
+      <p className="flex items-center gap-2 text-lg font-bold text-ink">
+        <span className="text-sunset-600">
+          <Icon name="party" className="size-6" />
+        </span>
+        <span>Welcome to {clubName}!</span>
       </p>
 
       {memberNumber && (

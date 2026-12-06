@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ChildFormModal from "@/components/parent/ChildFormModal";
 import NudgeCard from "@/components/parent/NudgeCard";
+import Icon from "@/components/Icon";
 
 // ── Types ──
 
@@ -105,8 +106,11 @@ export default function KidsCard({ children }: KidsCardProps) {
     <div>
       <div className="rounded-xl border border-ink/10 bg-white shadow-sm">
         <div className="border-b border-ink/10 px-5 py-4">
-          <h3 className="font-display text-sm font-semibold text-ink">
-            👤 Your Kids
+          <h3 className="font-display flex items-center gap-2 text-sm font-semibold text-ink">
+            <span className="text-ilali-600" aria-hidden="true">
+              <Icon name="user" className="size-4" />
+            </span>
+            Your Kids
           </h3>
         </div>
 
@@ -167,10 +171,11 @@ export default function KidsCard({ children }: KidsCardProps) {
                 <button
                   type="button"
                   onClick={() => openEditModal(child.id)}
-                  className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-faint transition-colors hover:bg-paper-warm hover:text-ink-soft"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-ink-faint transition-colors hover:bg-paper-warm hover:text-ink-soft"
                   aria-label={`Edit ${child.name}`}
                 >
-                  Edit ✏️
+                  <span>Edit</span>
+                  <Icon name="sparkles" className="size-3.5" />
                 </button>
               </div>
             );

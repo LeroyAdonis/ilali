@@ -52,3 +52,7 @@ test-results/
 /check-url.ts
 /verify-*.ts
 /cleanup-*.ts
+
+# generated tool output — regenerates on every graphify / taste run (2026-12-06)
+graphify-out/
+.taste-skill/

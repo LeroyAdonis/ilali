@@ -357,7 +357,7 @@ export default function FilterBar({ categories: categoriesProp }: FilterBarProps
                   isActive ? "ring-2 ring-ilali-400 ring-offset-2" : ""
                 } ${cat.color}`}
               >
-                {cat.icon}
+                <Icon name={cat.icon} className="size-5" />
               </div>
               <span
                 className={`text-[10px] font-medium whitespace-nowrap ${

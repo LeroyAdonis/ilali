@@ -54,9 +54,9 @@ export default function CategoryCard({
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-[14px_16px_16px]">
-        <h3 className="font-display text-[14px] font-bold text-ink leading-[1.3]">
+        <h2 className="font-display text-[14px] font-bold text-ink leading-[1.3]">
           {name}
-        </h3>
+        </h2>
         {description && (
           <p className="mt-1 text-xs leading-relaxed text-ink-faint line-clamp-2">
             {description}

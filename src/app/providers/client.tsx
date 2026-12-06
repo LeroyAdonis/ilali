@@ -95,7 +95,7 @@ export default function ProvidersPageClient({ providers, categories }: Providers
                   : "border border-ink/10 bg-white text-ink-soft hover:bg-paper-warm hover:border-ink/10"
               }`}
             >
-              {cat.icon} {cat.name}
+              <Icon name={cat.icon} className="size-3.5" /> {cat.name}
             </button>
           ))}
         </div>
@@ -138,39 +138,39 @@ export default function ProvidersPageClient({ providers, categories }: Providers
           <div className="flex items-center justify-center gap-2">
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-faint hover:bg-paper-warm transition-colors"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-faint hover:bg-paper-warm transition-colors"
               disabled
             >
               ‹
             </button>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-ilali-600 text-sm font-medium text-white shadow-sm"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ilali-600 text-sm font-medium text-white shadow-sm"
             >
               1
             </button>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
             >
               2
             </button>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
             >
               3
             </button>
             <span className="px-1 text-sm text-ink-faint">...</span>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
             >
               8
             </button>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-white text-sm font-medium text-ink-soft hover:bg-paper-warm transition-colors"
             >
               ›
             </button>

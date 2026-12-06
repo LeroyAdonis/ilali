@@ -116,9 +116,9 @@ export default function ProviderCard({
       {/* Content */}
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-[15px] font-bold text-ink group-hover:text-ilali-600 transition-colors line-clamp-2">
+          <h2 className="font-display text-[15px] font-bold text-ink group-hover:text-ilali-600 transition-colors line-clamp-2">
             {name}
-          </h3>
+          </h2>
 
           {/* Match score badge */}
           {matchScore !== undefined && (

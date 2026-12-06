@@ -225,7 +225,7 @@ export default async function HomePage() {
               <Link
                 key={tag}
                 href={`/browse?category=${encodeURIComponent(tag.toLowerCase().replace(/ & /g, "-").replace(/ /g, "-"))}`}
-                className="rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-soft shadow-sm transition-all hover:border-ilali-400 hover:text-ilali-600 hover:bg-ilali-50"
+                className="inline-flex min-h-11 items-center rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-soft shadow-sm transition-all hover:border-ilali-400 hover:text-ilali-600 hover:bg-ilali-50"
               >
                 {tag}
               </Link>
@@ -255,7 +255,7 @@ export default async function HomePage() {
             </h2>
             <Link
               href="/categories"
-              className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
             >
               View all
             </Link>
@@ -285,7 +285,7 @@ export default async function HomePage() {
             </h2>
             <Link
               href="/browse"
-              className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
             >
               View all
             </Link>
@@ -321,7 +321,7 @@ export default async function HomePage() {
             </h2>
             <Link
               href="/browse"
-              className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
             >
               View all
             </Link>
@@ -395,7 +395,7 @@ export default async function HomePage() {
             </h2>
             <Link
               href="/venues"
-              className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
             >
               View all
             </Link>
@@ -429,7 +429,7 @@ export default async function HomePage() {
             </div>
             <Link
               href="/safeguarding"
-              className="mt-4 inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-ilali-700 hover:bg-ilali-50 transition-colors sm:mt-0"
+              className="mt-4 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-ilali-700 hover:bg-ilali-50 transition-colors sm:mt-0"
             >
               View our safeguarding policy
             </Link>
@@ -635,7 +635,7 @@ export default async function HomePage() {
                     <Link
                       key={tag}
                       href={`/browse?category=${encodeURIComponent(tag.toLowerCase().replace(/ & /g, "-").replace(/ /g, "-"))}`}
-                      className="rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-soft shadow-sm transition-all hover:border-ilali-400 hover:text-ilali-600 hover:bg-ilali-50"
+                      className="inline-flex min-h-11 items-center rounded-full border border-ink/10 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-soft shadow-sm transition-all hover:border-ilali-400 hover:text-ilali-600 hover:bg-ilali-50"
                     >
                       {tag}
                     </Link>
@@ -667,7 +667,7 @@ export default async function HomePage() {
                   </h2>
                   <Link
                     href="/categories"
-                    className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
                   >
                     View all
                   </Link>
@@ -699,7 +699,7 @@ export default async function HomePage() {
                   </h2>
                   <Link
                     href="/browse"
-                    className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
                   >
                     View all
                   </Link>
@@ -742,7 +742,7 @@ export default async function HomePage() {
                   </h2>
                   <Link
                     href="/browse"
-                    className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
                   >
                     View all
                   </Link>
@@ -823,7 +823,7 @@ export default async function HomePage() {
                   </h2>
                   <Link
                     href="/venues"
-                    className="text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-ilali-600 hover:text-ilali-700 transition-colors"
                   >
                     View all
                   </Link>
@@ -857,7 +857,7 @@ export default async function HomePage() {
                   </div>
                   <Link
                     href="/safeguarding"
-                    className="mt-4 inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-ilali-700 hover:bg-ilali-50 transition-colors sm:mt-0"
+                    className="mt-4 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-ilali-700 hover:bg-ilali-50 transition-colors sm:mt-0"
                   >
                     View our safeguarding policy
                   </Link>

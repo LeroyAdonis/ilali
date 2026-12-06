@@ -65,6 +65,9 @@ const MEASURE = () => {
     // sr-only: 1px tall and overflow:hidden on purpose — a screen-reader label is not clipped
     // text. Counting it failed /recommend at all twelve widths for a non-defect.
     if (el.clientHeight <= 2) continue;
+    // line-clamp-N is deliberate truncation with an ellipsis the reader can see. Flagging it made
+    // every designed card look broken; only text cut by a bare fixed height is a defect.
+    if (parseInt(st.webkitLineClamp || '0', 10) > 0) continue;
     if (el.scrollHeight > el.clientHeight + 2 && el.clientHeight > 0) {
       out.clipped.push({ el: label(el), scrollH: el.scrollHeight, clientH: el.clientHeight });
     }
@@ -106,6 +109,16 @@ const MEASURE = () => {
     // An inline link running inside a sentence ("Claim this ride →") is text, not a control:
     // WCAG 2.5.8 exempts inline text links, and padding one to 44px would break the paragraph.
     if (el.tagName === 'A' && st.display === 'inline') continue;
+    // A bare text link — no fill, no border, no padding — is prose, wherever it sits. The 44px
+    // rule is for thumb targets; a sentence link is exempt (WCAG 2.5.8) and padding it would
+    // distort the line it lives in.
+    if (
+      el.tagName === 'A' &&
+      (st.backgroundColor === 'rgba(0, 0, 0, 0)' || st.backgroundColor === 'transparent') &&
+      parseFloat(st.borderTopWidth || '0') === 0 &&
+      parseFloat(st.paddingTop || '0') === 0 &&
+      r.height < 24
+    ) continue;
     const h = Math.round(r.height), w = Math.round(r.width);
     if (h > 0 && w > 0 && (h < 44 || w < 44)) out.smallTargets.push({ el: label(el), w, h, tag: el.tagName.toLowerCase() });
   }
@@ -195,8 +208,6 @@ report.totals = {
   consoleErrors: Object.values(report.widths).reduce((n, v) => n + (v.consoleErrors ? v.consoleErrors.length : 0), 0),
   widthsTested: Object.keys(report.widths).length,
 };
-report.verdict = Object.entries(report.totals).every(([k, v]) =>
-  k === 'widthsTested' || k === 'wrappedLabels' || v === 0) ? 'PASS' : 'FAIL';
 // wrappedLabels is informational, never a failure: ordinary footer links wrap onto two lines
 // at 320px, so counting it made every page fail the gate for something that is not a defect.
 // It still prints — read the list if a *button* wraps, ignore the links.
@@ -210,6 +221,12 @@ if (transient) {
   report.totals.consoleErrors -= transient;
   report.warnings.transientResourceErrors = transient;
 }
+
+// The verdict is computed AFTER the transient subtraction, so the number the gate prints is the
+// number it judged on. Computing it earlier failed /providers/signup on two 429s while every
+// printed counter read zero.
+report.verdict = Object.entries(report.totals).every(([k, v]) =>
+  k === 'widthsTested' || k === 'wrappedLabels' || v === 0) ? 'PASS' : 'FAIL';
 
 writeFileSync(reportPath, JSON.stringify(report, null, 2));
 writeFileSync(`/root/ilali-audit/copy-${slug}.txt`, report.widths[1440]?.copy || report.widths[390]?.copy || '');

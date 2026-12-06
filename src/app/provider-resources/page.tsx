@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import InteriorHero from "@/components/InteriorHero";
 import { HERO_IMAGES } from "@/lib/images";
 import AIOnboardingForm from "@/components/AIOnboardingForm";
+import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Provider Resources | ILALI",
@@ -16,37 +17,37 @@ const resources = [
     title: "Getting Started Guide",
     description:
       "Learn how to create your provider profile, list your activity, and get discovered by local families — step by step.",
-    icon: "🚀",
+    icon: "rocket",
   },
   {
     title: "Vetting Process",
     description:
       "Understand our background check and verification process. See what documents are required and how long it takes.",
-    icon: "🛡️",
+    icon: "shield",
   },
   {
     title: "Trust Badges",
     description:
       "Learn how the Listed, Verified, and Trusted badges work — and what you can do to earn each one.",
-    icon: "⭐",
+    icon: "star",
   },
   {
     title: "Best Practices",
     description:
       "Proven tips to attract more families, earn great reviews, and build a thriving activity in your suburb.",
-    icon: "💡",
+    icon: "idea",
   },
   {
     title: "AI-Assisted Listing",
     description:
       "How to use our AI wizard to build your listing from a poster, flyer, or a few sentences — no tech skills needed.",
-    icon: "✨",
+    icon: "sparkles",
   },
   {
     title: "FAQs",
     description:
       "Find answers to frequently asked questions about listing, pricing, verification, and more.",
-    icon: "❓",
+    icon: "info",
   },
 ];
 
@@ -78,8 +79,8 @@ export default function ProviderResourcesPage() {
                 key={resource.title}
                 className="rounded-xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ilali-100 text-2xl">
-                  {resource.icon}
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ilali-100 text-ilali-700">
+                  <Icon name={resource.icon} className="size-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                   {resource.title}

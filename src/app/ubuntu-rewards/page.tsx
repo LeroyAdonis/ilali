@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Ubuntu Rewards | ILALI",
@@ -13,14 +14,14 @@ const tiers = [
   {
     name: "Bronze",
     color: "from-amber-700 to-amber-500",
-    badge: "🥉",
+    badge: "trophy",
     points: "0 – 499",
     perks: ["1 point per R20 spent", "Standard booking access", "Birthday bonus points"],
   },
   {
     name: "Silver",
     color: "from-ink/15 to-ink/5",
-    badge: "🥈",
+    badge: "trophy",
     points: "500 – 1,999",
     perks: [
       "2 points per R20 spent",
@@ -33,7 +34,7 @@ const tiers = [
   {
     name: "Gold",
     color: "from-yellow-500 to-yellow-400",
-    badge: "🥇",
+    badge: "trophy",
     points: "2,000+",
     perks: [
       "3 points per R20 spent",
@@ -48,19 +49,19 @@ const tiers = [
 
 const waysToEarn = [
   {
-    icon: "🎯",
+    icon: "flag",
     title: "Book Activities",
     desc: "Earn points on every booking — the more activities your family enjoys, the faster your balance grows.",
     rate: "1 pt per R20",
   },
   {
-    icon: "👥",
+    icon: "users",
     title: "Refer a Friend",
     desc: "Share ILALI with other families and earn bonus points when they book their first activity.",
     rate: "50–200 pts per referral",
   },
   {
-    icon: "⭐",
+    icon: "star",
     title: "Leave Reviews",
     desc: "Help other parents by sharing your experience. Every honest review earns you points.",
     rate: "10 pts per review",
@@ -80,8 +81,9 @@ export default function UbuntuRewardsPage() {
 
           <div className="relative mx-auto max-w-7xl">
             <div className="mx-auto max-w-3xl text-center">
-              <span className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
-                🏆 Introducing ILALI Ubuntu Rewards
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+                <Icon name="trophy" className="inline size-4" />
+                Introducing ILALI Ubuntu Rewards
               </span>
               <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Earn While Your Family{" "}
@@ -128,13 +130,13 @@ export default function UbuntuRewardsPage() {
             </div>
             <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-3">
               {[
-                { icon: "🤝", title: "Community First", desc: "Your rewards help fund programmes in underserved communities." },
-                { icon: "♻️", title: "Circle of Giving", desc: "Each booking creates opportunity — for your family and others." },
-                { icon: "🌱", title: "Shared Growth", desc: "We grow together. More members = more impact = better rewards." },
+                { icon: "handshake", title: "Community First", desc: "Your rewards help fund programmes in underserved communities." },
+                { icon: "heart", title: "Circle of Giving", desc: "Each booking creates opportunity — for your family and others." },
+                { icon: "leaf", title: "Shared Growth", desc: "We grow together. More members = more impact = better rewards." },
               ].map((item) => (
                 <div key={item.title} className="rounded-xl bg-white p-6 text-center shadow-sm">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ilali-100 text-3xl">
-                    {item.icon}
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ilali-100 text-ilali-700">
+                    <Icon name={item.icon} className="size-7" />
                   </span>
                   <h3 className="mt-4 font-display text-lg font-semibold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.desc}</p>
@@ -161,8 +163,8 @@ export default function UbuntuRewardsPage() {
                   key={way.title}
                   className="group rounded-xl border border-ink/10 bg-white p-6 shadow-sm transition-all hover:border-ilali-300 hover:shadow-md"
                 >
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-ilali-50 text-2xl transition-colors group-hover:bg-ilali-100">
-                    {way.icon}
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-ilali-50 text-ilali-700 transition-colors group-hover:bg-ilali-100">
+                    <Icon name={way.icon} className="size-6" />
                   </span>
                   <h3 className="mt-4 font-display text-base font-semibold text-ink">{way.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">{way.desc}</p>
@@ -202,14 +204,16 @@ export default function UbuntuRewardsPage() {
                     </span>
                   )}
                   <div className="text-center">
-                    <span className="text-4xl">{tier.badge}</span>
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold/10 text-gold">
+                      <Icon name={tier.badge} className="size-8" />
+                    </span>
                     <h3 className="mt-3 font-display text-xl font-bold text-ink">{tier.name}</h3>
                     <p className="mt-1 text-sm font-semibold text-ilali-600">{tier.points} pts</p>
                   </div>
                   <ul className="mt-6 space-y-3">
                     {tier.perks.map((perk) => (
                       <li key={perk} className="flex items-start gap-2 text-sm text-ink-soft">
-                        <span className="mt-0.5 text-ilali-500">✓</span>
+                        <Icon name="check" className="mt-0.5 size-4 shrink-0 text-ilali-500" />
                         {perk}
                       </li>
                     ))}

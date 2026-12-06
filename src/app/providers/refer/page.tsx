@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Heart, Share2, Gift, ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Icon from "@/components/Icon";
 import ReferralForm from "./form";
 
 export const metadata = {
@@ -83,15 +84,15 @@ export default function ReferPage() {
               </p>
               <div className="grid gap-3 sm:grid-cols-3">
                 {[
-                  { label: "Activity discounts", emoji: "🎟️" },
-                  { label: "Free activity sessions", emoji: "🎯" },
-                  { label: "Exclusive ILALI merch", emoji: "👕" },
-                  { label: "Featured listing badge", emoji: "⭐" },
-                  { label: "Priority support access", emoji: "💬" },
-                  { label: "Community recognition", emoji: "🏆" },
+                  { label: "Activity discounts", icon: "gift" },
+                  { label: "Free activity sessions", icon: "flag" },
+                  { label: "Exclusive ILALI merch", icon: "heart" },
+                  { label: "Featured listing badge", icon: "star" },
+                  { label: "Priority support access", icon: "chat" },
+                  { label: "Community recognition", icon: "trophy" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-2 text-sm text-ink-soft">
-                    <span>{item.emoji}</span>
+                    <Icon name={item.icon} className="size-4 text-sunset-600" />
                     {item.label}
                   </div>
                 ))}

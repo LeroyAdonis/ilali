@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 interface ComingSoonProps {
   title: string;
@@ -13,15 +14,15 @@ export default function ComingSoon({
   description,
   linkHref,
   linkLabel,
-  icon = "🚀",
+  icon = "rocket",
 }: ComingSoonProps) {
   return (
     <div
       className="rounded-xl border border-ilali-200 bg-ilali-50/50 p-6 text-center shadow-sm"
       style={{ maxWidth: 375 }}
     >
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ilali-100 text-2xl" role="img" aria-hidden="true">
-        {icon}
+      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-ilali-100 text-ilali-700">
+        <Icon name={icon} className="size-6" />
       </span>
       <div className="mt-3 flex items-center justify-center gap-2">
         <h3 className="text-base font-semibold text-ink">{title}</h3>

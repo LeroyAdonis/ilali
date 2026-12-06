@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Icon from "@/components/Icon";
 import VenuePartnerForm from "./form";
 
 export const metadata: Metadata = {
@@ -14,25 +15,25 @@ const benefits = [
     title: "Get discovered",
     description:
       "Providers searching for activity spaces in your area find your venue. No more relying on word-of-mouth alone.",
-    icon: "🔍",
+    icon: "search",
   },
   {
     title: "Fill empty slots",
     description:
       "List your available hours and days. Providers looking for a home for their activities can see what you offer.",
-    icon: "📅",
+    icon: "calendar",
   },
   {
     title: "Build trust",
     description:
       "A professional venue listing with photos, amenities, and details helps providers choose your space with confidence.",
-    icon: "🛡️",
+    icon: "shield",
   },
   {
     title: "Community impact",
     description:
       "Support local children's activities by providing safe, welcoming spaces for learning, playing, and growing.",
-    icon: "🤝",
+    icon: "handshake",
   },
 ];
 
@@ -94,8 +95,8 @@ export default function ForVenuesPage() {
                 key={benefit.title}
                 className="rounded-xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sunset-100 text-2xl">
-                  {benefit.icon}
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sunset-100 text-sunset-700">
+                  <Icon name={benefit.icon} className="size-6" />
                 </span>
                 <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                   {benefit.title}

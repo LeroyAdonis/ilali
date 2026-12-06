@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import ProviderCard from "@/components/ProviderCard";
+import Icon from "@/components/Icon";
 import type { Provider } from "@/lib/types";
 
 interface ProvidersPageClientProps {
@@ -117,7 +118,9 @@ export default function ProvidersPageClient({ providers, categories }: Providers
             ))
           ) : (
             <div className="col-span-full rounded-xl border border-ink/10 bg-white p-12 text-center shadow-sm">
-              <span className="text-4xl">🔍</span>
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ilali-100 text-ilali-700">
+                <Icon name="search" className="size-7" />
+              </span>
               <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                 No providers found
               </h3>

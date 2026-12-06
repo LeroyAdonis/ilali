@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, X, LogOut, User, Heart, ChevronDown } from "lucide-react";
 import { navLinks, desktopMoreLinks } from "@/lib/constants";
 import { useSession, signOut } from "@/lib/auth-client";
+import Icon from "@/components/Icon";
 
 export default function Header({
   rightSlot,
@@ -116,17 +117,19 @@ export default function Header({
           {role === "parent" && (
             <Link
               href="/home"
-              className="ml-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-gold-deep-2 bg-gold/10 hover:bg-gold/20 transition-colors"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-gold-deep-2 bg-gold/10 hover:bg-gold/20 transition-colors"
             >
-              🏠 Parent Profile
+              <Icon name="heart" className="size-4" />
+              Parent Profile
             </Link>
           )}
           {role === "provider" && (
             <Link
               href="/provider"
-              className="ml-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-teal-deep bg-teal/10 hover:bg-teal/20 transition-colors"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-teal-deep bg-teal/10 hover:bg-teal/20 transition-colors"
             >
-              📋 Provider Portal
+              <Icon name="clipboard" className="size-4" />
+              Provider Portal
             </Link>
           )}
         </nav>
@@ -211,18 +214,20 @@ export default function Header({
               <Link
                 href="/home"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-semibold text-gold-deep-2"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-deep-2"
               >
-                🏠 Parent Profile
+                <Icon name="heart" className="size-4" />
+                Parent Profile
               </Link>
             )}
             {role === "provider" && (
               <Link
                 href="/provider"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-semibold text-teal-deep"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep"
               >
-                📋 Provider Portal
+                <Icon name="clipboard" className="size-4" />
+                Provider Portal
               </Link>
             )}
             <Link

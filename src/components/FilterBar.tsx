@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ChevronDown, X } from "lucide-react";
 import { categories as fallbackCategories } from "@/lib/constants";
+import Icon from "@/components/Icon";
 
 interface DropdownOption {
   value: string;
@@ -95,7 +96,7 @@ function FilterDropdownMenu({
                     : "border-ink/10"
                 }`}
               >
-                {isSelected && "✓"}
+                {isSelected && <Icon name="check" className="size-3" />}
               </span>
               <span>{opt.label}</span>
             </button>

@@ -28,6 +28,7 @@ import { categories, stats } from "@/lib/constants";
 import { getProviders, getVenues, getCategories } from "@/lib/data-source";
 import { mapProvider, mapVenue } from "@/lib/db/mappers";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 const ACCENT_ROTATION = ["teal", "gold", "purple", "orange"] as const;
 const WEEK_DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -354,8 +355,9 @@ export default async function HomePage() {
 
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
-              🏆 Ubuntu Rewards
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+              <Icon name="trophy" className="inline size-4" />
+              Ubuntu Rewards
             </span>
             <h2 className="mt-6 font-display text-3xl font-extrabold text-white sm:text-4xl">
               Earn rewards while your kids learn &amp; play
@@ -477,7 +479,7 @@ export default async function HomePage() {
               <div className="mx-auto flex max-w-7xl items-center justify-between sm:px-6 lg:px-8">
                 <h1 className="font-display text-lg font-bold text-ink sm:text-xl">
                   Welcome back, {signedInData.userName}{" "}
-                  <span aria-hidden="true">👋</span>
+                  <Icon name="wave" className="inline size-5 align-[-2px]" />
                 </h1>
                 <div className="flex items-center gap-2">
                   <ProfileSettingsPanel />
@@ -781,9 +783,10 @@ export default async function HomePage() {
 
               <div className="relative mx-auto max-w-7xl">
                 <div className="mx-auto max-w-3xl text-center">
-                  <span className="inline-block rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
-                    🏆 Ubuntu Rewards
-                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
+              <Icon name="trophy" className="inline size-4" />
+              Ubuntu Rewards
+            </span>
                   <h2 className="mt-6 font-display text-3xl font-extrabold text-white sm:text-4xl">
                     Earn rewards while your kids learn &amp; play
                   </h2>

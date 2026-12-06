@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Link from "next/link";
 import InteriorHero from "@/components/InteriorHero";
 import { HERO_IMAGES } from "@/lib/images";
+import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "For Parents | ILALI",
@@ -79,22 +80,22 @@ export default function ForParentsPage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {[
                 {
-                  icon: "🎯",
+                  icon: "flag",
                   title: "Follow their interests",
                   desc: "Start with what your kid already loves — art, sport, music, or something new. The best activities are the ones they're excited about.",
                 },
                 {
-                  icon: "📍",
+                  icon: "mapPin",
                   title: "Consider location",
                   desc: "Filter by neighbourhood to find activities close to home, school, or along your regular route. Less travel means you'll actually get there each week.",
                 },
                 {
-                  icon: "📅",
+                  icon: "calendar",
                   title: "Check the schedule",
                   desc: "Look at session times, frequency, and whether it fits your weekly routine. Many providers offer trial sessions before committing.",
                 },
                 {
-                  icon: "⭐",
+                  icon: "star",
                   title: "Read reviews",
                   desc: "Real feedback from other parents tells you more than any description. Look for patterns in what they say, not just the star rating.",
                 },
@@ -103,7 +104,9 @@ export default function ForParentsPage() {
                   key={tip.title}
                   className="flex gap-4 rounded-xl border border-ink/10 bg-white p-5 shadow-sm"
                 >
-                  <span className="mt-0.5 text-2xl">{tip.icon}</span>
+                  <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ilali-100 text-ilali-700">
+                    <Icon name={tip.icon} className="size-5" />
+                  </span>
                   <div>
                     <h3 className="font-display text-sm font-semibold text-ink">{tip.title}</h3>
                     <p className="mt-1 text-xs leading-relaxed text-ink-faint">{tip.desc}</p>

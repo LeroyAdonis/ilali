@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Star } from "lucide-react";
+import Icon from "@/components/Icon";
 
 interface ReviewFormProps {
   providerId?: string;
@@ -56,7 +57,10 @@ export default function ReviewForm({ providerId, venueId, onSubmitted }: ReviewF
   if (success) {
     return (
       <div className="rounded-xl border border-ilali-200 bg-ilali-50 p-6 text-center">
-        <p className="text-sm font-semibold text-ilali-700">✅ Review submitted — thank you!</p>
+        <p className="flex items-center justify-center gap-2 text-sm font-semibold text-ilali-700">
+          <Icon name="checkCircle" className="size-4" />
+          Review submitted — thank you!
+        </p>
         <button
           onClick={() => setSuccess(false)}
           className="mt-2 text-xs text-ilali-500 hover:text-ilali-600 underline"

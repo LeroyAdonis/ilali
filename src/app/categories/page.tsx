@@ -6,6 +6,7 @@ import InteriorHero from "@/components/InteriorHero";
 import { HERO_IMAGES } from "@/lib/images";
 import Link from "next/link";
 import { categories } from "@/lib/constants";
+import Icon from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Categories | ILALI",
@@ -53,8 +54,9 @@ export default function CategoriesPage() {
         {/* CTA Band */}
         <section className="border-t border-ink/5 bg-paper-warm px-4 py-12 sm:px-6">
           <div className="mx-auto max-w-7xl text-center">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold-deep-2">
-              ★ CAN&apos;T DECIDE?
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-gold-deep-2">
+              <Icon name="star" className="size-3" />
+              CAN&apos;T DECIDE?
             </span>
             <h2 className="font-display mt-2 text-[clamp(1.4rem,2.5vw,1.8rem)] font-bold text-ink">
               Not sure where to start?
@@ -67,7 +69,8 @@ export default function CategoriesPage() {
                 href="/browse"
                 className="inline-flex items-center gap-2 rounded-[10px] bg-gold px-8 py-3.5 text-[15px] font-semibold text-[#3A2402] shadow-[0_4px_0_rgba(224,143,16,0.28)] transition-transform hover:-translate-y-px"
               >
-                Ask the AI Concierge 🤖
+                Ask the AI Concierge
+                <Icon name="sparkles" className="size-4" />
               </Link>
               <Link
                 href="/browse"

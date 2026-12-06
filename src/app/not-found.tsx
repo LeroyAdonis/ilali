@@ -1,10 +1,13 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-paper px-4">
       <div className="text-center">
-        <span className="text-7xl">🔍</span>
+        <span className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-ilali-100 text-ilali-700">
+          <Icon name="search" className="size-10" />
+        </span>
         <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
           Page not found
         </h1>

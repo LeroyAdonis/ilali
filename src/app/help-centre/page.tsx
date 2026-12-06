@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { PRICING_EXPLAINER } from "@/lib/pricing";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 const categories = [
   {
     title: "Getting Started",
-    icon: "🚀",
+    icon: "rocket",
     questions: [
       { q: "How do I create an account?", a: "Click 'Sign In' in the top right corner, then select 'Create one' to register. You'll need an email address and a password to get started." },
       { q: "Is it free to browse activities?", a: "Yes! Browsing all activities, reading provider profiles, and reading reviews is completely free. You only pay when you book." },
@@ -22,7 +23,7 @@ const categories = [
   },
   {
     title: "Bookings & Payments",
-    icon: "📅",
+    icon: "calendar",
     questions: [
       { q: "How do I book an activity?", a: "Navigate to the activity you're interested in and click the 'Book Now' button. Follow the prompts to complete your booking and payment." },
       { q: "What payment methods do you accept?", a: "We accept Visa, Mastercard, and major South African debit cards. All payments are processed securely through our payment gateway." },
@@ -31,7 +32,7 @@ const categories = [
   },
   {
     title: "Accounts & Profile",
-    icon: "👤",
+    icon: "user",
     questions: [
       { q: "How do I reset my password?", a: "Click 'Sign In', then select 'Forgot password?' on the sign-in page. Enter your email and we'll send you a reset link." },
       { q: "How do I update my profile?", a: "Sign in and go to your account dashboard. From there you can update your name, email, phone number, and notification preferences." },
@@ -40,7 +41,7 @@ const categories = [
   },
   {
     title: "Safety & Trust",
-    icon: "🛡️",
+    icon: "shield",
     questions: [
       { q: "How are providers vetted?", a: "All providers undergo identity verification, background checks through accredited South African agencies, and qualification review before listing." },
       { q: "What if something goes wrong during an activity?", a: "Contact the provider directly through the ILALI messaging system. If you're not satisfied with the response, reach out to our support team." },
@@ -49,7 +50,7 @@ const categories = [
   },
   {
     title: "For Providers",
-    icon: "📋",
+    icon: "clipboard",
     questions: [
       { q: "How do I list my activities?", a: "Visit our For Providers page to get started. Fill in the application form and our team will review your submission within 2 business days." },
       { q: "What are the fees?", a: PRICING_EXPLAINER },
@@ -89,7 +90,9 @@ export default function HelpCentrePage() {
           <section key={cat.title} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl">
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-2xl">{cat.icon}</span>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ilali-100 text-ilali-700">
+                  <Icon name={cat.icon} className="size-5" />
+                </span>
                 <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
                   {cat.title}
                 </h2>

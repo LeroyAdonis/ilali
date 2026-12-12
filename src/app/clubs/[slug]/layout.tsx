@@ -55,19 +55,19 @@ export default async function ClubLayout({
           >
             <Link
               href="/home"
-              className="hover:text-ilali-600 transition-colors"
+              className="inline-flex min-h-11 min-w-11 items-center hover:text-ilali-600 transition-colors"
             >
               Home
             </Link>
             <span aria-hidden="true">/</span>
             <Link
               href="/browse"
-              className="hover:text-ilali-600 transition-colors"
+              className="inline-flex min-h-11 min-w-11 items-center hover:text-ilali-600 transition-colors"
             >
               Browse
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-ink font-medium">{provider.name}</span>
+            <span className="inline-flex min-h-11 items-center text-ink font-medium">{provider.name}</span>
           </nav>
         </div>
 

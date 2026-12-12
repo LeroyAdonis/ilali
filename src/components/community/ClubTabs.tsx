@@ -41,7 +41,7 @@ export default function ClubTabs({ slug }: ClubTabsProps) {
               key={tab.label}
               href={`${base}${tab.href}`}
               aria-current={active ? "page" : undefined}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                 active
                   ? "bg-ilali-600 text-white shadow-sm"
                   : "text-ink-soft hover:bg-white hover:text-ilali-700"

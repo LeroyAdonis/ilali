@@ -4,6 +4,7 @@ import { ArrowLeft, MapPin, Star, Users, Wifi } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import InteriorHero from "@/components/InteriorHero";
+import Icon from "@/components/Icon";
 import ReviewSection from "@/components/ReviewSection";
 import { HERO_IMAGES } from "@/lib/images";
 import { getVenues, getVenueBySlug } from "@/lib/data-source";
@@ -38,11 +39,11 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
         {/* Breadcrumb */}
         <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-xs text-ink-faint">
-            <Link href="/home" className="hover:text-ilali-600 transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/venues" className="hover:text-ilali-600 transition-colors">Venues</Link>
-            <span>/</span>
-            <span className="text-ink font-medium">{venue.name}</span>
+            <Link href="/home" className="inline-flex min-h-11 min-w-11 items-center hover:text-ilali-600 transition-colors">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/venues" className="inline-flex min-h-11 min-w-11 items-center hover:text-ilali-600 transition-colors">Venues</Link>
+            <span aria-hidden="true">/</span>
+            <span className="inline-flex min-h-11 items-center text-ink font-medium">{venue.name}</span>
           </nav>
         </div>
 
@@ -119,7 +120,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
                     "Community gatherings",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="text-ilali-500 mt-0.5">✓</span>
+                      <Icon name="check" className="mt-0.5 size-4 text-ilali-500" />
                       {item}
                     </li>
                   ))}

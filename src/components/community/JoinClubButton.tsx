@@ -23,7 +23,7 @@ export default function JoinClubButton({
   clubSlug,
   invitedBy,
 }: JoinClubButtonProps) {
-  const { data: session } = useSession();
+  const { data: session, isPending: sessionPending } = useSession();
   const router = useRouter();
   const [membership, setMembership] = useState<MembershipState | null>(null);
   const [loading, setLoading] = useState(true);
@@ -44,9 +44,18 @@ export default function JoinClubButton({
   }, [clubSlug]);
 
   useEffect(() => {
+    // Wait for the session to resolve, then only ask for membership when someone is signed in.
+    // Anonymous visitors get the sign-in CTA, and an unauthenticated probe just puts a 401 in
+    // every logged-out visitor's console (it also used to render an error under the button).
+    if (sessionPending) return;
+    if (!session) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: no session means nothing to load
+      setLoading(false);
+      return;
+    }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional: fetch-on-mount sets loading synchronously, data arrives async
     fetchMembership();
-  }, [fetchMembership]);
+  }, [fetchMembership, session, sessionPending]);
 
   const handleJoin = async () => {
     setJoining(true);

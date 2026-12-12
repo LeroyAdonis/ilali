@@ -86,7 +86,7 @@ export default function ReviewForm({ providerId, venueId, onSubmitted }: ReviewF
               onClick={() => setRating(star)}
               onMouseEnter={() => setHoverRating(star)}
               onMouseLeave={() => setHoverRating(0)}
-              className="p-0.5 transition-colors"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center p-0.5 transition-colors"
               aria-label={`${star} star${star > 1 ? "s" : ""}`}
             >
               <Star

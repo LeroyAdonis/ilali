@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProviderCard from "@/components/ProviderCard";
+import Icon from "@/components/Icon";
 import InteriorHero from "@/components/InteriorHero";
 import { CATEGORY_IMAGES, HERO_IMAGES } from "@/lib/images";
 import { categories } from "@/lib/constants";
@@ -50,7 +51,12 @@ export default async function CategoryPage({ params }: Props) {
         {/* Hero — photo-backed with category image */}
         <InteriorHero
           eyebrow={cat.name}
-          title={<>{cat.icon} {cat.name}</>}
+          title={
+            <span className="inline-flex items-center gap-3">
+              <Icon name={cat.icon} className="size-8 sm:size-9" />
+              {cat.name}
+            </span>
+          }
           subtitle={cat.description}
           image={CATEGORY_IMAGES[slug] ?? HERO_IMAGES.categories}
         />
@@ -68,11 +74,17 @@ export default async function CategoryPage({ params }: Props) {
         {/* Results */}
         <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="mb-6 text-xs text-ink-faint">
-            {filtered.length === 0
-              ? "No activities found in this category yet."
-              : `Showing ${filtered.length} ${
+            {filtered.length === 0 ? (
+              "No activities found in this category yet."
+            ) : (
+              <span className="inline-flex items-center gap-1.5">
+                {`Showing ${filtered.length} ${
                   filtered.length === 1 ? "activity" : "activities"
-                } · ⚡ All providers are background-checked`}
+                } · `}
+                <Icon name="⚡" className="inline size-4 align-[-2px]" />
+                {" All providers are background-checked"}
+              </span>
+            )}
           </div>
 
           {filtered.length > 0 ? (
@@ -83,7 +95,7 @@ export default async function CategoryPage({ params }: Props) {
             </div>
           ) : (
             <div className="rounded-xl border border-ink/10 bg-white p-12 text-center shadow-sm">
-              <span className="text-4xl">{cat.icon}</span>
+              <Icon name={cat.icon} className="mx-auto size-10 text-ilali-600" />
               <h3 className="mt-4 font-display text-lg font-semibold text-ink">
                 No activities yet
               </h3>

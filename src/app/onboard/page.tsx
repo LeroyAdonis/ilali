@@ -135,10 +135,10 @@ export default function OnboardPage() {
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ilali-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-ilali-700">
               <span className="h-1.5 w-1.5 rounded-full bg-ilali-500" />
-              For Providers
+              For coaches, clubs & studios
             </span>
             <h1 className="mt-6 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-              Are you a children&apos;s activity provider?
+              Are you a coach, club or studio?
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-ink-soft">
               Send us your poster and we&apos;ll add you to ILALI — free.
@@ -174,7 +174,7 @@ export default function OnboardPage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-ink-soft">
-                  Provider name <span className="text-red-500">*</span>
+                  Coach, club or studio name <span className="text-red-500">*</span>
                 </label>
                 <input
                   id="name"

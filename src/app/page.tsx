@@ -7,11 +7,11 @@ import { ArrowRight, MapPin, Plus, Check } from "lucide-react";
 export const metadata: Metadata = {
   title: "ILALI — The map of everything your kids could do",
   description:
-    "ILALI is a community-built map of extramural activities on the West Coast. Recommend what you know, we draft the profile, the provider claims it, and the whole community keeps it true.",
+    "ILALI is a community-built map of extramural activities on the West Coast. Recommend what you know, we draft the profile, the coach, club or studio claims it, and the whole community keeps it true.",
   openGraph: {
     title: "ILALI — The map of everything your kids could do",
     description:
-      "A map of kids' activities drawn by the people who live there. Recommend a provider, claim a profile, keep it true.",
+      "A map of kids' activities drawn by the people who live there. Recommend a coach, club or studio, claim a profile, keep it true.",
     type: "website",
   },
 };
@@ -49,7 +49,7 @@ const steps = [
   {
     n: "02",
     title: "We draft it",
-    body: "The profile is built from what you sent and goes onto the map before the provider has filled in anything.",
+    body: "The profile is built from what you sent and goes onto the map before the coach, club or studio has filled in anything.",
     eg: "A pin appears from one poster photo",
   },
   {
@@ -123,7 +123,7 @@ export default function LandingPage() {
               </h1>
 
               <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-ink-soft">
-                ILALI is not another directory. You recommend what you know, we draft the profile, the provider
+                ILALI is not another directory. You recommend what you know, we draft the profile, the coach, club or studio
                 claims it. After that, the whole town keeps it true. Every pin makes the map worth more.
               </p>
 
@@ -133,7 +133,7 @@ export default function LandingPage() {
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-teal-deep-2 px-6 text-[15px] font-semibold text-paper transition-colors hover:bg-ink"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
-                  Recommend a provider
+                  Recommend a coach, club or studio
                 </Link>
                 <Link
                   href="/map"
@@ -403,7 +403,7 @@ export default function LandingPage() {
                   <div>
                     <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint">Pilot target</dt>
                     <dd className="mt-1 font-display text-[26px] font-extrabold leading-none text-ink">300</dd>
-                    <dd className="mt-1 text-[11.5px] text-ink-soft">providers mapped</dd>
+                    <dd className="mt-1 text-[11.5px] text-ink-soft">coaches, clubs & studios mapped</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[9px] uppercase tracking-[0.12em] text-ink-faint">Towns</dt>

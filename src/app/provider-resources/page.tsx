@@ -9,14 +9,14 @@ import Icon from "@/components/Icon";
 export const metadata: Metadata = {
   title: "Provider Resources | ILALI",
   description:
-    "Guides and tips for ILALI activity providers. Learn how to list your activity, earn trust badges, and reach more families.",
+    "Guides and tips for ILALI coaches, clubs and studios. Learn how to list your activity, earn trust badges, and reach more families.",
 };
 
 const resources = [
   {
     title: "Getting Started Guide",
     description:
-      "Learn how to create your provider profile, list your activity, and get discovered by local families — step by step.",
+      "Learn how to create your coach, club or studio profile, list your activity, and get discovered by local families — step by step.",
     icon: "rocket",
   },
   {

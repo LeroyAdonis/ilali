@@ -72,7 +72,7 @@ export default function ReferPage() {
     }
 
     if (step === 2) {
-      if (!data.providerName.trim()) newErrors.providerName = "Provider name is required";
+      if (!data.providerName.trim()) newErrors.providerName = "Coach, club or studio name is required";
       if (!data.providerCategory) newErrors.providerCategory = "Select a category";
       if (!data.providerLocation.trim()) newErrors.providerLocation = "Location is required";
       if (data.providerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.providerEmail))
@@ -156,7 +156,7 @@ export default function ReferPage() {
                 Recommend a coach, club or studio
               </h1>
               <p className="text-lg text-ink-soft max-w-md mx-auto">
-                Know a great provider? Help other parents find them. We&apos;ll verify and add them to the map.
+                Know a great coach, club or studio? Help other parents find them. We&apos;ll verify and add them to the map.
               </p>
             </div>
 
@@ -276,7 +276,7 @@ export default function ReferPage() {
                 {/* Provider Name */}
                 <div>
                   <label htmlFor="providerName" className="block text-sm font-medium text-ink-soft mb-2">
-                    Provider name *
+                    Coach, club or studio name *
                   </label>
                   <input
                     id="providerName"

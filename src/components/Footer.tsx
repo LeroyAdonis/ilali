@@ -17,7 +17,7 @@ const footerColumns = [
       { label: "Why List With Us", href: "/for-providers" },
       { label: "Start Signup", href: "/auth/signup" },
       { label: "Recommend a coach, club or studio", href: "/refer" },
-      { label: "Coaches and clubs", href: "/provider-resources" },
+      { label: "For coaches, clubs & studios", href: "/for-providers" },
     ],
   },
   {

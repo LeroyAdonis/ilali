@@ -12,12 +12,12 @@ const footerColumns = [
     ],
   },
   {
-    title: "FOR PROVIDERS",
+    title: "FOR COACHES & CLUBS",
     links: [
       { label: "Why List With Us", href: "/for-providers" },
-      { label: "Start Provider Signup", href: "/auth/signup" },
-      { label: "Refer a Provider", href: "/contact" },
-      { label: "Provider Resources", href: "/provider-resources" },
+      { label: "Start Signup", href: "/auth/signup" },
+      { label: "Recommend a coach, club or studio", href: "/refer" },
+      { label: "For coaches, clubs & studios", href: "/for-providers" },
     ],
   },
   {
@@ -49,7 +49,7 @@ const bottomLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink/10 bg-paper-warm text-ink-soft">
+    <footer className="border-t border-ink/15 bg-paper-warm text-ink-soft">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-8">
           {/* Brand Column */}
@@ -64,18 +64,18 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft max-w-xs">
-              A child-safety-first marketplace connecting Cape Town families with vetted activities for kids.
+              A living map of the coaches, clubs and studios West Coast parents use and keep honest. Every pin comes from someone who was there.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href="/browse"
-                className="text-xs font-medium text-teal-deep hover:text-teal transition-colors"
+                className="text-xs font-medium text-teal-deep-2 hover:text-ink transition-colors"
               >
                 Browse activities &rarr;
               </Link>
               <Link
                 href="/for-providers"
-                className="text-xs font-medium text-teal-deep hover:text-teal transition-colors"
+                className="text-xs font-medium text-teal-deep-2 hover:text-ink transition-colors"
               >
                 List your activity &rarr;
               </Link>
@@ -85,9 +85,11 @@ export default function Footer() {
           {/* Link Columns */}
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-ink mb-3">
+              {/* h2, not h3: on pages whose only other heading is the h1 (contact, legal), an
+                  h3 in the footer skipped a level and failed the accessibility gate. */}
+              <h2 className="text-[11px] font-semibold tracking-[0.18em] text-ink mb-3 uppercase">
                 {col.title}
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 {col.links.map((link) => (
                   <li key={link.href}>
@@ -106,7 +108,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-ink/10">
+      <div className="border-t border-ink/15">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
           <p className="text-xs text-ink-faint">
             &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
@@ -116,7 +118,7 @@ export default function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-xs text-ink-faint hover:text-teal-deep transition-colors"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-xs text-ink-faint hover:text-teal-deep transition-colors"
               >
                 {link.label}
               </Link>

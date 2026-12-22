@@ -44,18 +44,19 @@ export const OPENROUTER_MODEL_POOL = [
 ] as const;
 
 /** OpenRouter free vision model — used for poster extraction fallback. */
-export const OPENROUTER_VISION_MODEL = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free";
+export const OPENROUTER_VISION_MODEL = "nvidia/nemotron-3.5-super-vl:free";
 
 /**
  * Free vision models for poster extraction fallback (tested 2026-08-14 with a
  * real poster: all returned HTTP 200 with clean JSON):
- *   - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free — primary vision fallback (fast, clean JSON)
- *   - nvidia/nemotron-nano-12b-v2-vl:free — secondary (worked on the same poster but is flakier:
- *     "broken data stream" on some images, occasionally times out)
+ *   - nvidia/nemotron-3.5-super-vl:free — primary vision model (fast, clean JSON, VL-capable)
+ *   - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free — secondary vision fallback
+ *   - nvidia/nemotron-nano-12b-v2-vl:free — tertiary (worked on some posters but flakier)
  * google/gemma-4-31b-it:free + gemma-4-26b-a4b-it:free are vision-capable but were
  * 429 rate-limited on the test day — kept out of the pool until they stabilise.
  */
 export const OPENROUTER_VISION_POOL = [
+  "nvidia/nemotron-3.5-super-vl:free",
   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
   "nvidia/nemotron-nano-12b-v2-vl:free",
 ] as const;

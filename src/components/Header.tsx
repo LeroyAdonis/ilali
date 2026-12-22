@@ -6,12 +6,16 @@ import Link from "next/link";
 import { Menu, X, LogOut, User, Heart, ChevronDown } from "lucide-react";
 import { navLinks, desktopMoreLinks } from "@/lib/constants";
 import { useSession, signOut } from "@/lib/auth-client";
+import Icon from "@/components/Icon";
 
 export default function Header({
   rightSlot,
+  overlay = false,
 }: {
   /** Optional extra element in the desktop right cluster (e.g. PointsBadge). */
   rightSlot?: React.ReactNode;
+  /** Draw over the page instead of taking flow space (landing hero). */
+  overlay?: boolean;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -48,10 +52,14 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-paper/92 backdrop-blur-lg">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <header
+      className={`nav ${
+        overlay ? "fixed inset-x-0" : "sticky"
+      } top-0 z-50 w-full border-b border-ink/15 bg-paper/92 backdrop-blur-lg`}
+    >
+      <div className="wrap flex items-center justify-between py-3">
         {/* Logo */}
-        <Link href="/" className="flex items-center hover:opacity-90 transition-opacity shrink-0">
+        <Link href="/" className="flex min-h-11 min-w-11 items-center hover:opacity-90 transition-opacity shrink-0">
           <img
             src="/images/brand/ilali-logo-76-t.png"
             alt="ILALI"
@@ -67,7 +75,7 @@ export default function Header({
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
+              className="rounded-lg px-4 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
             >
               {link.label}
             </Link>
@@ -79,7 +87,7 @@ export default function Header({
               onClick={() => setMoreOpen((v) => !v)}
               aria-expanded={moreOpen}
               aria-haspopup="menu"
-              className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
+              className="flex items-center gap-1 rounded-lg px-4 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
             >
               More
               <ChevronDown
@@ -90,7 +98,7 @@ export default function Header({
             {moreOpen && (
               <div
                 role="menu"
-                className="absolute left-0 top-full mt-1 w-56 rounded-xl border border-ink/10 bg-paper p-1.5 shadow-lg"
+                className="absolute left-0 top-full mt-1 w-56 rounded-xl border border-ink/15 bg-paper p-1.5 shadow-lg"
               >
                 {desktopMoreLinks.map((link) => (
                   <Link
@@ -109,17 +117,19 @@ export default function Header({
           {role === "parent" && (
             <Link
               href="/home"
-              className="ml-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-gold-deep-2 bg-gold/10 hover:bg-gold/20 transition-colors"
+              className="ml-2 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold text-gold-deep-2 bg-gold/10 hover:bg-gold/20 transition-colors"
             >
-              🏠 Parent Profile
+              <Icon name="heart" className="size-4" />
+              Parent Profile
             </Link>
           )}
           {role === "provider" && (
             <Link
               href="/provider"
-              className="ml-2 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-teal-deep bg-teal/10 hover:bg-teal/20 transition-colors"
+              className="ml-2 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold text-teal-deep bg-teal/10 hover:bg-teal/20 transition-colors"
             >
-              📋 Provider Portal
+              <Icon name="clipboard" className="size-4" />
+              Provider Portal
             </Link>
           )}
         </nav>
@@ -130,7 +140,7 @@ export default function Header({
           <Link
             href="/saved"
             aria-label="Saved activities"
-            className="inline-flex items-center justify-center rounded-lg p-2 text-ink-soft hover:text-ilali-600 hover:bg-ilali-50 transition-colors"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-soft hover:text-ilali-600 hover:bg-ilali-50 transition-colors"
           >
             <Heart className="h-5 w-5" />
           </Link>
@@ -141,7 +151,7 @@ export default function Header({
               </span>
               <button
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-ink/15 px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/5 hover:text-ink transition-colors"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-ink/15 px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/5 hover:text-ink transition-colors"
               >
                 <LogOut className="h-4 w-4" />
                 <span className="hidden sm:inline">Sign Out</span>
@@ -150,7 +160,7 @@ export default function Header({
           ) : (
             <Link
               href="/auth/signin"
-              className="rounded-[10px] bg-teal-deep px-5 py-2 text-sm font-semibold text-white hover:bg-teal transition-colors"
+              className="rounded-[10px] bg-teal-deep-2 px-5 py-2 text-sm font-semibold text-white hover:bg-teal-deep transition-colors"
             >
               Sign In
             </Link>
@@ -160,8 +170,10 @@ export default function Header({
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-ink-soft hover:bg-ink/5 transition-colors md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-soft hover:bg-ink/5 transition-colors md:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -169,7 +181,10 @@ export default function Header({
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-ink/10 bg-paper px-4 pb-5 pt-3">
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-ink/15 bg-paper px-4 pb-5 pt-3 md:hidden"
+        >
           <nav className="flex flex-col gap-3 mb-4">
             {navLinks.map((link) => (
               <Link
@@ -199,24 +214,26 @@ export default function Header({
               <Link
                 href="/home"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-semibold text-gold-deep-2"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-gold-deep-2"
               >
-                🏠 Parent Profile
+                <Icon name="heart" className="size-4" />
+                Parent Profile
               </Link>
             )}
             {role === "provider" && (
               <Link
                 href="/provider"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-semibold text-teal-deep"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-teal-deep"
               >
-                📋 Provider Portal
+                <Icon name="clipboard" className="size-4" />
+                Provider Portal
               </Link>
             )}
             <Link
               href="/saved"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ilali-600 transition-colors"
+              className="flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ilali-600 transition-colors"
             >
               <Heart className="h-4 w-4" aria-hidden="true" />
               Saved
@@ -240,7 +257,7 @@ export default function Header({
             <Link
               href="/auth/signin"
               onClick={() => setMobileOpen(false)}
-              className="block w-full rounded-[10px] bg-teal-deep px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-teal transition-colors"
+              className="block w-full rounded-[10px] bg-teal-deep-2 px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-teal-deep transition-colors"
             >
               Sign In
             </Link>

@@ -75,7 +75,7 @@ export default function Header({
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3.5 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
+              className="rounded-lg px-4 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
             >
               {link.label}
             </Link>
@@ -87,7 +87,7 @@ export default function Header({
               onClick={() => setMoreOpen((v) => !v)}
               aria-expanded={moreOpen}
               aria-haspopup="menu"
-              className="flex items-center gap-1 rounded-lg px-3.5 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
+              className="flex items-center gap-1 rounded-lg px-4 py-2 text-[13px] font-medium text-ink-soft hover:text-teal-deep transition-colors"
             >
               More
               <ChevronDown
@@ -117,7 +117,7 @@ export default function Header({
           {role === "parent" && (
             <Link
               href="/home"
-              className="ml-2 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-gold-deep-2 bg-gold/10 hover:bg-gold/20 transition-colors"
+              className="ml-2 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold text-gold-deep-2 bg-gold/10 hover:bg-gold/20 transition-colors"
             >
               <Icon name="heart" className="size-4" />
               Parent Profile
@@ -126,7 +126,7 @@ export default function Header({
           {role === "provider" && (
             <Link
               href="/provider"
-              className="ml-2 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-semibold text-teal-deep bg-teal/10 hover:bg-teal/20 transition-colors"
+              className="ml-2 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-semibold text-teal-deep bg-teal/10 hover:bg-teal/20 transition-colors"
             >
               <Icon name="clipboard" className="size-4" />
               Provider Portal
@@ -151,7 +151,7 @@ export default function Header({
               </span>
               <button
                 onClick={handleSignOut}
-                className="inline-flex items-center gap-1.5 rounded-[10px] border border-ink/15 px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/5 hover:text-ink transition-colors"
+                className="inline-flex items-center gap-2 rounded-[10px] border border-ink/15 px-4 py-2 text-sm font-medium text-ink-soft hover:bg-ink/5 hover:text-ink transition-colors"
               >
                 <LogOut className="h-4 w-4" />
                 <span className="hidden sm:inline">Sign Out</span>
@@ -214,7 +214,7 @@ export default function Header({
               <Link
                 href="/home"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-deep-2"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-gold-deep-2"
               >
                 <Icon name="heart" className="size-4" />
                 Parent Profile
@@ -224,7 +224,7 @@ export default function Header({
               <Link
                 href="/provider"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-teal-deep"
               >
                 <Icon name="clipboard" className="size-4" />
                 Provider Portal
@@ -233,7 +233,7 @@ export default function Header({
             <Link
               href="/saved"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ilali-600 transition-colors"
+              className="flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ilali-600 transition-colors"
             >
               <Heart className="h-4 w-4" aria-hidden="true" />
               Saved

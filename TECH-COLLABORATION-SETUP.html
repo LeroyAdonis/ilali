@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ILALI — Technical Collaboration Setup (Leroy × Nelson)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --paper: #FFFFFD;
+    --paper-warm: #FBF8F2;
+    --ink: #10312E;
+    --ink-soft: #2F4A46;
+    --ink-faint: #5C6B68;
+    --teal: #25AFAF;
+    --teal-deep: #0D9488;
+    --gold: #F6A629;
+    --gold-deep: #E08F10;
+    --purple: #81548D;
+    --orange: #ED682F;
+    --teal-deep-2: #0B6E66;
+    --purple-deep: #5C3A66;
+    --gold-deep-2: #A86A05;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 11pt;
+    padding: 40mm 30mm;
+  }
+
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; font-weight: 800; line-height: 1.1; color: var(--ink); }
+  h1 { font-size: 2.4rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--teal); }
+  h3 { font-size: 1.15rem; margin: 1.5rem 0 0.75rem; color: var(--ink-soft); }
+  h4 { font-size: 1rem; margin: 1rem 0 0.5rem; color: var(--teal-deep); }
+
+  p { margin-bottom: 0.75rem; color: var(--ink-soft); }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; color: var(--ink-soft); }
+  li { margin-bottom: 0.35rem; }
+
+  .eyebrow {
+    font-family: 'Space Mono', ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--teal-deep);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .badge-teal { background: var(--teal); color: var(--paper); }
+  .badge-gold { background: var(--gold); color: var(--ink); }
+  .badge-purple { background: var(--purple); color: var(--paper); }
+  .badge-orange { background: var(--orange); color: var(--paper); }
+
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 10pt; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(16,49,46,0.1); }
+  th { font-family: 'Space Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal-deep); background: var(--paper-warm); font-weight: 700; }
+  td { color: var(--ink-soft); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(246,166,41,0.05); }
+
+  code { font-family: 'Space Mono', ui-monospace, monospace; font-size: 0.9em; background: var(--paper-warm); padding: 2px 6px; border-radius: 4px; color: var(--teal-deep); }
+  pre { background: var(--ink); color: var(--paper); padding: 1rem; border-radius: 10px; overflow-x: auto; margin: 1rem 0; font-size: 9pt; line-height: 1.5; }
+  pre code { background: transparent; padding: 0; color: inherit; }
+
+  .card { background: var(--paper); border: 1px solid rgba(16,49,46,0.1); border-radius: 16px; padding: 1.5rem; margin: 1rem 0; }
+  .card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+  .git-tree { font-family: 'Space Mono', monospace; font-size: 9pt; line-height: 1.8; background: var(--ink); color: var(--paper); padding: 1rem; border-radius: 10px; white-space: pre; }
+  .git-tree .branch { color: var(--gold); }
+  .git-tree .owner-nelson { color: var(--teal); }
+  .git-tree .owner-leroy { color: var(--purple); }
+  .git-tree .comment { color: var(--ink-faint); }
+
+  .checklist { list-style: none; margin-left: 0; }
+  .checklist li { position: relative; padding-left: 1.5rem; margin-bottom: 0.5rem; }
+  .checklist li::before { content: "☐"; font-family: 'Space Mono'; color: var(--teal-deep); position: absolute; left: 0; }
+
+  .footer-note { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid rgba(16,49,46,0.1); font-size: 9pt; color: var(--ink-faint); text-align: center; }
+
+  .stamp { position: fixed; bottom: 30mm; right: 30mm; width: 80px; height: 80px; border: 3px dashed var(--gold); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; opacity: 0.4; z-index: 100; }
+  .stamp-star { font-size: 1.5rem; color: var(--gold); line-height: 1; }
+  .stamp-text { font-family: 'Space Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal-deep); text-align: center; margin-top: 2px; }
+
+  @media print {
+    .stamp { display: none; }
+    body { padding: 25mm 20mm; }
+  }
+
+  .hero { text-align: center; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 2px solid var(--teal); }
+  .hero .logo { width: 60px; height: 60px; margin-bottom: 1rem; background: linear-gradient(135deg, var(--teal) 0%, var(--purple) 50%, var(--gold) 100%); border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: white; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.5rem; }
+</style>
+</head>
+<body>
+<div class="stamp" aria-hidden="true">
+  <span class="stamp-star">★</span>
+  <span class="stamp-text">✓ every<br>provider</span>
+</div>
+
+<div class="page">
+  <header class="hero">
+    <div class="logo" aria-hidden="true">IL</div>
+    <h1>Technical Collaboration Setup</h1>
+    <p style="color: var(--ink-soft); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">How Leroy &amp; Nelson build ILALI together — git, agents, reviews, deployments</p>
+    <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+      <span class="badge badge-teal">Trunk-Based</span>
+      <span class="badge badge-gold">Feature Ownership</span>
+      <span class="badge badge-purple">Automated Gates</span>
+      <span class="badge badge-orange">Async First</span>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">01 Git Workflow</span>
+    <h2>Trunk-Based with Feature Ownership</h2>
+    <p>We use a lightweight trunk-based flow. <strong>main</strong> is protected and auto-deploys on green. Each developer owns their feature branches end-to-end.</p>
+
+    <div class="git-tree"><span class="branch">main</span> (protected, auto-deploy on green)
+  <span class="branch owner-nelson">├─ nelson/referral-engine</span>    <span class="comment">← Nelson owns, force-push OK</span>
+  <span class="branch owner-nelson">├─ nelson/claim-flow</span>
+  <span class="branch owner-nelson">├─ nelson/rewards-ledger</span>
+  <span class="branch owner-leroy">├─ leroy/infra</span>
+  <span class="branch owner-leroy">├─ leroy/design-system</span>
+  <span class="branch owner-leroy">└─ leroy/shared-types</span></div>
+
+    <h3>Branch Rules</h3>
+    <ul>
+      <li><strong>Naming:</strong> <code>nelson/&lt;feature-slug&gt;</code> (e.g., <code>nelson/referral-engine</code>)</li>
+      <li><strong>Ownership:</strong> You merge your own branches <em>after gates pass</em>.</li>
+      <li><strong>Force-push:</strong> Allowed on your branches only.</li>
+      <li><strong>Cross-cutting PRs</strong> (design-system, infra, shared-types, schema) require pair review.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">02 Automated Gates</span>
+    <h2>Zero Human Bottlenecks</h2>
+    <p>Every gate is automated. Leroy only approves cross-cutting PRs.</p>
+
+    <table>
+      <thead>
+        <tr><th>Gate</th><th>Trigger</th><th>Tool</th><th>Blocks Merge?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pre-push</td><td>Husky hook</td><td><code>pnpm lint && pnpm typecheck && pnpm test:unit</code></td><td>Yes (local)</td></tr>
+        <tr><td>PR opened</td><td>GitHub Actions</td><td>Playwright E2E + axe-core a11y + visual diff (Chromatic) on preview deploy</td><td>Yes (CI)</td></tr>
+        <tr><td>Merge</td><td>Manual</td><td>Green CI + 1 approval (Leroy) + no failing a11y</td><td>Yes</td></tr>
+        <tr><td>Post-merge</td><td>Auto</td><td>Deploy staging → smoke test → promote prod</td><td>No (auto)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <span class="eyebrow">03 Development Environment</span>
+    <h2>Parity in 30 Minutes</h2>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background: var(--teal); color: white;">📦</div>
+          <h3>Stack</h3>
+        </div>
+        <ul>
+          <li>Next.js 16 (App Router) + React 19</li>
+          <li>TypeScript strict + Tailwind v4</li>
+          <li>Drizzle ORM + Neon (Postgres)</li>
+          <li>Inngest (background jobs)</li>
+          <li>Better Auth (magic links)</li>
+          <li>Playwright + Vitest</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background: var(--gold); color: var(--ink);">🔧</div>
+          <h3>Setup Commands</h3>
+        </div>
+        <pre><code>git clone git@github.com:digitalwavetech/ilali.git
+cd ilali
+pnpm install
+cp .env.example .env.local   # ask Leroy for values
+pnpm drizzle-kit push
+pnpm dev                     # localhost:3000
+npx inngest-cli dev          # separate terminal</code></pre>
+      </div>
+    </div>
+
+    <h3>Environment Variables (1Password "Ilali Dev" vault)</h3>
+    <table>
+      <thead><tr><th>Key</th><th>Source</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>DATABASE_URL</code></td><td>Neon shared dev branch</td><td>Postgres via Drizzle</td></tr>
+        <tr><td><code>BETTER_AUTH_SECRET</code></td><td><code>openssl rand -base64 32</code></td><td>Auth encryption</td></tr>
+        <tr><td><code>RESEND_API_KEY</code></td><td>Resend dashboard</td><td>Transactional email</td></tr>
+        <tr><td><code>INNGEST_EVENT_KEY</code></td><td>Inngest dev server</td><td>Background jobs</td></tr>
+        <tr><td><code>INNGEST_SIGNING_KEY</code></td><td>Inngest dev server</td><td>Webhook verification</td></tr>
+        <tr><td><code>NEXT_PUBLIC_APP_URL</code></td><td><code>http://localhost:3000</code></td><td>Client-side URLs</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <span class="eyebrow">04 Design System (Non-Negotiable)</span>
+    <h2>Tokens Only — No Raw Hex</h2>
+    <p>All colours, fonts, spacing live in <code>src/app/globals.css</code> under <code>@theme inline</code>.</p>
+
+    <div class="three-col">
+      <div class="card">
+        <h4 style="color: var(--teal-deep);">Surfaces</h4>
+        <ul style="font-size: 9.5pt;">
+          <li><code>--color-paper</code> <span style="color:var(--teal-deep)">#FFFFFD</span></li>
+          <li><code>--color-paper-warm</code> <span style="color:var(--teal-deep)">#FBF8F2</span></li>
+          <li><code>--color-card</code> <span style="color:var(--teal-deep)">#FFFFFF</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color: var(--teal-deep);">Content</h4>
+        <ul style="font-size: 9.5pt;">
+          <li><code>--color-ink</code> <span style="color:var(--teal-deep)">#10312E</span></li>
+          <li><code>--color-ink-soft</code> <span style="color:var(--teal-deep)">#2F4A46</span></li>
+          <li><code>--color-ink-faint</code> <span style="color:var(--teal-deep)">#5C6B68</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="color: var(--teal-deep);">Accents</h4>
+        <ul style="font-size: 9.5pt;">
+          <li><code>--color-teal</code> <span style="color:var(--teal-deep)">#25AFAF</span></li>
+          <li><code>--color-teal-deep</code> <span style="color:var(--teal-deep)">#0D9488</span></li>
+          <li><code>--color-gold</code> <span style="color:var(--teal-deep)">#F6A629</span></li>
+          <li><code>--color-purple</code> <span style="color:var(--teal-deep)">#81548D</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 1rem;">
+      <h4>Usage</h4>
+      <pre><code class="language-tsx">// ✅ Good — design tokens
+className="bg-paper text-ink-soft border-ink/10"
+
+// ❌ Bad — raw hex
+className="bg-[#fffffd] text-[#2f4a46]"</code></pre>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">05 Task Management</span>
+    <h2>Linear — Async, Ticket-Driven</h2>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Board: <code>Ilali M1-M2</code></h3>
+        <ul>
+          <li>Columns: <code>Backlog</code> → <code>Ready</code> → <code>In Progress</code> → <code>In Review</code> → <code>Done</code></li>
+          <li>You pick from <code>Ready</code> — no assignment needed.</li>
+          <li>Issue = Branch = PR = Merge.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cadence</h3>
+        <ul>
+          <li><strong>Daily async</strong> in <code>#ilali-dev</code>: <code>Done / Doing / Blocked</code></li>
+          <li><strong>Weekly sync</strong> Friday 30 min: velocity, unblock, reprioritise</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">06 Code Review Protocol</span>
+    <h2>Fast, Focused, Fair</h2>
+
+    <table>
+      <thead><tr><th>Scenario</th><th>Reviewer</th><th>SLA</th></tr></thead>
+      <tbody>
+        <tr><td>Nelson's feature branch (referral, claim, rewards)</td><td>Leroy (design/system impact)</td><td>4h business hours</td></tr>
+        <tr><td>Leroy's infra/design-system/shared-types</td><td>Nelson (learns stack, catches blind spots)</td><td>4h business hours</td></tr>
+        <tr><td>Convex/Drizzle schema changes</td><td>Both (pair on call)</td><td>Same day</td></tr>
+        <tr><td>Hotfix to prod</td><td>Whoever sees it first</td><td>Immediate</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Review Checklist (Pinned in Repo)</h3>
+    <ul class="checklist">
+      <li>Types strict — no <code>any</code>, no <code>@ts-ignore</code></li>
+      <li>Design tokens only — no hardcoded colors/spacing/radius</li>
+      <li>A11y clean — semantic HTML, focus states, axe-core 0 violations</li>
+      <li>Tests — unit + 1 E2E happy path</li>
+      <li>No noise — no <code>console.log</code>, no <code>TODO</code> in merged code</li>
+      <li>Spec aligned — implementation matches <code>docs/SPEC.md</code> milestone</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">07 Hermes / AI Agent Setup</span>
+    <h2>Separate Profile = Your Credits, Your Memory</h2>
+
+    <div class="card">
+      <h3>Nelson's Hermes Profile</h3>
+      <pre><code># On YOUR machine
+hermes profile create nelson
+# Symlink shared ilali skill
+ln -s ~/.hermes/skills/ilali ~/.hermes/profiles/nelson/skills/ilali
+
+# Add YOUR API keys (your bill, your rate limits)
+hermes config set providers.openrouter.api_key "sk-or-YOUR_KEY"
+hermes config set model "openrouter/deepseek-chat:free"</code></pre>
+    </div>
+
+    <h3>Free Models on OpenRouter (Dec 2026)</h3>
+    <table>
+      <thead><tr><th>Model</th><th>Strength</th></tr></thead>
+      <tbody>
+        <tr><td><code>deepseek/deepseek-chat:free</code></td><td>Solid general coding</td></tr>
+        <tr><td><code>z-ai/glm-4.5:free</code></td><td>Good reasoning</td></tr>
+        <tr><td><code>nvidia/nemotron-3-ultra:free</code></td><td>Same as Leroy's primary (rate-limited)</td></tr>
+        <tr><td><code>qwen/qwen-2.5-coder:free</code></td><td>Strong for TS/React</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Opencode Lane (Parallel Coding)</h3>
+    <pre><code># Leroy runs once to create your lane
+run-agent lane add nelson --model nemotron-3-ultra --budget 50000</code></pre>
+  </section>
+
+  <section>
+    <span class="eyebrow">08 Preview &amp; Production Deploys</span>
+    <h2>Every PR Gets a Live URL</h2>
+    <ul>
+      <li>PR → <code>preview-ilali-&lt;branch&gt;.vercel.app</code> (auto)</li>
+      <li>Share preview link in PR for visual review</li>
+      <li>Merge to <code>main</code> → auto-promote to production</li>
+      <li>Production: <code>https://ilali.vercel.app</code> (custom domain pending)</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">09 Three Concrete Upgrades</span>
+    <h2>Beyond Basic Setup — One-Time, Forever Value</h2>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background: var(--teal); color: white;">1</div>
+          <h4><code>ilali-qa-gate</code> Skill</h4>
+        </div>
+        <p><strong>Effort:</strong> 2h</p>
+        <p>Runs Playwright + axe-core + visual diff on every PR, posts screenshot diff comment, blocks merge. One-time setup, forever value.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" style="background: var(--gold); color: var(--ink);">2</div>
+          <h4>Shared <code>SPEC.md</code> per Milestone</h4>
+        </div>
+        <p><strong>Effort:</strong> 30min each</p>
+        <p>Nelson writes spec → Leroy reviews → both implement from same source. Eliminates drift.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background: var(--purple); color: white;">3</div>
+        <h4>Agent Lane Delegation Doc (<code>AGENT-LANE.md</code>)</h4>
+      </div>
+      <p><strong>Effort:</strong> 1h</p>
+      <p>How Nelson spins his opencode lane, model pin, context budget, handoff protocol. He onboards himself; Leroy never explains twice.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">10 Immediate Next Steps</span>
+    <h2>Your First Week</h2>
+
+    <ol style="margin-left: 1.5rem;">
+      <li><strong>Clone &amp; run</strong> — <code>pnpm dev</code> → <code>localhost:3000</code> loads</li>
+      <li><strong>Inngest dev server</strong> running in separate terminal</li>
+      <li><strong>Database seeded</strong> — <code>pnpm seed:providers:apply</code></li>
+      <li><strong>Trivial PR</strong> — branch <code>nelson/onboarding-test</code>, tiny change, watch gates pass, merge</li>
+      <li><strong>Verify preview → prod</strong> promote works</li>
+      <li><strong>Hermes profile</strong> + OpenRouter key configured</li>
+      <li><strong>Join <code>#ilali-dev</code></strong> Telegram/Slack</li>
+      <li><strong>Read <code>docs/SPEC.md</code></strong> (M1: Referral Engine + Draft Profiles)</li>
+      <li><strong>Pick first issue</strong> from Linear <code>Ready</code> column</li>
+    </ol>
+  </section>
+
+  <footer class="footer-note">
+    <p>ILALI — Children's extramural activities marketplace for Cape Town, SA</p>
+    <p>Built with the community, for the community. <span style="color: var(--gold);">★ ✓ every provider</span></p>
+    <p style="margin-top: 0.5rem; font-family: 'Space Mono', monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1em;">Document generated 2026-12-22 • Version 1.0 • Leroy Adonis × Nelson</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ILALI — How It Works</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f7f5f0;
+    color: #2d2d2d;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  /* ---------- Page breaks ---------- */
+  .cover {
+    page-break-after: always;
+  }
+  .page {
+    page-break-before: always;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* ---------- Keep blocks together ---------- */
+  .step, .audience-card, .flow-box, .plain, .sitemap-group, .count-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    background: linear-gradient(135deg, #0ea5e9 0%, #059669 60%, #047857 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 30px;
+    box-sizing: border-box;
+  }
+  .cover .badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .cover h1 {
+    font-size: 42px;
+    margin: 0 0 12px 0;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  .cover .subtitle {
+    font-size: 18px;
+    opacity: 0.95;
+    margin: 0 0 32px 0;
+    max-width: 600px;
+  }
+  .cover .prepared-for {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 48px;
+  }
+  .cover .what-is {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 560px;
+    text-align: left;
+    backdrop-filter: blur(6px);
+  }
+  .cover .what-is h2 { font-size: 17px; margin: 0 0 12px 0; color: #bbf7d0; }
+  .cover .what-is ul { margin: 0; padding-left: 18px; color: white; }
+  .cover .what-is li { margin-bottom: 6px; }
+
+  /* ---------- Content pages ---------- */
+  .page {
+    padding: 24px 30px 40px 30px;
+    background: #f7f5f0;
+    box-sizing: border-box;
+  }
+  .page-header {
+    margin-bottom: 22px;
+  }
+  .page-header .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #0ea5e9;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .page-header h2 {
+    font-size: 30px;
+    margin: 0 0 8px 0;
+    color: #1a1a1a;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+  }
+
+  /* ---------- Journey cards ---------- */
+  .journey {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .step {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+    display: flex;
+  }
+  .step-number {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0ea5e9, #059669);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin: 20px;
+  }
+  .step-content {
+    flex: 1;
+    padding: 20px 20px 20px 0;
+  }
+  .step h3 {
+    font-size: 17px;
+    margin: 0 0 6px 0;
+    color: #111;
+    font-weight: 700;
+  }
+  .step p {
+    font-size: 13px;
+    color: #555;
+    margin: 0 0 10px 0;
+  }
+  .step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #0c4a6e;
+    border: 1px solid #bfdbfe;
+  }
+  .tag.green { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+  .tag.orange { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+
+  /* ---------- Who uses what ---------- */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .audience-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    padding: 22px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  }
+  .audience-card h3 {
+    font-size: 16px;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .audience-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .audience-card li {
+    font-size: 13px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f3f4f6;
+    color: #4b5563;
+  }
+  .audience-card li:last-child { border-bottom: none; }
+  .audience-card li strong { color: #111; }
+
+  /* ---------- Site map ---------- */
+  .sitemap-group {
+    margin-bottom: 9px;
+  }
+  .sitemap-group .group-label {
+    margin-bottom: 6px;
+  }
+  .sitemap-page .page-header {
+    margin-bottom: 14px;
+  }
+  .sitemap-page .footer {
+    margin-top: 14px;
+  }
+  .sitemap-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .sitemap-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 2px 12px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: #4b5563;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .sitemap-list li:last-child { border-bottom: none; }
+  .sitemap-list .route {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #0c4a6e;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    padding: 1px 5px;
+    white-space: nowrap;
+    flex: 0 0 168px;
+  }
+  .sitemap-list .what { flex: 1; }
+  .count-pill {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #6b7280;
+    background: #f3f4f6;
+    border-radius: 8px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .count-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .count-cell {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .count-cell .n { font-size: 18px; font-weight: 800; color: #0ea5e9; }
+  .count-cell .l { font-size: 11px; color: #4b5563; }
+
+  /* ---------- How it connects ---------- */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+  .flow-box {
+    background: white;
+    border-radius: 14px;
+    border: 2px solid;
+    padding: 24px 32px;
+    text-align: center;
+    width: 100%;
+    max-width: 640px;
+  }
+  .flow-box.visitors { border-color: #0ea5e9; }
+  .flow-box.pages { border-color: #f59e0b; }
+  .flow-box.system { border-color: #10b981; }
+  .flow-box h3 { margin: 0 0 10px 0; font-size: 16px; font-weight: 700; }
+  .flow-box p { font-size: 13px; color: #555; margin: 0; }
+  .arrow-box {
+    font-size: 24px;
+    color: #9ca3af;
+    font-weight: 800;
+    margin: -8px 0;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 30px;
+    font-size: 10px;
+    color: #9ca3af;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 14px;
+    text-align: center;
+  }
+
+  .group-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #6b7280;
+    margin-bottom: 10px;
+    border-left: 4px solid #0ea5e9;
+    padding-left: 8px;
+  }
+
+  .plain {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 13px;
+    color: #374151;
+    margin-top: 20px;
+  }
+  .plain ul { margin: 8px 0 0 0; padding-left: 20px; color: #4b5563; }
+  .plain li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1: COVER ================= -->
+<div class="cover">
+  <div class="badge">ILALI &middot; Kids' activities in Cape Town</div>
+  <h1>How ILALI<br>works</h1>
+  <p class="subtitle">A simple guide for George and Gabriella — no tech talk, just the big picture</p>
+  <div class="prepared-for">Prepared for the Wednesday website review &middot; Updated 22 Dec with George’s navigation list &middot; Live: ilali.vercel.app</div>
+  <div class="what-is">
+    <h2>What is ILALI?</h2>
+    <ul>
+      <li><strong>A map of kids' activities</strong> in Cape Town — swimming, coding, football, art and more</li>
+      <li><strong>Every provider is vetted</strong> — background-checked, ID-verified, reviewed by real families</li>
+      <li><strong>Free for parents</strong> — browse, search and compare with no credit card needed</li>
+      <li><strong>Built for providers too</strong> — coaches and studios can list their activities and reach local families</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= PAGE 2: PARENT JOURNEY ================= -->
+<div class="page">
+  <div class="page-header">
+    <div class="eyebrow">Page 2 of 9</div>
+    <h2>A parent's journey through ILALI</h2>
+    <p>Follow Sarah as she finds a swimming class for her son</p>
+  </div>
+
+  <div class="journey">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>She opens the website</h3>
+        <p>Sarah goes to ilali.vercel.app and lands on the home page. She sees featured activities and can start searching right away — no sign-up needed.</p>
+        <div class="step-actions">
+          <span class="tag">Home page</span>
+          <span class="tag">Search</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>She searches and compares</h3>
+        <p>She picks swimming, sets her child's age and her suburb, and sees a list of vetted swim schools with photos, prices, ratings and reviews from other parents.</p>
+        <div class="step-actions">
+          <span class="tag">Browse</span>
+          <span class="tag">Compare</span>
+          <span class="tag green">Reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>She gets in touch</h3>
+        <p>She contacts the provider directly through the site to book a trial or sign up. No middleman, no booking fees.</p>
+        <div class="step-actions">
+          <span class="tag">Contact</span>
+          <span class="tag orange">Save favourite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+<!-- ================= PAGE 3: WHO USES ILALI ================= -->
+<div class="page">
+  <div class="page-header">
+    <div class="eyebrow">Page 3 of 9</div>
+    <h2>Who uses ILALI, and what they see</h2>
+    <p>Three different people, three different experiences</p>
+  </div>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <h3>👨‍👩‍👧‍👦 Parents &amp; visitors</h3>
+      <ul>
+        <li><strong>Home page &amp; activity map</strong> — see what's nearby</li>
+        <li><strong>Browse &amp; search</strong> — find activities by age, suburb, category or price</li>
+        <li><strong>Club pages</strong> — photos, prices, contact details, reviews and events</li>
+        <li><strong>Sign up &amp; log in</strong> — save favourites and get reminders</li>
+        <li><strong>Refer a provider</strong> — tell us about a great coach or club</li>
+        <li><strong>Ubuntu Rewards</strong> — earn points for referrals, reviews and bookings</li>
+      </ul>
+    </div>
+    <div class="audience-card">
+      <h3>🏊‍♂️ Coaches, clubs &amp; studios</h3>
+      <ul>
+        <li><strong>Sign up</strong> — create your own listing (R99/month, first 30 days free, plus 10% on online bookings)</li>
+        <li><strong>Provider portal</strong> — manage your listing, events, reviews and club members</li>
+        <li><strong>Community Hub</strong> — club pages, members, chat and contributions</li>
+        <li><strong>Ubuntu Rewards</strong> — loyalty points for keeping your listing accurate</li>
+        <li><strong>Why list with us</strong> — reach Cape Town families actively searching</li>
+      </ul>
+    </div>
+    <div class="audience-card" style="grid-column: 1 / -1;">
+      <h3>🛡️ ILALI team (admin)</h3>
+      <ul>
+        <li><strong>Admin dashboard</strong> — overview of provider applications and activity</li>
+        <li><strong>Review applications</strong> — approve or decline new provider listings</li>
+        <li><strong>Manage providers</strong> — keep information accurate and add new listings</li>
+        <li><strong>Claim codes</strong> — connect an existing provider to their listing</li>
+        <li><strong>Bulk import</strong> — bring new providers in from a list</li>
+        <li><strong>Upload posters with AI</strong> — drop a kids' activity poster, AI reads it, fills in the form, you approve</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+<!-- ================= PAGE 4: TOP NAVIGATION — GEORGE'S LIST ================= -->
+<div class="page sitemap-page">
+  <div class="page-header">
+    <div class="eyebrow">Page 4 of 9 &middot; Top navigation</div>
+    <h2>The menu, as visitors see it</h2>
+    <p>George&rsquo;s navigation list, checked against the live site &mdash; each label and where it goes</p>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Top navigation &mdash; George&rsquo;s list <span class="count-pill">16 links</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/</span><span class="what"><strong>Logo (Home)</strong> &mdash; the home page</span></li>
+      <li><span class="route">/browse</span><span class="what"><strong>Browse</strong> &mdash; all providers, with filters</span></li>
+      <li><span class="route">/map</span><span class="what"><strong>Map</strong> &mdash; the activity map</span></li>
+      <li><span class="route">/categories</span><span class="what"><strong>Categories</strong> &mdash; the activity types</span></li>
+      <li><span class="route">/providers</span><span class="what"><strong>Providers</strong> &mdash; provider directory <em>(page, not in today&rsquo;s menu)</em></span></li>
+      <li><span class="route">/venues</span><span class="what"><strong>Venues</strong> &mdash; activity venues <em>(page, not in today&rsquo;s menu)</em></span></li>
+      <li><span class="route">/clubs</span><span class="what"><strong>Community</strong> &mdash; the Community Hub</span></li>
+      <li><span class="route">/ubuntu-rewards</span><span class="what"><strong>Rewards</strong> &mdash; Ubuntu Rewards</span></li>
+      <li><span class="route">/how-it-works</span><span class="what"><strong>How It Works</strong> &mdash; the steps, explained</span></li>
+      <li><span class="route">/for-parents</span><span class="what"><strong>For Parents</strong> &mdash; getting-started guide</span></li>
+      <li><span class="route">/for-providers</span><span class="what"><strong>For Providers</strong> &mdash; why list with ILALI</span></li>
+      <li><span class="route">/for-venues</span><span class="what"><strong>For Venues</strong> &mdash; partner with us <em>(page, not in today&rsquo;s menu)</em></span></li>
+      <li><span class="route">/contact</span><span class="what"><strong>Contact</strong> &mdash; contact form</span></li>
+      <li><span class="route">/about</span><span class="what"><strong>About</strong> &mdash; about ILALI</span></li>
+      <li><span class="route">/locations</span><span class="what"><strong>Locations</strong> &mdash; browse by area</span></li>
+      <li><span class="route">/provider-resources</span><span class="what"><strong>Provider Resources</strong> &mdash; guides for providers</span></li>
+    </ul>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Utility links <span class="count-pill">3 links</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/saved</span><span class="what"><strong>Saved List</strong> &mdash; a parent&rsquo;s saved favourites</span></li>
+      <li><span class="route">/auth/signin</span><span class="what"><strong>Sign In</strong> &mdash; sign in <em>(listed twice on the sheet &mdash; it is one page)</em></span></li>
+      <li><span class="route">/auth/signup</span><span class="what"><strong>Sign Up</strong> &mdash; create an account</span></li>
+    </ul>
+  </div>
+
+  <div class="plain">
+    <strong>Checked 22 December 2026:</strong> all 19 addresses on George&rsquo;s list load on the live site (ilali.vercel.app) and every one is in the full page list on pages 5&ndash;7.<br>
+    <strong>The header today:</strong> Browse &middot; Map &middot; Categories &middot; Community &middot; Rewards, a &ldquo;More&rdquo; menu (How It Works, For Parents, For Providers, Contact, About, Locations, Provider Resources), then Saved and Sign In. Signed in, a profile button appears too: Parent Profile (/home) or Provider Portal (/provider). <strong>Providers, Venues and For Venues</strong> are pages on the site but not in the header menu yet.
+  </div>
+
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+<!-- ================= PAGE 5: SITE MAP 1 OF 3 ================= -->
+<div class="page sitemap-page">
+  <div class="page-header">
+    <div class="eyebrow">Page 5 of 9 &middot; Site map 1 of 3</div>
+    <h2>All the pages on the site</h2>
+    <p>Parents &amp; visitors — every page you can reach from the public site</p>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Discover activities — parents &amp; visitors <span class="count-pill">17 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/</span><span class="what">Home — welcome, featured activities and search</span></li>
+      <li><span class="route">/home</span><span class="what">Signed-in home — "Welcome back" plus recommended activities</span></li>
+      <li><span class="route">/map</span><span class="what">Activity map — pins for vetted and listed providers</span></li>
+      <li><span class="route">/browse</span><span class="what">Browse all providers with filters</span></li>
+      <li><span class="route">/categories</span><span class="what">All activity types (arts, sports, music, education…)</span></li>
+      <li><span class="route">/category/[slug]</span><span class="what">One category page, e.g. /category/sports</span></li>
+      <li><span class="route">/venues</span><span class="what">Activity venues</span></li>
+      <li><span class="route">/venues/[slug]</span><span class="what">One venue, e.g. /venues/dance-studio</span></li>
+      <li><span class="route">/clubs</span><span class="what">Community Hub — all clubs</span></li>
+      <li><span class="route">/clubs/[slug]</span><span class="what">Club page — profile, photos, prices, reviews</span></li>
+      <li><span class="route">/clubs/[slug]/events</span><span class="what">Club events</span></li>
+      <li><span class="route">/clubs/[slug]/members</span><span class="what">Club members</span></li>
+      <li><span class="route">/clubs/[slug]/chat</span><span class="what">Club chat</span></li>
+      <li><span class="route">/clubs/[slug]/contribute</span><span class="what">Contribute photos and info to a club</span></li>
+      <li><span class="route">/activity/[slug]</span><span class="what">Old activity links — redirect to the club page</span></li>
+      <li><span class="route">/saved</span><span class="what">Parent's saved favourites</span></li>
+      <li><span class="route">/locations</span><span class="what">Browse activities by area</span></li>
+    </ul>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Learn more &amp; help <span class="count-pill">5 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/how-it-works</span><span class="what">How ILALI works, step by step</span></li>
+      <li><span class="route">/for-parents</span><span class="what">Getting started guide for parents</span></li>
+      <li><span class="route">/help-centre</span><span class="what">FAQ and support</span></li>
+      <li><span class="route">/about</span><span class="what">About ILALI</span></li>
+      <li><span class="route">/contact</span><span class="what">Contact form</span></li>
+    </ul>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Rewards &amp; referrals <span class="count-pill">3 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/ubuntu-rewards</span><span class="what">Ubuntu Rewards programme — how it works</span></li>
+      <li><span class="route">/rewards</span><span class="what">Your rewards dashboard — balance, earn and redeem</span></li>
+      <li><span class="route">/invite</span><span class="what">Invite other parents and earn points</span></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+<!-- ================= PAGE 6: SITE MAP 2 OF 3 ================= -->
+<div class="page sitemap-page">
+  <div class="page-header">
+    <div class="eyebrow">Page 6 of 9 &middot; Site map 2 of 3</div>
+    <h2>All the pages on the site</h2>
+    <p>Accounts, policies, and the provider side of the site</p>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Accounts &amp; onboarding <span class="count-pill">6 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/auth/signin</span><span class="what">Sign in</span></li>
+      <li><span class="route">/auth/signup</span><span class="what">Create an account</span></li>
+      <li><span class="route">/auth/forgot-password</span><span class="what">Forgot password</span></li>
+      <li><span class="route">/auth/set-password</span><span class="what">Password set confirmation</span></li>
+      <li><span class="route">/auth/create-password</span><span class="what">Set your password the first time</span></li>
+      <li><span class="route">/onboarding</span><span class="what">Welcome to ILALI — first-time onboarding</span></li>
+    </ul>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Legal, safety &amp; policies <span class="count-pill">5 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/privacy</span><span class="what">Privacy policy</span></li>
+      <li><span class="route">/terms</span><span class="what">Terms of service</span></li>
+      <li><span class="route">/safeguarding</span><span class="what">Safeguarding policy</span></li>
+      <li><span class="route">/code-of-conduct</span><span class="what">Provider code of conduct</span></li>
+      <li><span class="route">/safety-guidelines</span><span class="what">Safety guidelines for families</span></li>
+    </ul>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">For providers &amp; venues <span class="count-pill">8 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/for-providers</span><span class="what">For coaches, clubs &amp; studios — why list</span></li>
+      <li><span class="route">/for-venues</span><span class="what">Partner with us — for venues</span></li>
+      <li><span class="route">/providers</span><span class="what">Provider directory</span></li>
+      <li><span class="route">/providers/signup</span><span class="what">List your activity on ILALI</span></li>
+      <li><span class="route">/providers/why-list</span><span class="what">Why list with us — full page</span></li>
+      <li><span class="route">/providers/claim</span><span class="what">Claim your listing</span></li>
+      <li><span class="route">/providers/refer</span><span class="what">Refer a provider</span></li>
+      <li><span class="route">/provider-resources</span><span class="what">Guides and tips for providers</span></li>
+    </ul>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Provider portal — signed in <span class="count-pill">6 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/provider</span><span class="what">Provider dashboard — manage your listings</span></li>
+      <li><span class="route">/provider/edit</span><span class="what">Edit listing</span></li>
+      <li><span class="route">/provider/events</span><span class="what">Events</span></li>
+      <li><span class="route">/provider/reviews</span><span class="what">Reviews and replies</span></li>
+      <li><span class="route">/provider/club</span><span class="what">Club members</span></li>
+      <li><span class="route">/onboard</span><span class="what">"Thanks!" page after signing up</span></li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+<!-- ================= PAGE 7: SITE MAP 3 OF 3 ================= -->
+<div class="page sitemap-page">
+  <div class="page-header">
+    <div class="eyebrow">Page 7 of 9 &middot; Site map 3 of 3</div>
+    <h2>All the pages on the site</h2>
+    <p>The ILALI team side — and the full count</p>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">ILALI team — admin <span class="count-pill">7 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/admin</span><span class="what">Admin dashboard — applications overview</span></li>
+      <li><span class="route">/admin/applications</span><span class="what">Review and approve new applications</span></li>
+      <li><span class="route">/admin/providers</span><span class="what">Manage all providers</span></li>
+      <li><span class="route">/admin/providers/new</span><span class="what">Create a provider profile</span></li>
+      <li><span class="route">/admin/claims</span><span class="what">Claim codes</span></li>
+      <li><span class="route">/admin/import</span><span class="what">Bulk import</span></li>
+      <li><span class="route">/admin/poster-import</span><span class="what">AI reads provider posters and fills in applications</span></li>
+    </ul>
+  </div>
+
+  <div class="sitemap-group">
+    <div class="group-label">Internal preview pages — not part of the public site <span class="count-pill">2 pages</span></div>
+    <ul class="sitemap-list">
+      <li><span class="route">/hero-preview</span><span class="what">Hero image review board</span></li>
+      <li><span class="route">/admin/spinner-preview</span><span class="what">Loading spinner preview</span></li>
+    </ul>
+  </div>
+
+  <div class="plain">
+    <strong>59 page routes in total.</strong> Every page in the site's code was listed and each one was checked against the live site (ilali.vercel.app) on 22 December 2026.
+    <div class="count-grid">
+      <div class="count-cell"><span class="l">Parents &amp; visitors — discover</span><span class="n">17</span></div>
+      <div class="count-cell"><span class="l">Learn more &amp; help</span><span class="n">5</span></div>
+      <div class="count-cell"><span class="l">Rewards &amp; referrals</span><span class="n">3</span></div>
+      <div class="count-cell"><span class="l">Accounts &amp; onboarding</span><span class="n">6</span></div>
+      <div class="count-cell"><span class="l">Legal, safety &amp; policies</span><span class="n">5</span></div>
+      <div class="count-cell"><span class="l">For providers &amp; venues</span><span class="n">8</span></div>
+      <div class="count-cell"><span class="l">Provider portal</span><span class="n">6</span></div>
+      <div class="count-cell"><span class="l">ILALI team — admin</span><span class="n">7</span></div>
+      <div class="count-cell"><span class="l">Internal preview pages</span><span class="n">2</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+<!-- ================= PAGE 8: HOW IT CONNECTS ================= -->
+<div class="page">
+  <div class="page-header">
+    <div class="eyebrow">Page 8 of 9</div>
+    <h2>How it all connects</h2>
+    <p>From opening the site to seeing a provider — in plain language</p>
+  </div>
+
+  <div class="flow">
+    <div class="flow-box visitors">
+      <h3>👤 You open a page</h3>
+      <p>You visit ilali.vercel.app and open a page — for example, the swimming category or the activity map.</p>
+    </div>
+    <div class="arrow-box">➜</div>
+    <div class="flow-box pages">
+      <h3>📄 The page asks for info</h3>
+      <p>The page sends a request to the site's system: "Show me swimming providers in Cape Town."</p>
+    </div>
+    <div class="arrow-box">➜</div>
+    <div class="flow-box system">
+      <h3>🗄️ The system finds the answer</h3>
+      <p>The system looks up the information in its secure database and sends it back to your screen.</p>
+    </div>
+    <div class="arrow-box">➜</div>
+    <div class="flow-box visitors" style="border-color: #0ea5e9;">
+      <h3>✅ You see the results</h3>
+      <p>The page shows you a list of swim schools with photos, prices, ratings and contact details.</p>
+    </div>
+  </div>
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+<!-- ================= PAGE 9: SERVICES + WHERE INFO LIVES ================= -->
+<div class="page">
+  <div class="page-header">
+    <div class="eyebrow">Page 9 of 9</div>
+    <h2>How it all connects (continued)</h2>
+    <p>Where information lives and the services that help ILALI run</p>
+  </div>
+
+  <div class="plain">
+    <strong>Where the information lives:</strong> All provider profiles, venues, reviews and user accounts are stored safely in one database. When a provider updates their page, you see the changes straight away.
+  </div>
+
+  <div class="group-label">Services that help ILALI run</div>
+  <div class="audience-card">
+    <ul>
+      <li><strong>Sign-in &amp; accounts</strong> — parents and providers can create accounts and log in securely</li>
+      <li><strong>Background tasks</strong> — automatic reminders and digests sent to parents and providers</li>
+      <li><strong>AI poster upload</strong> — admins drop a kids' activity poster; AI reads it, fills in the form, and auto-crops the logo (powered by <em>nvidia/nemotron-3.5-super-vl:free</em> on OpenRouter)</li>
+      <li><strong>Photos</strong> — provider images come from a photo library</li>
+      <li><strong>Emails</strong> — welcome messages, reminders and confirmations</li>
+      <li><strong>Maps</strong> — location data to place activities on the activity map</li>
+      <li><strong>Community Hub</strong> — club pages, events, members, chat and member contributions</li>
+    </ul>
+  </div>
+  <div class="footer">
+    ILALI &middot; Community-built map of kids' activities in Cape Town &middot; Prepared for George &amp; Gabriella
+  </div>
+</div>
+
+</body>
+</html>

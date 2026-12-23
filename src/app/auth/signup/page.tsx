@@ -25,10 +25,17 @@ export default function SignUpPage() {
     setLoading(true);
 
     try {
+      // The magic-link plugin only persists { email, name } through the link
+      // click (verified in better-auth 1.7.31 dist/plugins/magic-link), so the
+      // Provider choice rides in the callbackURL and is applied session-scoped
+      // by /auth/complete -> /api/auth/set-role. Parent keeps the direct /home.
       const result = await authClient.signIn.magicLink({
         email: email.trim(),
         name: name.trim() || undefined,
-        callbackURL: "/home",
+        callbackURL:
+          accountType === "provider"
+            ? "/auth/complete?role=provider"
+            : "/home",
       });
 
       if (result.error) {
